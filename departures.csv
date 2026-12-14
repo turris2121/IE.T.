@@ -1,15 +1,354 @@
 salida_utc,hex,matricula,vuelo,aerolinea,carga,modelo_icao,modelo,m3,toneladas,origen,origen_estado,siguiente,destino,destino_estado,llegada_utc,visto_utc,fuentes,revision,motivo,sigue_a,hallado
+2026-12-07T00:02:49Z,a4c327,N406CK,KII406,Kalitta Charters II,por confirmar,B734,Boeing 737-400F,142.2,21,MMCU,confirmado,KLRD,KLRD,confirmado,2026-12-07T07:54:32Z,2026-12-07T01:02:34Z,adsb.lol,por revisar,falta confirmar que sea de carga,,archivo
+2026-12-07T00:25:54Z,0d0dc4,XA-ADS,VTM300,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMIO,confirmado,KLRD,KGYY,confirmado,2026-12-07T04:15:03Z,2026-12-07T01:00:54Z,adsb.lol,una fuente,,,archivo
+2026-12-07T00:36:51Z,780aa8,B-LJN,CPA077,Cathay Cargo,sí,B748,Boeing 747-8F,850,140,,posible,PANC,VHHH,confirmado,2026-12-07T20:07:21Z,2026-12-07T20:07:21Z,adsb.lol,por revisar,no se vio el despegue; puede ser un sobrevuelo,,archivo
+2026-12-07T02:53:30Z,4cadab,EI-MAF,MAA6471,mas (MasAir),sí,A333,Airbus A330-300P2F,526,62,MMGL,confirmado,SBKP,SBKP,confirmado,2026-12-07T19:02:36Z,2026-12-07T19:02:36Z,adsb.lol,una fuente,,,archivo
+2026-12-07T07:05:26Z,a658a1,N508KZ,GTI512,Atlas Air,sí,B744,Boeing 747-400F,675,110,MMSM,confirmado,KLAX,KLAX,confirmado,2026-12-07T10:46:47Z,2026-12-07T10:46:47Z,adsb.lol,una fuente,,,archivo
+2026-12-07T10:09:28Z,06a1e7,A7-BFJ,QTR8139,Qatar Cargo,sí,B77L,Boeing 777F,652.7,107,MMSM,ruta,KIAH,KIAH,confirmado,2026-12-07T11:39:36Z,2026-12-07T11:39:36Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-07T10:45:16Z,3c70c8,D-ALFH,GEC8221,Lufthansa Cargo,sí,B77L,Boeing 777F,652.7,107,MMGL,confirmado,EDDF,EDDF,confirmado,2026-12-07T20:57:35Z,2026-12-07T20:57:35Z,adsb.lol,una fuente,,,archivo
+2026-12-07T12:41:30Z,a3a9d2,N335QT,TNO4276,AeroUnion,sí,A332,Airbus A330-200 carguero,453,60,MMSM,confirmado,KMIA,KMIA,confirmado,2026-12-07T15:26:37Z,2026-12-07T15:26:37Z,adsb.lol,una fuente,,,archivo
+2026-12-07T13:11:27Z,4d0115,LX-ECV,CLX6697,Cargolux,sí,B744,Boeing 747-400F,675,110,MMGL,confirmado,ELLX,ELLX,confirmado,2026-12-07T22:52:41Z,2026-12-07T22:52:41Z,adsb.lol,una fuente,,,archivo
+2026-12-07T13:31:45Z,0d0efb,XA-VGC,VTM599,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMCU,confirmado,KLRD,KTOL,confirmado,2026-12-07T17:48:11Z,2026-12-07T14:29:57Z,adsb.lol,una fuente,,,archivo
+2026-12-07T15:34:52Z,a0a332,N140FE,FDX9122,FedEx,sí,B763,Boeing 767-300F,445.2,57,MMGL,confirmado,KMEM,KMEM,confirmado,2026-12-07T18:03:27Z,2026-12-07T18:03:27Z,adsb.lol,una fuente,,,archivo
+2026-12-07T18:27:56Z,0d0b14,XA-VAD,VTM392,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMCU,confirmado,KLRD,KSDF,confirmado,2026-12-07T22:40:36Z,2026-12-07T19:26:56Z,adsb.lol,una fuente,,,archivo
+2026-12-07T20:02:37Z,0d0f5a,XA-DUR,WIN906,Awesome Cargo,sí,A332,Airbus A330-200 carguero,453,60,MMSM,confirmado,KCVG,KCVG,confirmado,2026-12-07T23:06:04Z,2026-12-07T23:06:04Z,adsb.lol,una fuente,,,archivo
+2026-12-07T20:14:38Z,a9767f,N709FE,TSU7123,Gulf & Caribbean Cargo,sí,AT75,AT75,,,MMTJ,confirmado,KSAN,KSAN,confirmado,2026-12-07T20:31:20Z,2026-12-07T20:31:20Z,adsb.lol,una fuente,,,archivo
+2026-12-07T20:14:42Z,4cac46,EI-MYY,MAA3114,mas (MasAir),sí,A332,Airbus A330-200 carguero,453,60,MMSM,confirmado,KLAX,KLAX,confirmado,2026-12-07T23:59:59Z,2026-12-07T23:59:59Z,adsb.lol,una fuente,,ZSWX,archivo
+2026-12-07T20:47:09Z,c07982,C-GUAJ,CJT3370,Cargojet,sí,B763,Boeing 767-300F,445.2,57,MMMY,confirmado,KROC,CYHM,confirmado,2026-12-08T03:02:10Z,2026-12-08T03:02:10Z,adsb.lol,una fuente,,,archivo
+2026-12-07T21:55:46Z,0d09a2,XA-UXI,VTM558,Aeronaves TSM,sí,MD82,MD-82 carguero,125,21.1,MMIO,confirmado,KLRD,KYIP,confirmado,2026-12-08T13:01:41Z,2026-12-08T13:01:41Z,adsb.lol,una fuente,,,archivo
+2026-12-07T22:20:45Z,0d0efd,XA-VGB,VTM723,Aeronaves TSM,sí,B734,Boeing 737-400F,142.2,21,MMIO,confirmado,KLRD,KLRD,confirmado,2026-12-07T22:49:37Z,2026-12-07T22:49:37Z,adsb.lol,una fuente,,,archivo
+2026-12-07T22:30:18Z,780a3f,B-LJJ,CPA077,Cathay Cargo,sí,B748,Boeing 747-8F,850,140,MMGL,confirmado,PANC,VHHH,confirmado,2026-12-08T18:22:54Z,2026-12-08T18:22:54Z,adsb.lol,una fuente,,,archivo
+2026-12-07T22:42:54Z,0d0beb,XA-USB,VTM761,Aeronaves TSM,sí,SW4,Swearingen Metro,,,MMIO,confirmado,,,por ver,,2026-12-07T23:30:24Z,adsb.lol,por revisar,puede ser un vuelo nacional,,archivo
+2026-12-07T22:47:46Z,ab6cc0,N835US,JUS210,USA Jet,sí,MD88,MD-88 carguero,125,21.1,MMIO,confirmado,KLRD,KLRD,confirmado,2026-12-07T23:33:33Z,2026-12-07T23:33:33Z,adsb.lol,una fuente,,,archivo
+2026-12-07T23:38:25Z,a45f89,N381FL,TSU3811,Gulf & Caribbean Cargo,sí,CVLP,CVLP,,,MMCU,confirmado,KELP,KELP,confirmado,2026-12-08T00:18:51Z,2026-12-08T00:18:51Z,adsb.lol,una fuente,,,archivo
+2026-12-07T23:42:18Z,0d0aa8,XA-UZI,VTM287,Aeronaves TSM,sí,MD83,MD-83 carguero,125,21.1,MMCU,confirmado,KLRD,KCLE,confirmado,2026-12-08T05:09:30Z,2026-12-08T05:09:30Z,adsb.lol,una fuente,,,archivo
+2026-12-08T00:02:07Z,a9767f,N709FE,TSU7122,Gulf & Caribbean Cargo,sí,AT75,AT75,,,MMTJ,confirmado,KSAN,KSAN,confirmado,2026-12-08T00:21:01Z,2026-12-08T00:21:01Z,adsb.lol,una fuente,,,archivo
+2026-12-08T00:06:30Z,c00ebb,C-FFPA,CJT3382,Cargojet,sí,B752,Boeing 757-200F,187,39,MMIO,confirmado,CYHM,CYHM,confirmado,2026-12-08T03:10:58Z,2026-12-08T03:10:58Z,adsb.lol,una fuente,,,archivo
+2026-12-08T00:10:11Z,ab6909,N834US,JUS234,USA Jet,sí,MD88,MD-88 carguero,125,21.1,MMIO,confirmado,KLRD,KLRD,confirmado,2026-12-08T00:47:23Z,2026-12-08T00:47:23Z,adsb.lol,una fuente,,,archivo
+2026-12-08T00:19:18Z,0d0a64,XA-USG,VTM434,Aeronaves TSM,sí,SW3,Swearingen Metro,,,MMHO,confirmado,,,por ver,,2026-12-08T22:46:57Z,adsb.lol,por revisar,puede ser un vuelo nacional,,archivo
+2026-12-08T00:35:16Z,a5d4c3,N475MC,GTI8999,Atlas Air,sí,B744,Boeing 747-400F,675,110,MMGL,confirmado,KORD,KORD,confirmado,2026-12-08T04:09:25Z,2026-12-08T04:09:25Z,adsb.lol,una fuente,,,archivo
+2026-12-08T00:52:25Z,0d08d7,XA-UVG,VTM663,Aeronaves TSM,sí,MD83,MD-83 carguero,125,21.1,MMIO,confirmado,KLRD,KYIP,confirmado,2026-12-08T06:14:49Z,2026-12-08T01:24:01Z,adsb.lol,una fuente,,,archivo
+2026-12-08T00:54:24Z,0d0645,XA-UPS,VTM462,Aeronaves TSM,sí,DC93,DC-9-30 carguero,,,,posible,KLRD,KTOL,confirmado,2026-12-08T05:30:59Z,2026-12-08T05:30:59Z,adsb.lol,por revisar,no se vio el despegue; puede ser un sobrevuelo,,archivo
+2026-12-08T00:55:34Z,0d0468,XA-SPO,VTM939,Aeronaves TSM,sí,CRJ1,CRJ1,,,MMHO,confirmado,KELP,KELP,confirmado,2026-12-08T01:46:27Z,2026-12-08T01:46:27Z,adsb.lol,una fuente,,,archivo
+2026-12-08T01:58:41Z,c006d2,C-FCPD,CJT950,Cargojet,sí,B763,Boeing 767-300F,445.2,57,MMQT,ruta,KCVG,KCVG,confirmado,2026-12-08T04:52:36Z,2026-12-08T04:52:36Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-08T02:28:23Z,a0b5c5,N145FE,FDX82,FedEx,sí,B763,Boeing 767-300F,445.2,57,MMQT,ruta,KMEM,KMEM,confirmado,2026-12-08T04:31:59Z,2026-12-08T04:31:59Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-08T02:30:05Z,c04aca,C-GCIJ,CJT919,Cargojet,sí,B763,Boeing 767-300F,445.2,57,MMGL,confirmado,KCVG,KCVG,confirmado,2026-12-08T05:40:08Z,2026-12-08T05:40:08Z,adsb.lol,una fuente,,,archivo
+2026-12-08T02:37:05Z,a48499,N390UP,UPS313,UPS,sí,B763,Boeing 767-300F,445.2,57,MMGL,confirmado,KSDF,KSDF,confirmado,2026-12-08T05:30:36Z,2026-12-08T05:30:36Z,adsb.lol,una fuente,,,archivo
+2026-12-08T02:46:45Z,0d0c9e,XA-TBC,VTM948,Aeronaves TSM,sí,MD83,MD-83 carguero,125,21.1,MMIO,confirmado,KLRD,CYXU,confirmado,2026-12-08T08:45:15Z,2026-12-08T03:16:35Z,adsb.lol,una fuente,,,archivo
+2026-12-08T02:52:55Z,0d0e82,XA-VFF,VTM679,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMGL,confirmado,KLRD,KLRD,confirmado,2026-12-08T04:07:56Z,2026-12-08T04:07:56Z,adsb.lol,una fuente,,,archivo
+2026-12-08T02:56:41Z,a4359b,N370UP,UPS321,UPS,sí,B763,Boeing 767-300F,445.2,57,MMMX,ruta,KSDF,KSDF,confirmado,2026-12-08T05:46:43Z,2026-12-08T05:46:43Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-08T03:13:20Z,a3b140,N337QT,TNO7098,AeroUnion,sí,A333,Airbus A330-300P2F,526,62,MMGL,confirmado,KLAX,KLAX,confirmado,2026-12-08T06:54:10Z,2026-12-08T06:54:10Z,adsb.lol,una fuente,,,archivo
+2026-12-08T03:13:36Z,c011b6,C-FGSJ,CJT951,Cargojet,sí,B763,Boeing 767-300F,445.2,57,MMSM,ruta,KCVG,KCVG,confirmado,2026-12-08T06:13:38Z,2026-12-08T06:13:38Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-08T03:31:53Z,a095b4,N137FE,FDX68,FedEx,sí,B763,Boeing 767-300F,445.2,57,MMMY,confirmado,KMEM,KMEM,confirmado,2026-12-08T05:13:49Z,2026-12-08T05:13:49Z,adsb.lol,una fuente,,,archivo
+2026-12-08T03:36:06Z,a01f37,N107FE,FDX66,FedEx,sí,B763,Boeing 767-300F,445.2,57,MMGL,confirmado,KMEM,KMEM,confirmado,2026-12-08T06:01:37Z,2026-12-08T06:01:37Z,adsb.lol,una fuente,,,archivo
+2026-12-08T03:48:20Z,c069de,C-GOCJ,CJT968,Cargojet,sí,B763,Boeing 767-300F,445.2,57,MMMY,confirmado,KCVG,KCVG,confirmado,2026-12-08T06:22:39Z,2026-12-08T06:22:39Z,adsb.lol,una fuente,,,archivo
+2026-12-08T04:01:33Z,0d0c07,XA-VDL,VTM787,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMGL,confirmado,KLRD,KMCI,confirmado,2026-12-08T08:08:10Z,2026-12-08T05:21:21Z,adsb.lol,una fuente,,,archivo
+2026-12-08T04:02:59Z,0d0d7e,XA-TIF,VTM6602,Aeronaves TSM,sí,B734,Boeing 737-400F,142.2,21,MMIO,confirmado,,,por ver,,2026-12-08T12:25:05Z,adsb.lol,por revisar,puede ser un vuelo nacional,,archivo
+2026-12-08T04:06:36Z,0d0ec9,XA-VFQ,VTM680,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMIO,confirmado,KLRD,KONT,confirmado,2026-12-08T09:07:30Z,2026-12-08T04:40:00Z,adsb.lol,una fuente,,,archivo
+2026-12-08T04:22:02Z,a36659,N318UP,UPS301,UPS,sí,B763,Boeing 767-300F,445.2,57,MMMY,confirmado,KSDF,KSDF,confirmado,2026-12-08T06:39:40Z,2026-12-08T06:39:40Z,adsb.lol,una fuente,,,archivo
+2026-12-08T04:29:57Z,a03b91,N114FE,FDX54,FedEx,sí,B763,Boeing 767-300F,445.2,57,MMTO,ruta,KMEM,KMEM,confirmado,2026-12-08T06:49:59Z,2026-12-08T06:49:59Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-08T04:43:35Z,0d1020,XA-VHC,VTM7723,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMGL,confirmado,KLRD,KYIP,confirmado,2026-12-08T09:43:29Z,2026-12-08T05:56:55Z,adsb.lol,una fuente,,,archivo
+2026-12-08T05:27:29Z,7804c6,B-2071,CSG2524,China Southern Cargo,sí,B77L,Boeing 777F,652.7,107,MMSM,confirmado,ZSPD,ZSPD,ruta,,2026-12-08T20:41:02Z,adsb.lol,por revisar,no se vio el aterrizaje,,archivo
+2026-12-08T05:44:19Z,0d0f08,XA-VGD,VTM5004,Aeronaves TSM,sí,B734,Boeing 737-400F,142.2,21,MMMY,confirmado,,,por ver,,2026-12-08T13:01:06Z,adsb.lol,por revisar,puede ser un vuelo nacional,,archivo
+2026-12-08T06:08:46Z,a96f37,N707GT,GTI3115,Atlas Air,sí,B77L,Boeing 777F,652.7,107,,cerca,PANC,PANC,confirmado,2026-12-08T13:46:58Z,2026-12-08T13:46:58Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-08T06:12:27Z,0d0e4e,XA-VEZ,VTM708,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMIO,confirmado,KLRD,KYIP,confirmado,2026-12-08T09:49:08Z,2026-12-08T06:38:55Z,adsb.lol,una fuente,,,archivo
+2026-12-08T07:20:54Z,0d0d1c,XA-TSM,VTM945,Aeronaves TSM,sí,MD83,MD-83 carguero,125,21.1,MMSM,confirmado,KLRD,KYIP,confirmado,2026-12-08T12:25:28Z,2026-12-08T08:32:17Z,adsb.lol,una fuente,,,archivo
+2026-12-08T07:46:24Z,0d0c71,XA-EGC,VTM724,Aeronaves TSM,sí,SW4,Swearingen Metro,,,MMSP,confirmado,,,por ver,,2026-12-08T08:07:53Z,adsb.lol,por revisar,puede ser un vuelo nacional,,archivo
+2026-12-08T07:51:39Z,c04eb6,C-GDUZ,ACA7249,Air Canada Cargo,por confirmar,B763,Boeing 767-300F,445.2,57,MMSM,confirmado,CYUL,CYUL,confirmado,2026-12-08T12:06:41Z,2026-12-08T12:06:41Z,adsb.lol,por revisar,falta confirmar que sea de carga,,archivo
+2026-12-08T08:40:33Z,3c70cb,D-ALFK,GEC8225,Lufthansa Cargo,sí,B77L,Boeing 777F,652.7,107,MMGL,confirmado,EDDF,EDDF,confirmado,2026-12-08T19:02:53Z,2026-12-08T19:02:53Z,adsb.lol,una fuente,,,archivo
+2026-12-08T09:34:45Z,0d0b73,XA-VCS,VTM341,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMIO,confirmado,,,por ver,,2026-12-08T10:23:35Z,adsb.lol,por revisar,puede ser un vuelo nacional,,archivo
+2026-12-08T10:22:40Z,4d0105,LX-VCE,CLX5162,Cargolux,sí,B748,Boeing 747-8F,850,140,MMGL,confirmado,ELLX,ELLX,confirmado,2026-12-08T23:21:29Z,2026-12-08T23:21:29Z,adsb.lol,una fuente,,,archivo
+2026-12-08T13:29:03Z,a3b140,N337QT,TNO7096,AeroUnion,sí,A333,Airbus A330-300P2F,526,62,MMGL,confirmado,KLAX,KLAX,confirmado,2026-12-08T16:28:31Z,2026-12-08T16:28:31Z,adsb.lol,una fuente,,,archivo
+2026-12-08T13:50:51Z,a57ad0,N452PA,GTI8693,Atlas Air,sí,B744,Boeing 747-400F,675,110,MMGL,confirmado,KLAX,KLAX,confirmado,2026-12-08T17:02:29Z,2026-12-08T17:02:29Z,adsb.lol,una fuente,,,archivo
+2026-12-08T15:44:59Z,0d0ee9,XA-LRL,WIN967,Awesome Cargo,sí,A332,Airbus A330-200 carguero,453,60,MMSM,confirmado,KLAX,KLAX,confirmado,2026-12-08T19:18:13Z,2026-12-08T19:18:13Z,adsb.lol,una fuente,,,archivo
+2026-12-08T15:45:08Z,a0c0ea,N148FE,FDX266,FedEx,sí,B763,Boeing 767-300F,445.2,57,MMGL,confirmado,KOAK,KOAK,confirmado,2026-12-08T19:58:28Z,2026-12-08T19:58:28Z,adsb.lol,una fuente,,,archivo
+2026-12-08T16:03:18Z,0d0c9c,XA-EST,ESF615,Estafeta,sí,B734,Boeing 737-400F,142.2,21,MMUN,confirmado,KMIA,KMIA,confirmado,2026-12-08T17:17:48Z,2026-12-08T17:17:48Z,adsb.lol,una fuente,,,archivo
+2026-12-08T17:22:42Z,0d0a7d,XA-UZC,VTM990,Aeronaves TSM,sí,MD82,MD-82 carguero,125,21.1,MMIO,confirmado,KLRD,KYIP,confirmado,2026-12-09T04:45:58Z,2026-12-09T04:45:58Z,adsb.lol,una fuente,,,archivo
+2026-12-08T17:41:10Z,0d0ba2,XA-VDC,VTM290,Aeronaves TSM,sí,MD82,MD-82 carguero,125,21.1,MMIO,confirmado,KLRD,KYIP,confirmado,2026-12-09T08:56:15Z,2026-12-09T08:56:15Z,adsb.lol,una fuente,,,
+2026-12-08T18:40:09Z,4cac45,EI-MAA,MAA6822,mas (MasAir),sí,A332,Airbus A330-200 carguero,453,60,MMSM,confirmado,KLAX,KLAX,confirmado,2026-12-08T22:15:22Z,2026-12-08T22:15:22Z,adsb.lol,una fuente,,,archivo
+2026-12-08T21:05:04Z,c06c4e,C-GPAJ,CJT3370,Cargojet,sí,CL60,CL60,,,MMMY,confirmado,KROC,CYHM,confirmado,2026-12-09T03:58:04Z,2026-12-09T03:58:04Z,adsb.lol,una fuente,,,archivo
+2026-12-08T21:19:30Z,0d0fd7,XA-VGX,VTM720,Aeronaves TSM,sí,CRJ2,CRJ2,,,,posible,KLRD,KFWA,confirmado,2026-12-09T02:40:05Z,2026-12-09T02:40:05Z,adsb.lol,por revisar,no se vio el despegue; puede ser un sobrevuelo,,archivo
+2026-12-08T22:15:15Z,a5dc31,N477MC,GTI8349,Atlas Air,sí,B744,Boeing 747-400F,675,110,MMSM,confirmado,PANC,PANC,confirmado,2026-12-09T05:41:54Z,2026-12-09T05:41:54Z,adsb.lol,una fuente,,,archivo
+2026-12-08T22:17:26Z,a62778,N496MC,GTI750,Atlas Air,sí,B744,Boeing 747-400F,675,110,MMSM,confirmado,PANC,PANC,confirmado,2026-12-09T05:54:17Z,2026-12-09T05:54:17Z,adsb.lol,una fuente,,,archivo
+2026-12-08T22:34:18Z,0d0724,XA-UQT,VTM147,Aeronaves TSM,sí,DC93,DC-9-30 carguero,,,,posible,KLRD,KYIP,confirmado,2026-12-09T03:13:24Z,2026-12-09T03:13:24Z,adsb.lol,por revisar,no se vio el despegue; puede ser un sobrevuelo,,archivo
+2026-12-08T22:48:41Z,a976a5,N709GT,GTI346,Atlas Air,sí,B77L,Boeing 777F,652.7,107,MMSM,confirmado,KLAX,KLAX,confirmado,2026-12-09T02:11:46Z,2026-12-09T02:11:46Z,adsb.lol,una fuente,,,
+2026-12-08T23:02:37Z,0d0f38,XA-VGM,VTM414,Aeronaves TSM,sí,DC93,DC-9-30 carguero,,,MMMY,confirmado,KLRD,KBMI,confirmado,2026-12-09T03:17:19Z,2026-12-09T03:17:19Z,adsb.lol,una fuente,,,archivo
+2026-12-08T23:27:12Z,0d0b14,XA-VAD,VTM392,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMHO,confirmado,,,por ver,,2026-12-08T23:33:29Z,adsb.lol,por revisar,puede ser un vuelo nacional,,archivo
+2026-12-08T23:36:55Z,a45f89,N381FL,TSU3811,Gulf & Caribbean Cargo,sí,CVLP,CVLP,,,MMCU,confirmado,KELP,KELP,confirmado,2026-12-09T00:17:41Z,2026-12-09T00:17:41Z,adsb.lol,una fuente,,,archivo
+2026-12-08T23:46:57Z,c010e6,C-FGKJ,CJT3384,Cargojet,sí,B752,Boeing 757-200F,187,39,MMIO,confirmado,CYHM,CYHM,confirmado,2026-12-09T02:47:31Z,2026-12-09T02:47:31Z,adsb.lol,una fuente,,,archivo
+2026-12-08T23:52:34Z,ab742e,N837US,JUS318,USA Jet,sí,MD88,MD-88 carguero,125,21.1,MMIO,confirmado,KLRD,KLRD,confirmado,2026-12-09T00:27:19Z,2026-12-09T00:27:19Z,adsb.lol,una fuente,,,archivo
+2026-12-09T00:09:38Z,0d0467,XA-ESA,VTM2807,Aeronaves TSM,sí,CRJ1,CRJ1,,,MMHO,confirmado,KPHX,MMHO,confirmado,2026-12-09T04:38:57Z,2026-12-09T01:05:16Z,adsb.lol,una fuente,,,archivo
+2026-12-09T00:25:09Z,a9767f,N709FE,TSU7122,Gulf & Caribbean Cargo,sí,AT75,AT75,,,MMTJ,confirmado,KSAN,KSAN,confirmado,2026-12-09T00:43:31Z,2026-12-09T00:43:31Z,adsb.lol,una fuente,,,archivo
+2026-12-09T00:51:37Z,4cadab,EI-MAF,MAA6473,mas (MasAir),sí,A333,Airbus A330-300P2F,526,62,MMSM,confirmado,SCEL,SCEL,confirmado,2026-12-09T08:46:53Z,2026-12-09T08:46:53Z,adsb.lol,una fuente,,,archivo
+2026-12-09T01:01:53Z,0d0468,XA-SPO,VTM939,Aeronaves TSM,sí,CRJ1,CRJ1,,,MMHO,confirmado,KELP,KELP,confirmado,2026-12-09T01:47:44Z,2026-12-09T01:47:44Z,adsb.lol,una fuente,,,archivo
+2026-12-09T01:23:59Z,0d0ea9,XA-VFL,VTM692,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMIO,confirmado,KLRD,KCLE,confirmado,2026-12-09T05:55:22Z,2026-12-09T01:56:37Z,adsb.lol,una fuente,,,archivo
+2026-12-09T01:27:23Z,0d0cd0,XA-EEE,VTM503,Aeronaves TSM,sí,SW4,Swearingen Metro,,,MMIO,confirmado,KLRD,KCLT,confirmado,2026-12-09T11:54:59Z,2026-12-09T11:54:59Z,adsb.lol,una fuente,,,archivo
+2026-12-09T01:39:00Z,0d0efd,XA-VGB,VTM723,Aeronaves TSM,sí,B734,Boeing 737-400F,142.2,21,MMIO,confirmado,KLRD,CYXU,confirmado,2026-12-09T12:33:03Z,2026-12-09T07:14:31Z,adsb.lol,una fuente,,,archivo
+2026-12-09T01:45:26Z,c08412,C-GYAJ,CJT906,Cargojet,sí,B763,Boeing 767-300F,445.2,57,MMSM,confirmado,KCVG,KCVG,confirmado,2026-12-09T04:34:59Z,2026-12-09T04:34:59Z,adsb.lol,una fuente,,,archivo
+2026-12-09T02:17:36Z,c011b6,C-FGSJ,CJT919,Cargojet,sí,B763,Boeing 767-300F,445.2,57,MMGL,confirmado,KCVG,KCVG,confirmado,2026-12-09T05:15:48Z,2026-12-09T05:15:48Z,adsb.lol,una fuente,,,archivo
+2026-12-09T02:28:49Z,a56a25,N448UP,UPS301,UPS,sí,B752,Boeing 757-200F,187,39,MMMY,confirmado,KSDF,KSDF,confirmado,2026-12-09T04:43:29Z,2026-12-09T04:43:29Z,adsb.lol,una fuente,,,archivo
+2026-12-09T02:35:47Z,a313b4,N298FE,FDX82,FedEx,sí,B763,Boeing 767-300F,445.2,57,MMQT,ruta,KMEM,KMEM,confirmado,2026-12-09T04:39:08Z,2026-12-09T04:39:08Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-09T02:44:51Z,0d0f57,XA-URL,VTM575,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMGL,confirmado,KLRD,KMCI,confirmado,2026-12-09T06:24:44Z,2026-12-09T04:00:53Z,adsb.lol,una fuente,,,archivo
+2026-12-09T02:45:33Z,c025d2,C-FOIJ,CJT950,Cargojet,sí,B762,Boeing 767-200F,,,MMQT,ruta,KCVG,KCVG,confirmado,2026-12-09T05:29:09Z,2026-12-09T05:29:09Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-09T02:46:13Z,a382b3,N325UP,UPS321,UPS,sí,B763,Boeing 767-300F,445.2,57,MMMX,ruta,KSDF,KSDF,confirmado,2026-12-09T05:31:49Z,2026-12-09T05:31:49Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-09T02:48:12Z,a3ee0b,N352UP,UPS313,UPS,sí,B763,Boeing 767-300F,445.2,57,MMGL,confirmado,KSDF,KSDF,confirmado,2026-12-09T05:42:29Z,2026-12-09T05:42:29Z,adsb.lol,una fuente,,,archivo
+2026-12-09T03:18:50Z,c069de,C-GOCJ,CJT951,Cargojet,sí,B763,Boeing 767-300F,445.2,57,MMSM,ruta,KCVG,KCVG,confirmado,2026-12-09T06:10:44Z,2026-12-09T06:10:44Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-09T03:28:30Z,a0f230,N160FE,FDX68,FedEx,sí,B763,Boeing 767-300F,445.2,57,MMMY,confirmado,KMEM,KMEM,confirmado,2026-12-09T05:05:00Z,2026-12-09T05:05:00Z,adsb.lol,una fuente,,,archivo
+2026-12-09T04:02:38Z,c006d2,C-FCPD,CJT968,Cargojet,sí,B763,Boeing 767-300F,445.2,57,MMMY,confirmado,KCVG,KCVG,confirmado,2026-12-09T06:36:10Z,2026-12-09T06:36:10Z,adsb.lol,una fuente,,,archivo
+2026-12-09T04:05:42Z,0d0dc4,XA-ADS,VTM300,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMGL,confirmado,KLRD,KSDF,confirmado,2026-12-09T08:35:54Z,2026-12-09T05:36:20Z,adsb.lol,una fuente,,,archivo
+2026-12-09T04:10:39Z,a0e869,N158FE,FDX54,FedEx,sí,B763,Boeing 767-300F,445.2,57,MMTO,ruta,KMEM,KMEM,confirmado,2026-12-09T06:25:23Z,2026-12-09T06:25:23Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-09T04:20:54Z,0d0c1c,XA-VDR,VTM122,Aeronaves TSM,sí,MD83,MD-83 carguero,125,21.1,MMCU,confirmado,KLRD,KTOL,confirmado,2026-12-09T09:34:15Z,2026-12-09T05:29:49Z,adsb.lol,una fuente,,,archivo
+2026-12-09T04:44:01Z,0d0c9f,XA-TRQ,VTM484,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMIO,confirmado,KLRD,KGYY,confirmado,2026-12-09T08:59:49Z,2026-12-09T05:18:49Z,adsb.lol,una fuente,,,archivo
+2026-12-09T04:47:46Z,a60b1e,N489MC,GTI8665,Atlas Air,sí,B744,Boeing 747-400F,675,110,MMSM,confirmado,KLAX,PANC,confirmado,2026-12-09T15:47:56Z,2026-12-09T08:17:08Z,adsb.lol,una fuente,,,archivo
+2026-12-09T05:14:34Z,0d1077,,VTM534,Aeronaves TSM,sí,,,,,,posible,KLRD,KYIP,confirmado,2026-12-09T11:10:14Z,2026-12-09T11:10:14Z,adsb.lol,por revisar,no se vio el despegue; puede ser un sobrevuelo,,archivo
+2026-12-09T05:23:54Z,0d1193,,VTM9905,Aeronaves TSM,sí,,,,,MMMY,confirmado,,,por ver,,2026-12-09T11:06:36Z,adsb.lol,por revisar,puede ser un vuelo nacional,,archivo
+2026-12-09T06:01:56Z,3c70c2,D-ALFB,GEC8223,Lufthansa Cargo,sí,B77L,Boeing 777F,652.7,107,MMMY,confirmado,EDDF,EDDF,confirmado,2026-12-09T15:20:02Z,2026-12-09T15:20:02Z,adsb.lol,una fuente,,,archivo
+2026-12-09T07:12:30Z,06a080,A7-BFB,QTR8007,Qatar Cargo,sí,B77L,Boeing 777F,652.7,107,MMGL,confirmado,EHAM,EHAM,confirmado,2026-12-09T17:00:49Z,2026-12-09T17:00:49Z,adsb.lol,una fuente,,,archivo
+2026-12-09T08:30:59Z,4cac45,EI-MAA,MAA3618,mas (MasAir),sí,A332,Airbus A330-200 carguero,453,60,MMSM,ruta,CYEG,CYEG,confirmado,2026-12-09T13:48:32Z,2026-12-09T13:48:32Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-09T08:42:37Z,0c219d,HP-1938UCG,UCG591,Uniworld Air Cargo,por confirmar,B733,Boeing 737-300F,112,19,MMSM,confirmado,,,por ver,,2026-12-09T09:26:39Z,adsb.lol,por revisar,falta confirmar que sea de carga; puede ser un vuelo nacional,,archivo
+2026-12-09T09:41:54Z,4243fa,VQ-BWY,AZG5722,Silk Way West,sí,B748,Boeing 747-8F,850,140,MMSM,ruta,KIAH,KIAH,confirmado,2026-12-09T11:07:08Z,2026-12-09T11:07:08Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-09T10:19:55Z,4d0103,LX-VCA,CLX5933,Cargolux,sí,B748,Boeing 747-8F,850,140,MMGL,confirmado,ELLX,ELLX,confirmado,2026-12-09T23:15:01Z,2026-12-09T23:15:01Z,adsb.lol,una fuente,,,archivo
+2026-12-09T12:20:43Z,0d115a,XA-ARU,WIN961,Awesome Cargo,sí,A332,Airbus A330-200 carguero,453,60,MMGL,confirmado,KLAX,KLAX,confirmado,2026-12-09T15:32:41Z,2026-12-09T15:32:41Z,adsb.lol,una fuente,,,archivo
+2026-12-09T12:59:23Z,a3b140,N337QT,TNO7092,AeroUnion,sí,A333,Airbus A330-300P2F,526,62,MMSM,confirmado,KLAX,KLAX,confirmado,2026-12-09T16:37:17Z,2026-12-09T16:37:17Z,adsb.lol,una fuente,,,archivo
+2026-12-09T14:01:12Z,71c285,HL8285,KAL278,Korean Air Cargo,sí,B77L,Boeing 777F,652.7,107,MMGL,confirmado,CYVR,CYVR,confirmado,2026-12-09T18:52:20Z,2026-12-09T18:52:20Z,adsb.lol,una fuente,,RKSI,archivo
+2026-12-09T15:28:25Z,0d0d7f,XA-ADQ,VTM529,Aeronaves TSM,sí,B734,Boeing 737-400F,142.2,21,MMIO,confirmado,KLRD,KLRD,confirmado,2026-12-09T21:40:40Z,2026-12-09T21:40:40Z,adsb.lol,una fuente,,MMIO,archivo
+2026-12-09T15:35:33Z,0d0c9c,XA-EST,ESF615,Estafeta,sí,B734,Boeing 737-400F,142.2,21,MMUN,confirmado,KMIA,KMIA,confirmado,2026-12-09T16:49:19Z,2026-12-09T16:49:19Z,adsb.lol,una fuente,,,archivo
+2026-12-09T15:40:21Z,0d0b30,XA-VCB,VTM293,Aeronaves TSM,sí,MD83,MD-83 carguero,125,21.1,MMIO,confirmado,KLRD,KIND,confirmado,2026-12-09T23:52:50Z,2026-12-09T20:49:54Z,adsb.lol,una fuente,,,archivo
+2026-12-09T16:00:37Z,0d0efb,XA-VGC,VTM599,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMIO,confirmado,KLRD,KLRD,confirmado,2026-12-09T22:13:54Z,2026-12-09T22:13:54Z,adsb.lol,una fuente,,,archivo
+2026-12-09T16:24:43Z,a0c4a1,N149FE,FDX9122,FedEx,sí,B763,Boeing 767-300F,445.2,57,MMGL,confirmado,KMEM,KMEM,confirmado,2026-12-09T18:38:07Z,2026-12-09T18:38:07Z,adsb.lol,una fuente,,,archivo
+2026-12-09T16:39:54Z,a57719,N451PA,GTI9877,Atlas Air,sí,B744,Boeing 747-400F,675,110,,cerca,RKSI,RKSI,confirmado,2026-12-10T09:04:35Z,2026-12-10T09:04:35Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-09T16:51:47Z,0d0b20,XA-VBF,VTM356,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMIO,confirmado,KLRD,KHGR,confirmado,2026-12-10T04:11:24Z,2026-12-10T04:11:24Z,adsb.lol,una fuente,,,archivo
+2026-12-09T17:38:45Z,0d0f3b,XA-EGT,VTM125,Aeronaves TSM,sí,B734,Boeing 737-400F,142.2,21,MMIO,ruta,KLRD,KTOL,confirmado,2026-12-09T22:33:21Z,2026-12-09T22:33:21Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-09T19:21:51Z,780233,B-LJC,CPA2097,Cathay Cargo,sí,B748,Boeing 747-8F,850,140,MMGL,confirmado,PANC,VHHH,confirmado,2026-12-10T15:08:00Z,2026-12-10T15:08:00Z,adsb.lol,una fuente,,,archivo
+2026-12-09T19:44:31Z,a96ecb,N707CK,CKS810,Kalitta Air,sí,B744,Boeing 747-400F,675,110,MMSM,confirmado,PANC,PANC,confirmado,2026-12-10T03:22:13Z,2026-12-10T03:22:13Z,adsb.lol,una fuente,,,archivo
+2026-12-09T20:27:07Z,c0208a,C-FMIJ,CJT3370,Cargojet,sí,B763,Boeing 767-300F,445.2,57,MMMY,confirmado,KROC,CYHM,confirmado,2026-12-10T03:18:37Z,2026-12-10T03:18:37Z,adsb.lol,una fuente,,,archivo
+2026-12-09T22:21:48Z,0c21ad,HP-2210DAE,JOS5217,DHL de Guatemala,sí,B752,Boeing 757-200F,187,39,MMSM,confirmado,MGGT,MGGT,ruta,,2026-12-09T23:05:53Z,adsb.lol,por revisar,no se vio el aterrizaje,,archivo
+2026-12-09T22:30:38Z,0d1020,XA-VHC,VTM7723,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMHO,confirmado,,,por ver,,2026-12-09T23:59:46Z,adsb.lol,por revisar,puede ser un vuelo nacional,,archivo
+2026-12-09T22:35:04Z,ab891a,N842US,JUS301,USA Jet,sí,MD88,MD-88 carguero,125,21.1,MMIO,confirmado,KLRD,KLRD,confirmado,2026-12-09T23:16:50Z,2026-12-09T23:16:50Z,adsb.lol,una fuente,,,archivo
+2026-12-09T22:57:53Z,a3ac55,N336CK,KII336,Kalitta Charters II,por confirmar,B733,Boeing 737-300F,112,19,MMIO,confirmado,KLRD,KLRD,confirmado,2026-12-09T23:36:05Z,2026-12-09T23:36:05Z,adsb.lol,por revisar,falta confirmar que sea de carga,,archivo
+2026-12-09T23:00:07Z,780a3e,B-LJI,CPA077,Cathay Cargo,sí,B748,Boeing 747-8F,850,140,MMGL,confirmado,PANC,VHHH,confirmado,2026-12-10T18:14:24Z,2026-12-10T18:14:24Z,adsb.lol,una fuente,,,
+2026-12-09T23:02:05Z,a6b4ac,N531FL,IFL531,IFL Group,sí,FA20,FA20,,,MMIO,confirmado,KLRD,KLRD,confirmado,2026-12-09T23:30:53Z,2026-12-09T23:30:53Z,adsb.lol,una fuente,,,archivo
+2026-12-09T23:18:02Z,c027d1,C-FPCA,ACA7247,Air Canada Cargo,por confirmar,B763,Boeing 767-300F,445.2,57,MMGL,confirmado,CYYZ,CYYZ,confirmado,2026-12-10T03:07:51Z,2026-12-10T03:07:51Z,adsb.lol,por revisar,falta confirmar que sea de carga,,archivo
+2026-12-09T23:19:07Z,0d0ddf,XA-VEW,VTM912,Aeronaves TSM,sí,B734,Boeing 737-400F,142.2,21,MMIO,confirmado,KELP,CYQG,confirmado,2026-12-10T05:36:25Z,2026-12-10T05:36:25Z,adsb.lol,una fuente,,,archivo
+2026-12-09T23:38:51Z,0d0fd7,XA-VGX,VTM720,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMHO,confirmado,,,por ver,,2026-12-09T23:51:28Z,adsb.lol,por revisar,puede ser un vuelo nacional,,archivo
+2026-12-09T23:54:20Z,0d0467,XA-ESA,VTM2807,Aeronaves TSM,sí,CRJ1,CRJ1,,,MMHO,confirmado,KPHX,MMHO,ruta,,2026-12-09T23:59:47Z,adsb.lol,por revisar,no se vio el aterrizaje,,archivo
+2026-12-09T23:55:19Z,a1dbd3,N219KA,AMF7275,Ameriflight,sí,SF34,SF34,,,MMIO,confirmado,KLRD,KDFW,confirmado,2026-12-10T07:11:01Z,2026-12-10T07:11:01Z,adsb.lol,una fuente,,,archivo
+2026-12-09T23:56:06Z,a45f89,N381FL,TSU3811,Gulf & Caribbean Cargo,sí,CVLP,CVLP,,,MMCU,confirmado,KBIF,KBIF,confirmado,2026-12-10T00:40:17Z,2026-12-10T00:40:17Z,adsb.lol,una fuente,,,archivo
+2026-12-10T00:10:40Z,a9767f,N709FE,TSU7122,Gulf & Caribbean Cargo,sí,AT75,AT75,,,MMTJ,confirmado,KSAN,KSAN,confirmado,2026-12-10T00:25:50Z,2026-12-10T00:25:50Z,adsb.lol,una fuente,,,archivo
+2026-12-10T00:11:24Z,4cadab,EI-MAF,MAA6333,mas (MasAir),sí,A333,Airbus A330-300P2F,526,62,MMSM,confirmado,,,por ver,,2026-12-10T00:58:57Z,adsb.lol,por revisar,puede ser un vuelo nacional,,archivo
+2026-12-10T00:16:28Z,a68d2d,N521FL,IFL521,IFL Group,sí,FA20,FA20,,,MMIO,confirmado,KLRD,KLRD,confirmado,2026-12-10T00:47:06Z,2026-12-10T00:47:06Z,adsb.lol,una fuente,,,archivo
+2026-12-10T00:18:05Z,0d0b14,XA-VAD,VTM392,Aeronaves TSM,sí,CRJ2,CRJ2,,,,posible,KLRD,KGMU,confirmado,2026-12-10T04:16:43Z,2026-12-10T04:16:43Z,adsb.lol,por revisar,no se vio el despegue; puede ser un sobrevuelo,,archivo
+2026-12-10T00:48:45Z,0d0468,XA-SPO,VTM939,Aeronaves TSM,sí,CRJ1,CRJ1,,,MMHO,confirmado,KBIF,KBIF,confirmado,2026-12-10T01:38:54Z,2026-12-10T01:38:54Z,adsb.lol,una fuente,,,archivo
+2026-12-10T01:26:11Z,7805aa,B-2075,CSG2662,China Southern Cargo,sí,B77L,Boeing 777F,652.7,107,MMSM,confirmado,,,desconocido,,2026-12-10T16:55:45Z,adsb.lol,por revisar,no se vio el aterrizaje,,archivo
+2026-12-10T01:27:06Z,ab619b,N832US,JUS410,USA Jet,sí,MD88,MD-88 carguero,125,21.1,MMIO,confirmado,KLRD,KLRD,confirmado,2026-12-10T02:12:53Z,2026-12-10T02:12:53Z,adsb.lol,una fuente,,,archivo
+2026-12-10T01:33:13Z,c01aa6,C-FKCJ,CJT906,Cargojet,sí,B752,Boeing 757-200F,187,39,MMSM,ruta,KCVG,KCVG,confirmado,2026-12-10T04:25:20Z,2026-12-10T04:25:20Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-10T01:51:30Z,c011b6,C-FGSJ,CJT950,Cargojet,sí,B763,Boeing 767-300F,445.2,57,MMQT,ruta,KCVG,KCVG,confirmado,2026-12-10T04:31:45Z,2026-12-10T04:31:45Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-10T02:11:28Z,c006d2,C-FCPD,CJT919,Cargojet,sí,B763,Boeing 767-300F,445.2,57,MMGL,confirmado,KCVG,KCVG,confirmado,2026-12-10T05:10:59Z,2026-12-10T05:10:59Z,adsb.lol,una fuente,,,archivo
+2026-12-10T02:26:26Z,a420af,N365UP,UPS301,UPS,sí,B763,Boeing 767-300F,445.2,57,MMMY,confirmado,KSDF,KSDF,confirmado,2026-12-10T04:39:59Z,2026-12-10T04:39:59Z,adsb.lol,una fuente,,,archivo
+2026-12-10T02:27:16Z,a313b4,N298FE,FDX82,FedEx,sí,B763,Boeing 767-300F,445.2,57,MMQT,ruta,KMEM,KMEM,confirmado,2026-12-10T04:31:32Z,2026-12-10T04:31:32Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-10T02:36:52Z,0d067e,XA-DHL,VTM193,Aeronaves TSM,sí,DC93,DC-9-30 carguero,,,MMMY,confirmado,KLRD,KBMI,confirmado,2026-12-10T07:04:11Z,2026-12-10T03:07:41Z,adsb.lol,una fuente,,,archivo
+2026-12-10T02:46:09Z,a504dd,N422UP,UPS321,UPS,sí,B752,Boeing 757-200F,187,39,MMSM,confirmado,KSDF,KSDF,confirmado,2026-12-10T05:34:55Z,2026-12-10T05:34:55Z,adsb.lol,una fuente,,,archivo
+2026-12-10T02:46:43Z,0d1101,,VTM2203,Aeronaves TSM,sí,,,,,MMUN,confirmado,,,por ver,,2026-12-10T13:13:20Z,adsb.lol,por revisar,puede ser un vuelo nacional,,archivo
+2026-12-10T02:57:27Z,0d1046,XA-VHF,VTM6602,Aeronaves TSM,sí,B733,Boeing 737-300F,112,19,MMCS,confirmado,,,por ver,,2026-12-10T12:09:36Z,adsb.lol,por revisar,puede ser un vuelo nacional,,archivo
+2026-12-10T03:00:46Z,ab6909,N834US,JUS458,USA Jet,sí,MD88,MD-88 carguero,125,21.1,,posible,KLRD,KLRD,confirmado,2026-12-10T04:07:11Z,2026-12-10T04:07:11Z,adsb.lol,por revisar,no se vio el despegue; puede ser un sobrevuelo,,archivo
+2026-12-10T03:02:40Z,a057eb,N121FE,FDX66,FedEx,sí,B763,Boeing 767-300F,445.2,57,MMGL,confirmado,KMEM,KMEM,confirmado,2026-12-10T05:21:37Z,2026-12-10T05:21:37Z,adsb.lol,una fuente,,,archivo
+2026-12-10T03:09:20Z,a0ae57,N143FE,FDX54,FedEx,sí,B763,Boeing 767-300F,445.2,57,MMTO,ruta,KMEM,KMEM,confirmado,2026-12-10T05:26:53Z,2026-12-10T05:26:53Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-10T03:14:27Z,0d08d7,XA-UVG,VTM663,Aeronaves TSM,sí,MD83,MD-83 carguero,125,21.1,MMCU,confirmado,KLRD,KTOL,confirmado,2026-12-10T07:46:59Z,2026-12-10T04:12:58Z,adsb.lol,una fuente,,,
+2026-12-10T03:18:02Z,c069de,C-GOCJ,CJT951,Cargojet,sí,B763,Boeing 767-300F,445.2,57,MMSM,ruta,KCVG,KCVG,confirmado,2026-12-10T06:09:38Z,2026-12-10T06:09:38Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-10T03:27:04Z,a75a24,N573G,AMF7177,Ameriflight,sí,SW4,Swearingen Metro,,,,posible,KLRD,KLRD,confirmado,2026-12-10T04:14:38Z,2026-12-10T04:14:38Z,adsb.lol,por revisar,no se vio el despegue; puede ser un sobrevuelo,,archivo
+2026-12-10T03:35:57Z,a09d22,N139FE,FDX68,FedEx,sí,B763,Boeing 767-300F,445.2,57,MMMY,confirmado,KMEM,KMEM,confirmado,2026-12-10T05:13:02Z,2026-12-10T05:13:02Z,adsb.lol,una fuente,,,archivo
+2026-12-10T03:39:24Z,c08412,C-GYAJ,CJT968,Cargojet,sí,B763,Boeing 767-300F,445.2,57,MMMY,confirmado,KCVG,KCVG,confirmado,2026-12-10T06:16:26Z,2026-12-10T06:16:26Z,adsb.lol,una fuente,,,archivo
+2026-12-10T03:41:31Z,0d0019,XA-ECA,VTM024,Aeronaves TSM,sí,B733,Boeing 737-300F,112,19,,posible,KLRD,KYIP,confirmado,2026-12-10T08:21:51Z,2026-12-10T08:21:51Z,adsb.lol,por revisar,no se vio el despegue; puede ser un sobrevuelo,,archivo
+2026-12-10T04:04:06Z,06a2e0,A7-BFS,QTR8147,Qatar Cargo,sí,B77L,Boeing 777F,652.7,107,MMSM,ruta,KATL,KATL,confirmado,2026-12-10T06:12:29Z,2026-12-10T06:12:29Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-10T04:12:00Z,0d089a,XA-UUT,VTM355,Aeronaves TSM,sí,DC93,DC-9-30 carguero,,,MMIO,confirmado,KLRD,KLRD,confirmado,2026-12-10T04:52:04Z,2026-12-10T04:52:04Z,adsb.lol,una fuente,,,archivo
+2026-12-10T04:38:06Z,3951c2,F-GUOC,AFR6721,Air France Cargo,sí,B77L,Boeing 777F,652.7,107,MMGL,ruta,LFPG,LFPG,confirmado,2026-12-10T14:32:12Z,2026-12-10T14:32:12Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-10T04:48:55Z,ad79e4,N968AF,AMF7175,Ameriflight,sí,SF34,SF34,,,MMGL,confirmado,KLRD,KYIP,confirmado,2026-12-10T11:50:37Z,2026-12-10T06:54:29Z,adsb.lol,una fuente,,,archivo
+2026-12-10T04:52:53Z,0d0d7e,XA-TIF,VTM5002,Aeronaves TSM,sí,B734,Boeing 737-400F,142.2,21,MMMY,confirmado,,,por ver,,2026-12-10T05:35:21Z,adsb.lol,por revisar,puede ser un vuelo nacional,,archivo
+2026-12-10T05:31:37Z,0d0b9a,XA-VCX,VTM304,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMGL,confirmado,KLRD,KSDF,confirmado,2026-12-10T09:45:00Z,2026-12-10T06:44:26Z,adsb.lol,una fuente,,,archivo
+2026-12-10T05:36:18Z,0d0b73,XA-VCS,VTM341,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMGL,confirmado,KLRD,KYIP,confirmado,2026-12-10T10:37:04Z,2026-12-10T06:55:54Z,adsb.lol,una fuente,,,archivo
+2026-12-10T05:41:56Z,0d0aa8,XA-UZI,VTM287,Aeronaves TSM,sí,MD83,MD-83 carguero,125,21.1,MMGL,confirmado,KLRD,KYIP,confirmado,2026-12-10T11:19:31Z,2026-12-10T07:02:53Z,adsb.lol,una fuente,,,archivo
+2026-12-10T05:43:20Z,0d0d52,XA-UFO,VTM941,Aeronaves TSM,sí,MD83,MD-83 carguero,125,21.1,MMMY,confirmado,KLRD,KBMI,confirmado,2026-12-10T10:05:51Z,2026-12-10T06:56:32Z,adsb.lol,una fuente,,,archivo
+2026-12-10T05:45:21Z,0d0ec9,XA-VFQ,VTM680,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMGL,confirmado,KLRD,KGYY,confirmado,2026-12-10T10:55:29Z,2026-12-10T07:05:00Z,adsb.lol,una fuente,,,archivo
+2026-12-10T06:33:42Z,3c70c1,D-ALFA,GEC8225,Lufthansa Cargo,sí,B77L,Boeing 777F,652.7,107,MMGL,confirmado,EDDF,EDDF,confirmado,2026-12-10T16:31:08Z,2026-12-10T16:31:08Z,adsb.lol,una fuente,,,archivo
+2026-12-10T06:39:40Z,0d0842,XA-UTX,VTM342,Aeronaves TSM,sí,MD82,MD-82 carguero,125,21.1,MMGL,confirmado,KLRD,KMCI,confirmado,2026-12-10T11:51:36Z,2026-12-10T07:58:59Z,adsb.lol,una fuente,,,archivo
+2026-12-10T08:01:49Z,c03261,C-FTCA,ACA7249,Air Canada Cargo,por confirmar,B763,Boeing 767-300F,445.2,57,MMSM,ruta,CYUL,CYUL,confirmado,2026-12-10T12:06:12Z,2026-12-10T12:06:12Z,adsb.lol,por revisar,falta confirmar que sea de carga; no se vio el despegue,,archivo
+2026-12-10T10:37:59Z,0d0c9e,XA-TBC,VTM948,Aeronaves TSM,sí,MD83,MD-83 carguero,125,21.1,,posible,KLRD,KYIP,confirmado,2026-12-10T15:25:14Z,2026-12-10T15:25:14Z,adsb.lol,por revisar,no se vio el despegue; puede ser un sobrevuelo,,archivo
+2026-12-10T10:59:27Z,abcf7f,N860GT,GTI588,Atlas Air,sí,B748,Boeing 747-8F,850,140,MMSM,confirmado,LEZG,LEZG,confirmado,2026-12-10T20:36:06Z,2026-12-10T20:36:06Z,adsb.lol,una fuente,,,archivo
+2026-12-10T11:21:45Z,896617,A6-EFY,UAE9919,Emirates SkyCargo,sí,B77L,Boeing 777F,652.7,107,MMSM,confirmado,SEQM,SEQM,confirmado,2026-12-10T15:19:00Z,2026-12-10T15:19:00Z,adsb.lol,una fuente,,,archivo
+2026-12-10T11:29:09Z,0d0c9c,XA-EST,ESF615,Estafeta,sí,B734,Boeing 737-400F,142.2,21,MMSM,confirmado,KMIA,KMIA,confirmado,2026-12-10T17:02:42Z,2026-12-10T17:02:42Z,adsb.lol,una fuente,,,archivo
+2026-12-10T12:21:37Z,0d0645,XA-UPS,VTM462,Aeronaves TSM,sí,DC93,DC-9-30 carguero,,,MMMY,confirmado,KLRD,CYXU,confirmado,2026-12-10T20:25:08Z,2026-12-10T12:49:23Z,adsb.lol,una fuente,,,archivo
+2026-12-10T12:53:21Z,4d0102,LX-VCC,CLX5164,Cargolux,sí,B748,Boeing 747-8F,850,140,MMGL,confirmado,KLAX,KLAX,confirmado,2026-12-10T15:52:08Z,2026-12-10T15:52:08Z,adsb.lol,una fuente,,,archivo
+2026-12-10T13:49:28Z,71c252,HL8252,KAL278,Korean Air Cargo,sí,B77L,Boeing 777F,652.7,107,MMGL,confirmado,CYVR,CYVR,confirmado,2026-12-10T18:33:26Z,2026-12-10T18:33:26Z,adsb.lol,una fuente,,RKSI,archivo
+2026-12-10T13:49:59Z,a97cb5,N710GT,GTI354,Atlas Air,sí,B77L,Boeing 777F,652.7,107,MMSM,confirmado,KLAX,KLAX,confirmado,2026-12-10T17:12:15Z,2026-12-10T17:12:15Z,adsb.lol,una fuente,,,archivo
+2026-12-10T14:33:04Z,a6329d,N499MC,GTI563,Atlas Air,sí,B744,Boeing 747-400F,675,110,MMSM,confirmado,LEZG,LEZG,confirmado,2026-12-10T23:59:55Z,2026-12-10T23:59:55Z,adsb.lol,una fuente,,,archivo
+2026-12-10T15:26:38Z,a0f230,N160FE,FDX254,FedEx,sí,B763,Boeing 767-300F,445.2,57,MMTO,ruta,KMEM,KMEM,confirmado,2026-12-10T17:49:44Z,2026-12-10T17:49:44Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-10T15:27:26Z,a0ae57,N143FE,FDX266,FedEx,sí,B763,Boeing 767-300F,445.2,57,MMGL,confirmado,KOAK,KOAK,confirmado,2026-12-10T19:42:56Z,2026-12-10T19:42:56Z,adsb.lol,una fuente,,,archivo
+2026-12-10T16:29:41Z,4cac46,EI-MYY,MAA3114,mas (MasAir),sí,A332,Airbus A330-200 carguero,453,60,MMSM,confirmado,KLAX,KLAX,confirmado,2026-12-10T20:05:20Z,2026-12-10T20:05:20Z,adsb.lol,una fuente,,ZSWX,archivo
+2026-12-10T17:10:19Z,0d0ee9,XA-LRL,WIN967,Awesome Cargo,sí,A332,Airbus A330-200 carguero,453,60,MMSM,confirmado,KLAX,KLAX,confirmado,2026-12-10T20:45:37Z,2026-12-10T20:45:37Z,adsb.lol,una fuente,,,archivo
+2026-12-10T19:06:41Z,a57ad0,N452PA,GTI8366,Atlas Air,sí,B744,Boeing 747-400F,675,110,MMGL,confirmado,KLAX,KLAX,confirmado,2026-12-10T22:07:41Z,2026-12-10T22:07:41Z,adsb.lol,una fuente,,,archivo
+2026-12-10T19:29:44Z,0d0c71,XA-EGC,VTM724,Aeronaves TSM,sí,SW4,Swearingen Metro,,,MMIO,confirmado,,,por ver,,2026-12-10T21:50:40Z,adsb.lol,por revisar,puede ser un vuelo nacional,,archivo
+2026-12-10T19:38:16Z,0d0ea9,XA-VFL,VTM692,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMIO,confirmado,KLRD,KCLE,confirmado,2026-12-10T23:59:59Z,2026-12-10T20:11:30Z,adsb.lol,una fuente,,,archivo
+2026-12-10T19:52:43Z,a6b4ac,N531FL,IFL531,IFL Group,sí,FA20,FA20,,,MMSM,confirmado,KLRD,KLRD,confirmado,2026-12-10T21:27:48Z,2026-12-10T21:27:48Z,adsb.lol,una fuente,,,archivo
+2026-12-10T20:38:15Z,c00586,C-FCCJ,CJT3370,Cargojet,sí,B763,Boeing 767-300F,445.2,57,MMMY,confirmado,KROC,CYHM,confirmado,2026-12-11T05:16:22Z,2026-12-11T05:16:22Z,adsb.lol,una fuente,,,archivo
+2026-12-10T21:33:02Z,0d0af3,XA-UZX,VTM289,Aeronaves TSM,sí,MD83,MD-83 carguero,125,21.1,MMIO,confirmado,KLRD,KTOL,confirmado,2026-12-11T08:44:27Z,2026-12-11T08:44:27Z,adsb.lol,una fuente,,,
+2026-12-10T21:38:28Z,a9bf60,N727US,JUS727,USA Jet,sí,B722,B722,,,MMIO,confirmado,KYIP,KYIP,confirmado,2026-12-11T00:33:49Z,2026-12-11T00:33:49Z,adsb.lol,una fuente,,,archivo
+2026-12-10T21:45:07Z,04008b,ET-ARI,ETH3516,Ethiopian Cargo,sí,B77L,Boeing 777F,652.7,107,MMSM,confirmado,SKBO,SKBO,ruta,,2026-12-10T22:25:09Z,adsb.lol,por revisar,no se vio el aterrizaje,,archivo
+2026-12-10T22:29:12Z,a68d2d,N521FL,IFL521,IFL Group,sí,FA20,FA20,,,MMIO,confirmado,KLRD,KLRD,confirmado,2026-12-10T23:14:28Z,2026-12-10T23:14:28Z,adsb.lol,una fuente,,,archivo
+2026-12-10T22:33:11Z,ab742e,N837US,JUS434,USA Jet,sí,MD88,MD-88 carguero,125,21.1,MMIO,confirmado,KLRD,KLRD,confirmado,2026-12-10T23:19:21Z,2026-12-10T23:19:21Z,adsb.lol,una fuente,,,archivo
+2026-12-10T23:31:24Z,a45f89,N381FL,TSU3811,Gulf & Caribbean Cargo,sí,CVLP,CVLP,,,MMCU,confirmado,KELP,KELP,confirmado,2026-12-11T00:09:06Z,2026-12-11T00:09:06Z,adsb.lol,una fuente,,,archivo
+2026-12-10T23:39:25Z,0d0ff1,XA-VHA,VTM527,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMIO,confirmado,,,por ver,,2026-12-10T23:54:02Z,adsb.lol,por revisar,puede ser un vuelo nacional,,archivo
+2026-12-10T23:47:50Z,0d0467,XA-ESA,VTM9987,Aeronaves TSM,sí,CRJ1,CRJ1,,,MMHO,confirmado,KPHX,KPHX,confirmado,2026-12-11T00:42:49Z,2026-12-11T00:42:49Z,adsb.lol,una fuente,,,archivo
+2026-12-10T23:55:23Z,0d0e82,XA-VFF,VTM679,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMIO,confirmado,KLRD,KLRD,confirmado,2026-12-11T00:29:15Z,2026-12-11T00:29:15Z,adsb.lol,una fuente,,,archivo
+2026-12-11T00:03:41Z,0d0ba2,XA-VDC,VTM290,Aeronaves TSM,sí,MD82,MD-82 carguero,125,21.1,MMIO,confirmado,KLRD,KTOL,confirmado,2026-12-11T07:20:27Z,2026-12-11T00:36:21Z,adsb.lol,una fuente,,,archivo
+2026-12-11T00:14:32Z,a9767f,N709FE,TSU7122,Gulf & Caribbean Cargo,sí,AT75,AT75,,,MMTJ,confirmado,KSAN,KSAN,confirmado,2026-12-11T00:32:18Z,2026-12-11T00:32:18Z,adsb.lol,una fuente,,,archivo
+2026-12-11T00:16:23Z,0c21ad,HP-2210DAE,JOS215,DHL de Guatemala,sí,B752,Boeing 757-200F,187,39,MMSM,confirmado,MPTO,MPTO,confirmado,2026-12-11T05:56:28Z,2026-12-11T05:56:28Z,adsb.lol,una fuente,,,archivo
+2026-12-11T00:31:57Z,780c5d,B-2093,CAO1010,Air China Cargo,sí,B77L,Boeing 777F,652.7,107,MMSM,ruta,KLAX,KLAX,confirmado,2026-12-11T02:01:07Z,2026-12-11T02:01:07Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-11T00:37:34Z,ab6909,N834US,JUS458,USA Jet,sí,MD88,MD-88 carguero,125,21.1,,posible,KLRD,KMCI,confirmado,2026-12-11T04:34:55Z,2026-12-11T04:34:55Z,adsb.lol,por revisar,no se vio el despegue; puede ser un sobrevuelo,,archivo
+2026-12-11T00:39:27Z,0d0e4e,XA-VEZ,VTM708,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMIO,confirmado,KLRD,KGMU,confirmado,2026-12-11T04:44:33Z,2026-12-11T01:20:12Z,adsb.lol,una fuente,,,archivo
+2026-12-11T00:58:18Z,0d0468,XA-SPO,VTM939,Aeronaves TSM,sí,CRJ1,CRJ1,,,MMHO,confirmado,KELP,KELP,confirmado,2026-12-11T01:46:14Z,2026-12-11T01:46:14Z,adsb.lol,una fuente,,,archivo
+2026-12-11T01:12:20Z,4d0118,LX-VCN,CLX6694,Cargolux,sí,B748,Boeing 747-8F,850,140,MMGL,confirmado,KIAH,KIAH,confirmado,2026-12-11T02:52:58Z,2026-12-11T02:52:58Z,adsb.lol,una fuente,,,archivo
+2026-12-11T01:21:21Z,adbe2c,N985ES,AMF7124,Ameriflight,sí,SF34,SF34,,,MMIO,confirmado,KLRD,KDFW,confirmado,2026-12-11T04:15:54Z,2026-12-11T02:33:11Z,adsb.lol,una fuente,,,archivo
+2026-12-11T01:30:56Z,c01aa6,C-FKCJ,CJT906,Cargojet,sí,B752,Boeing 757-200F,187,39,MMSM,confirmado,KCVG,KCVG,confirmado,2026-12-11T04:33:41Z,2026-12-11T04:33:41Z,adsb.lol,una fuente,,,archivo
+2026-12-11T01:38:27Z,0d1077,,VTM534,Aeronaves TSM,sí,,,,,MMHO,confirmado,,,por ver,,2026-12-11T03:12:14Z,adsb.lol,por revisar,puede ser un vuelo nacional,,archivo
+2026-12-11T01:54:10Z,a0cab1,N150FE,FDX54,FedEx,sí,B763,Boeing 767-300F,445.2,57,MMGL,confirmado,KMEM,KMEM,confirmado,2026-12-11T06:43:44Z,2026-12-11T06:43:44Z,adsb.lol,una fuente,,,archivo
+2026-12-11T01:55:03Z,0d1126,XA-VHV,VTM109,Aeronaves TSM,sí,B734,Boeing 737-400F,142.2,21,MMCU,confirmado,KLRD,KLRD,confirmado,2026-12-11T02:51:21Z,2026-12-11T02:51:21Z,adsb.lol,una fuente,,,archivo
+2026-12-11T02:01:24Z,a4959a,N395CM,ATN1275,Air Transport International,sí,B763,Boeing 767-300F,445.2,57,,posible,KMIA,KMIA,confirmado,2026-12-11T03:12:27Z,2026-12-11T03:12:27Z,adsb.lol,por revisar,no se vio el despegue; puede ser un sobrevuelo,,archivo
+2026-12-11T02:04:49Z,4cadab,EI-MAF,MAA8741,mas (MasAir),sí,A333,Airbus A330-300P2F,526,62,MMSM,confirmado,SPJC,SPJC,confirmado,2026-12-11T07:10:25Z,2026-12-11T07:10:25Z,adsb.lol,una fuente,,,archivo
+2026-12-11T02:18:45Z,a58ded,N457UP,UPS301,UPS,sí,B752,Boeing 757-200F,187,39,MMMY,confirmado,KSDF,KSDF,confirmado,2026-12-11T04:47:52Z,2026-12-11T04:47:52Z,adsb.lol,una fuente,,,archivo
+2026-12-11T02:29:49Z,c006d2,C-FCPD,CJT919,Cargojet,sí,B763,Boeing 767-300F,445.2,57,MMGL,confirmado,KCVG,KCVG,confirmado,2026-12-11T05:54:40Z,2026-12-11T05:54:40Z,adsb.lol,una fuente,,,archivo
+2026-12-11T02:35:11Z,a4771b,N387UP,UPS313,UPS,sí,B763,Boeing 767-300F,445.2,57,MMGL,confirmado,KSDF,KSDF,confirmado,2026-12-11T05:42:08Z,2026-12-11T05:42:08Z,adsb.lol,una fuente,,,archivo
+2026-12-11T02:38:10Z,7800eb,B-2010,CSG2522,China Southern Cargo,sí,B77L,Boeing 777F,652.7,107,MMSM,ruta,KLAX,ZSPD,ruta,,2026-12-11T17:48:08Z,adsb.lol,por revisar,no se vio el despegue; no se vio el aterrizaje,,archivo
+2026-12-11T02:40:48Z,a49951,N396CM,AJT732,Amerijet,sí,B763,Boeing 767-300F,445.2,57,MMSM,confirmado,KMIA,KMIA,confirmado,2026-12-11T05:05:32Z,2026-12-11T05:05:32Z,adsb.lol,una fuente,,,archivo
+2026-12-11T02:48:35Z,c011b6,C-FGSJ,CJT950,Cargojet,sí,B763,Boeing 767-300F,445.2,57,MMQT,ruta,KCVG,KCVG,confirmado,2026-12-11T05:48:35Z,2026-12-11T05:48:35Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-11T02:50:42Z,acb27c,N917UP,UPS321,UPS,sí,B763,Boeing 767-300F,445.2,57,MMSM,confirmado,KSDF,KSDF,confirmado,2026-12-11T05:53:53Z,2026-12-11T05:53:53Z,adsb.lol,una fuente,,,archivo
+2026-12-11T02:52:52Z,0d1101,,VTM2203,Aeronaves TSM,sí,,,,,MMUN,confirmado,,,por ver,,2026-12-11T14:48:58Z,adsb.lol,por revisar,puede ser un vuelo nacional,,archivo
+2026-12-11T03:09:04Z,a313b4,N298FE,FDX82,FedEx,sí,B763,Boeing 767-300F,445.2,57,MMQT,ruta,KMEM,KMEM,confirmado,2026-12-11T05:22:31Z,2026-12-11T05:22:31Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-11T03:19:46Z,c069de,C-GOCJ,CJT951,Cargojet,sí,B763,Boeing 767-300F,445.2,57,MMSM,ruta,KCVG,KCVG,confirmado,2026-12-11T06:32:36Z,2026-12-11T06:32:36Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-11T03:25:09Z,c04599,C-GAJG,CJT968,Cargojet,sí,B763,Boeing 767-300F,445.2,57,MMMY,confirmado,KCVG,KCVG,confirmado,2026-12-11T06:13:24Z,2026-12-11T06:13:24Z,adsb.lol,una fuente,,,archivo
+2026-12-11T03:31:14Z,3c70c3,D-ALFC,GEC8223,Lufthansa Cargo,sí,B77L,Boeing 777F,652.7,107,MMMY,confirmado,EDDF,EDDF,confirmado,2026-12-11T12:42:55Z,2026-12-11T12:42:55Z,adsb.lol,una fuente,,,archivo
+2026-12-11T03:39:04Z,0d0f57,XA-URL,VTM575,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMGL,confirmado,KLRD,KYIP,confirmado,2026-12-11T09:27:26Z,2026-12-11T04:57:13Z,adsb.lol,una fuente,,,archivo
+2026-12-11T03:41:33Z,a0ae57,N143FE,FDX66,FedEx,sí,B763,Boeing 767-300F,445.2,57,MMGL,confirmado,KMEM,KMEM,confirmado,2026-12-11T06:07:51Z,2026-12-11T06:07:51Z,adsb.lol,una fuente,,,archivo
+2026-12-11T03:46:45Z,a095b4,N137FE,FDX68,FedEx,sí,B763,Boeing 767-300F,445.2,57,MMMY,confirmado,KMEM,KMEM,confirmado,2026-12-11T05:41:02Z,2026-12-11T05:41:02Z,adsb.lol,una fuente,,,archivo
+2026-12-11T03:59:32Z,0d0d1c,XA-TSM,VTM945,Aeronaves TSM,sí,MD83,MD-83 carguero,125,21.1,,posible,KLRD,KYIP,confirmado,2026-12-11T09:23:04Z,2026-12-11T09:23:04Z,adsb.lol,por revisar,no se vio el despegue; puede ser un sobrevuelo,,archivo
+2026-12-11T04:14:53Z,0d0fd7,XA-VGX,VTM720,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMGL,confirmado,KLRD,KMCI,confirmado,2026-12-11T08:33:12Z,2026-12-11T05:40:36Z,adsb.lol,una fuente,,,archivo
+2026-12-11T05:01:58Z,0d0b14,XA-VAD,VTM392,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMGL,confirmado,KLRD,KGYY,confirmado,2026-12-11T09:59:31Z,2026-12-11T06:15:43Z,adsb.lol,una fuente,,,archivo
+2026-12-11T05:50:04Z,0d0fc0,XA-VGY,VTM9905,Aeronaves TSM,sí,B734,Boeing 737-400F,142.2,21,MMMY,confirmado,,,por ver,,2026-12-11T11:22:53Z,adsb.lol,por revisar,puede ser un vuelo nacional,,archivo
+2026-12-11T06:08:04Z,0d09a2,XA-UXI,VTM558,Aeronaves TSM,sí,MD82,MD-82 carguero,125,21.1,MMMY,confirmado,KLRD,KBMI,confirmado,2026-12-11T11:02:06Z,2026-12-11T06:38:12Z,adsb.lol,una fuente,,,archivo
+2026-12-11T06:21:53Z,0d0b9a,XA-VCX,VTM304,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMGL,confirmado,KLRD,KYIP,confirmado,2026-12-11T11:58:29Z,2026-12-11T07:37:29Z,adsb.lol,una fuente,,,archivo
+2026-12-11T08:52:10Z,0d0b20,XA-VBF,VTM356,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMSM,confirmado,KLRD,KDAY,confirmado,2026-12-11T14:10:09Z,2026-12-11T10:12:12Z,adsb.lol,una fuente,,,archivo
+2026-12-11T10:10:35Z,4cac45,EI-MAA,MAA6441,mas (MasAir),sí,A332,Airbus A330-200 carguero,453,60,MMSM,confirmado,SBKP,SBKP,confirmado,2026-12-11T22:56:29Z,2026-12-11T22:56:29Z,adsb.lol,una fuente,,,archivo
+2026-12-11T10:58:30Z,a97cb5,N710GT,GTI8742,Atlas Air,sí,B77L,Boeing 777F,652.7,107,MMGL,confirmado,KLAX,KLAX,confirmado,2026-12-11T14:22:11Z,2026-12-11T14:22:11Z,adsb.lol,una fuente,,,archivo
+2026-12-11T11:39:23Z,0d0c9c,XA-EST,ESF615,Estafeta,sí,B734,Boeing 737-400F,142.2,21,MMSM,confirmado,KMIA,KMIA,confirmado,2026-12-11T17:24:48Z,2026-12-11T17:24:48Z,adsb.lol,una fuente,,,archivo
+2026-12-11T11:48:17Z,a3a9d2,N335QT,TNO4276,AeroUnion,sí,A332,Airbus A330-200 carguero,453,60,MMSM,confirmado,KMIA,KMIA,confirmado,2026-12-11T14:21:32Z,2026-12-11T14:21:32Z,adsb.lol,una fuente,,,archivo
+2026-12-11T13:28:49Z,0d0724,XA-UQT,VTM147,Aeronaves TSM,sí,DC93,DC-9-30 carguero,,,MMMY,confirmado,,,por ver,,2026-12-11T20:26:53Z,adsb.lol,por revisar,puede ser un vuelo nacional,,archivo
+2026-12-11T14:33:12Z,0d1046,XA-VHF,VTM6601,Aeronaves TSM,sí,B733,Boeing 737-300F,112,19,MMCS,confirmado,,,por ver,,2026-12-11T16:03:28Z,adsb.lol,por revisar,puede ser un vuelo nacional,,archivo
+2026-12-11T14:36:27Z,a3b140,N337QT,TNO7088,AeroUnion,sí,A333,Airbus A330-300P2F,526,62,MMGL,confirmado,KLAX,KLAX,confirmado,2026-12-11T17:56:05Z,2026-12-11T17:56:05Z,adsb.lol,una fuente,,,archivo
+2026-12-11T15:10:17Z,a0dd44,N155FE,FDX9120,FedEx,sí,B763,Boeing 767-300F,445.2,57,MMMY,confirmado,KMEM,KMEM,confirmado,2026-12-11T17:05:16Z,2026-12-11T17:05:16Z,adsb.lol,una fuente,,,archivo
+2026-12-11T15:35:08Z,0d0d7f,XA-ADQ,VTM529,Aeronaves TSM,sí,B734,Boeing 737-400F,142.2,21,MMMY,confirmado,,,por ver,,2026-12-11T16:24:28Z,adsb.lol,por revisar,puede ser un vuelo nacional,,archivo
+2026-12-11T15:37:57Z,0d0c1c,XA-VDR,VTM122,Aeronaves TSM,sí,MD83,MD-83 carguero,125,21.1,,cerca,KLRD,KLRD,confirmado,2026-12-11T21:22:00Z,2026-12-11T21:22:00Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-11T16:04:01Z,a0ce68,N151FE,FDX266,FedEx,sí,B763,Boeing 767-300F,445.2,57,MMGL,confirmado,KOAK,KOAK,confirmado,2026-12-11T19:54:08Z,2026-12-11T19:54:08Z,adsb.lol,una fuente,,,archivo
+2026-12-11T16:22:13Z,0d0c07,XA-VDL,VTM787,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMIO,confirmado,KLRD,KFWA,confirmado,2026-12-12T02:56:19Z,2026-12-12T02:56:19Z,adsb.lol,una fuente,,,archivo
+2026-12-11T17:06:21Z,0d08d7,XA-UVG,VTM663,Aeronaves TSM,sí,MD83,MD-83 carguero,125,21.1,MMMY,confirmado,,,por ver,,2026-12-11T17:55:44Z,adsb.lol,por revisar,puede ser un vuelo nacional,,archivo
+2026-12-11T18:17:11Z,0d115a,XA-ARU,WIN961,Awesome Cargo,sí,A332,Airbus A330-200 carguero,453,60,,cerca,KLAX,RKSI,confirmado,2026-12-12T13:35:01Z,2026-12-12T13:35:01Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-11T18:38:52Z,c05857,C-GHLU,ACA7326,Air Canada Cargo,por confirmar,B763,Boeing 767-300F,445.2,57,MMGL,confirmado,,,por ver,,2026-12-11T18:42:02Z,adsb.lol,por revisar,falta confirmar que sea de carga; puede ser un vuelo nacional,,archivo
+2026-12-11T18:50:29Z,0d0a7d,XA-UZC,VTM990,Aeronaves TSM,sí,MD82,MD-82 carguero,125,21.1,MMIO,confirmado,KLRD,KMCI,confirmado,2026-12-11T22:30:00Z,2026-12-11T19:23:03Z,adsb.lol,una fuente,,,archivo
+2026-12-11T19:06:45Z,0d1020,XA-VHC,VTM7723,Aeronaves TSM,sí,CRJ2,CRJ2,,,,posible,KLRD,CYXU,confirmado,2026-12-12T00:02:44Z,2026-12-12T00:02:44Z,adsb.lol,por revisar,no se vio el despegue; puede ser un sobrevuelo,,archivo
+2026-12-11T19:16:15Z,4cadab,EI-MAF,MAA6850,mas (MasAir),sí,A333,Airbus A330-300P2F,526,62,MMSM,confirmado,KLAX,KLAX,confirmado,2026-12-11T23:29:39Z,2026-12-11T23:29:39Z,adsb.lol,una fuente,,,archivo
+2026-12-11T19:54:29Z,a96ecb,N707CK,CKS810,Kalitta Air,sí,B744,Boeing 747-400F,675,110,MMSM,ruta,PANC,PANC,confirmado,2026-12-12T03:49:31Z,2026-12-12T03:49:31Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-11T20:29:38Z,c04394,C-FZPJ,CJT3370,Cargojet,sí,PA31,PA31,,,MMMY,confirmado,KROC,CYHM,confirmado,2026-12-12T04:36:25Z,2026-12-12T04:36:25Z,adsb.lol,una fuente,,,archivo
+2026-12-11T21:53:31Z,c05857,C-GHLU,ACA7327,Air Canada Cargo,por confirmar,B763,Boeing 767-300F,445.2,57,MMSM,confirmado,CYYZ,CYYZ,confirmado,2026-12-12T02:11:42Z,2026-12-12T02:11:42Z,adsb.lol,por revisar,falta confirmar que sea de carga,,archivo
+2026-12-11T22:32:07Z,0c21ae,HP-2310DAE,JOS5217,DHL de Guatemala,sí,B752,Boeing 757-200F,187,39,MMSM,confirmado,MGGT,MGGT,ruta,,2026-12-11T23:17:28Z,adsb.lol,por revisar,no se vio el aterrizaje,,archivo
+2026-12-11T23:41:12Z,a45f89,N381FL,TSU3811,Gulf & Caribbean Cargo,sí,CVLP,CVLP,,,MMCU,confirmado,KELP,KELP,ruta,,2026-12-11T23:59:46Z,adsb.lol,por revisar,no se vio el aterrizaje,,archivo
+2026-12-12T00:28:27Z,0d0842,XA-UTX,VTM342,Aeronaves TSM,sí,MD82,MD-82 carguero,125,21.1,MMIO,confirmado,KLRD,KTOL,confirmado,2026-12-12T04:53:15Z,2026-12-12T01:03:04Z,adsb.lol,una fuente,,,archivo
+2026-12-12T01:16:55Z,0d0ed2,XA-VFT,VTM939,Aeronaves TSM,sí,B734,Boeing 737-400F,142.2,21,MMHO,confirmado,KELP,KELP,confirmado,2026-12-12T02:03:57Z,2026-12-12T02:03:57Z,adsb.lol,una fuente,,,archivo
+2026-12-12T01:23:09Z,0d0e82,XA-VFF,VTM679,Aeronaves TSM,sí,CRJ2,CRJ2,,,,posible,KLRD,KLRD,confirmado,2026-12-12T05:32:31Z,2026-12-12T05:32:31Z,adsb.lol,por revisar,no se vio el despegue; puede ser un sobrevuelo,,archivo
+2026-12-12T01:34:27Z,a9767f,N709FE,TSU7122,Gulf & Caribbean Cargo,sí,AT75,AT75,,,MMTJ,confirmado,KSAN,KSAN,confirmado,2026-12-12T01:53:53Z,2026-12-12T01:53:53Z,adsb.lol,una fuente,,,archivo
+2026-12-12T02:24:46Z,0d0af2,XA-UZV,VTM288,Aeronaves TSM,sí,MD83,MD-83 carguero,125,21.1,MMIO,confirmado,,,por ver,,2026-12-12T03:05:43Z,adsb.lol,por revisar,puede ser un vuelo nacional,,archivo
+2026-12-12T02:29:27Z,a3f579,N354UP,UPS301,UPS,sí,B763,Boeing 767-300F,445.2,57,MMMY,confirmado,KSDF,KSDF,confirmado,2026-12-12T04:48:09Z,2026-12-12T04:48:09Z,adsb.lol,una fuente,,,archivo
+2026-12-12T02:29:52Z,a4d5f0,N410UP,UPS321,UPS,sí,B752,Boeing 757-200F,187,39,MMSM,confirmado,KSDF,KSDF,confirmado,2026-12-12T05:28:21Z,2026-12-12T05:28:21Z,adsb.lol,una fuente,,,archivo
+2026-12-12T02:33:03Z,a313b4,N298FE,FDX82,FedEx,sí,B763,Boeing 767-300F,445.2,57,MMQT,ruta,KMEM,KMEM,confirmado,2026-12-12T04:43:13Z,2026-12-12T04:43:13Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-12T02:35:09Z,c04599,C-GAJG,CJT919,Cargojet,sí,B763,Boeing 767-300F,445.2,57,MMGL,ruta,KCVG,KCVG,confirmado,2026-12-12T05:36:09Z,2026-12-12T05:36:09Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-12T02:37:52Z,a0ce68,N151FE,FDX66,FedEx,sí,B763,Boeing 767-300F,445.2,57,MMGL,confirmado,KMEM,KMEM,confirmado,2026-12-12T05:15:25Z,2026-12-12T05:15:25Z,adsb.lol,una fuente,,,archivo
+2026-12-12T02:42:17Z,c011b6,C-FGSJ,CJT950,Cargojet,sí,B763,Boeing 767-300F,445.2,57,MMQT,ruta,KCVG,KCVG,confirmado,2026-12-12T05:38:16Z,2026-12-12T05:38:16Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-12T02:47:13Z,a36659,N318UP,UPS313,UPS,sí,B763,Boeing 767-300F,445.2,57,MMGL,confirmado,KSDF,KSDF,confirmado,2026-12-12T06:06:24Z,2026-12-12T06:06:24Z,adsb.lol,una fuente,,,archivo
+2026-12-12T02:50:26Z,0d0dc4,XA-ADS,VTM300,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMIO,confirmado,KLRD,KSDF,confirmado,2026-12-12T07:12:58Z,2026-12-12T03:32:03Z,adsb.lol,una fuente,,,archivo
+2026-12-12T02:51:51Z,0d1077,,VTM534,Aeronaves TSM,sí,,,,,,posible,KLRD,KTOL,confirmado,2026-12-12T07:52:51Z,2026-12-12T07:52:51Z,adsb.lol,por revisar,no se vio el despegue; puede ser un sobrevuelo,,archivo
+2026-12-12T03:01:27Z,0d1193,,VTM9905,Aeronaves TSM,sí,,,,,MMTJ,confirmado,,,por ver,,2026-12-12T11:51:01Z,adsb.lol,por revisar,puede ser un vuelo nacional,,archivo
+2026-12-12T03:27:08Z,0d0b30,XA-VCB,VTM293,Aeronaves TSM,sí,MD83,MD-83 carguero,125,21.1,MMIO,confirmado,KLRD,KGYY,confirmado,2026-12-12T07:36:21Z,2026-12-12T04:07:48Z,adsb.lol,una fuente,,,archivo
+2026-12-12T03:33:20Z,c069de,C-GOCJ,CJT968,Cargojet,sí,B763,Boeing 767-300F,445.2,57,MMMY,confirmado,KCVG,KCVG,confirmado,2026-12-12T06:16:47Z,2026-12-12T06:16:47Z,adsb.lol,una fuente,,,archivo
+2026-12-12T03:54:44Z,a0ae57,N143FE,FDX68,FedEx,sí,B763,Boeing 767-300F,445.2,57,MMMY,confirmado,KMEM,KMEM,confirmado,2026-12-12T05:53:05Z,2026-12-12T05:53:05Z,adsb.lol,una fuente,,,archivo
+2026-12-12T03:55:32Z,a09d22,N139FE,FDX54,FedEx,sí,B763,Boeing 767-300F,445.2,57,MMTO,ruta,KMEM,KMEM,confirmado,2026-12-12T06:16:57Z,2026-12-12T06:16:57Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-12T04:19:11Z,0d0fd7,XA-VGX,VTM720,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMGL,confirmado,KLRD,KMCI,confirmado,2026-12-12T09:08:36Z,2026-12-12T05:35:11Z,adsb.lol,una fuente,,,archivo
+2026-12-12T04:26:14Z,0d0ddf,XA-VEW,VTM912,Aeronaves TSM,sí,B734,Boeing 737-400F,142.2,21,MMCU,confirmado,KLRD,KCLE,confirmado,2026-12-12T09:30:29Z,2026-12-12T05:25:20Z,adsb.lol,una fuente,,,
+2026-12-12T05:17:22Z,0d0b73,XA-VCS,VTM341,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMGL,confirmado,KLRD,KSDF,confirmado,2026-12-12T09:28:09Z,2026-12-12T06:45:10Z,adsb.lol,una fuente,,,archivo
+2026-12-12T05:27:44Z,0d0efd,XA-VGB,VTM5002,Aeronaves TSM,sí,B734,Boeing 737-400F,142.2,21,MMMY,confirmado,KELP,KELP,confirmado,2026-12-12T14:26:30Z,2026-12-12T14:26:30Z,adsb.lol,una fuente,,,archivo
+2026-12-12T05:29:08Z,a3b140,N337QT,TNO7083,AeroUnion,sí,A333,Airbus A330-300P2F,526,62,MMSM,confirmado,SKBO,SKBO,ruta,,2026-12-12T06:08:33Z,adsb.lol,por revisar,no se vio el aterrizaje,,archivo
+2026-12-12T05:50:27Z,4cadab,EI-MAF,MAA6710,mas (MasAir),sí,A333,Airbus A330-300P2F,526,62,MMGL,confirmado,,,por ver,,2026-12-12T22:29:33Z,adsb.lol,por revisar,puede ser un vuelo nacional,,archivo
+2026-12-12T06:01:29Z,0d0019,XA-ECA,VTM024,Aeronaves TSM,sí,B733,Boeing 737-300F,112,19,,posible,KLRD,KTOL,confirmado,2026-12-12T11:06:04Z,2026-12-12T11:06:04Z,adsb.lol,por revisar,no se vio el despegue; puede ser un sobrevuelo,,archivo
+2026-12-12T06:12:48Z,0d0e85,XA-VFK,VTM685,Aeronaves TSM,sí,B733,Boeing 737-300F,112,19,MMMY,confirmado,KLRD,KBMI,confirmado,2026-12-12T11:54:05Z,2026-12-12T06:49:15Z,adsb.lol,una fuente,,,archivo
+2026-12-12T07:22:52Z,3c70c5,D-ALFE,GEC8225,Lufthansa Cargo,sí,B77L,Boeing 777F,652.7,107,MMGL,confirmado,EDDF,EDDF,confirmado,2026-12-12T17:57:05Z,2026-12-12T17:57:05Z,adsb.lol,una fuente,,,archivo
+2026-12-12T07:32:13Z,0d0aa8,XA-UZI,VTM288,Aeronaves TSM,sí,MD83,MD-83 carguero,125,21.1,MMGL,confirmado,KLRD,KLRD,confirmado,2026-12-12T08:49:21Z,2026-12-12T08:49:21Z,adsb.lol,una fuente,,,archivo
+2026-12-12T08:30:18Z,a4cb6f,N408MC,GTI877,Atlas Air,sí,B744,Boeing 747-400F,675,110,MMSM,confirmado,KLAX,KLAX,confirmado,2026-12-12T12:20:28Z,2026-12-12T12:20:28Z,adsb.lol,una fuente,,,archivo
+2026-12-12T09:04:23Z,c04eb6,C-GDUZ,ACA7249,Air Canada Cargo,por confirmar,B763,Boeing 767-300F,445.2,57,MMSM,confirmado,CYUL,CYUL,confirmado,2026-12-12T13:25:39Z,2026-12-12T13:25:39Z,adsb.lol,por revisar,falta confirmar que sea de carga,,archivo
+2026-12-12T09:50:23Z,0d0ec9,XA-VFQ,VTM680,Aeronaves TSM,sí,CRJ2,CRJ2,,,,posible,KLRD,KTOL,confirmado,2026-12-12T14:33:12Z,2026-12-12T14:33:12Z,adsb.lol,por revisar,no se vio el despegue; puede ser un sobrevuelo,,archivo
+2026-12-12T14:20:09Z,600b20,4K-SW800,AZG1744,Silk Way West,sí,B744,Boeing 747-400F,675,110,MMGL,confirmado,KDFW,KDFW,confirmado,2026-12-12T16:19:49Z,2026-12-12T16:19:49Z,adsb.lol,una fuente,,,archivo
+2026-12-12T15:18:28Z,71c226,HL8226,KAL278,Korean Air Cargo,sí,B77L,Boeing 777F,652.7,107,MMGL,confirmado,CYVR,CYVR,confirmado,2026-12-12T20:37:31Z,2026-12-12T20:37:31Z,adsb.lol,una fuente,,RKSI,archivo
+2026-12-12T16:30:22Z,c006d2,C-FCPD,CJT966,Cargojet,sí,B763,Boeing 767-300F,445.2,57,MMMY,confirmado,KCVG,KCVG,confirmado,2026-12-12T19:22:32Z,2026-12-12T19:22:32Z,adsb.lol,una fuente,,,archivo
+2026-12-12T17:59:34Z,0d0f57,XA-URL,VTM575,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMHO,confirmado,,,por ver,,2026-12-12T19:28:02Z,adsb.lol,por revisar,puede ser un vuelo nacional,,archivo
+2026-12-12T18:08:15Z,0d0cd0,XA-EEE,VTM503,Aeronaves TSM,sí,SW4,Swearingen Metro,,,MMHO,confirmado,,,por ver,,2026-12-12T20:54:21Z,adsb.lol,por revisar,puede ser un vuelo nacional,,archivo
+2026-12-12T18:37:04Z,a6b4ac,N531FL,IFL531,IFL Group,sí,FA20,FA20,,,,cerca,KLRD,KLRD,confirmado,2026-12-12T19:05:21Z,2026-12-12T19:05:21Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-12T19:52:23Z,4cac46,EI-MYY,MAA8361,mas (MasAir),sí,A332,Airbus A330-200 carguero,453,60,MMSM,confirmado,,,desconocido,,2026-12-12T23:06:27Z,adsb.lol,por revisar,no se vio el aterrizaje,,archivo
+2026-12-12T21:38:52Z,0d0ee9,XA-LRL,WIN967,Awesome Cargo,sí,A332,Airbus A330-200 carguero,453,60,MMSM,confirmado,KLAX,RKSI,confirmado,2026-12-13T17:39:22Z,2026-12-13T17:39:22Z,adsb.lol,una fuente,,,archivo
+2026-12-12T23:40:37Z,780bb6,B-2095,CAO3126,Air China Cargo,sí,B77L,Boeing 777F,652.7,107,MMSM,confirmado,KLAX,KLAX,confirmado,2026-12-13T03:26:43Z,2026-12-13T03:26:43Z,adsb.lol,una fuente,,,archivo
+2026-12-12T23:44:43Z,0d08d7,XA-UVG,VTM663,Aeronaves TSM,sí,MD83,MD-83 carguero,125,21.1,MMCU,confirmado,,,por ver,,2026-12-12T23:46:27Z,adsb.lol,por revisar,puede ser un vuelo nacional,,archivo
+2026-12-13T00:32:48Z,0d0b14,XA-VAD,VTM392,Aeronaves TSM,sí,CRJ2,CRJ2,,,,posible,KLRD,KMCI,confirmado,2026-12-13T04:18:43Z,2026-12-13T04:18:43Z,adsb.lol,por revisar,no se vio el despegue; puede ser un sobrevuelo,,archivo
+2026-12-13T00:42:19Z,a03423,N112FE,FDX168,FedEx,sí,B763,Boeing 767-300F,445.2,57,MMMY,confirmado,KMEM,KMEM,confirmado,2026-12-13T02:33:12Z,2026-12-13T02:33:12Z,adsb.lol,una fuente,,,archivo
+2026-12-13T01:08:42Z,a30ffd,N297FE,FDX154,FedEx,sí,B763,Boeing 767-300F,445.2,57,MMTO,ruta,KMEM,KMEM,confirmado,2026-12-13T03:40:13Z,2026-12-13T03:40:13Z,adsb.lol,por revisar,no se vio el despegue,,archivo
+2026-12-13T01:51:25Z,0d0724,XA-UQT,VTM147,Aeronaves TSM,sí,DC93,DC-9-30 carguero,,,,posible,KLRD,KSDF,confirmado,2026-12-13T06:25:47Z,2026-12-13T06:25:47Z,adsb.lol,por revisar,no se vio el despegue; puede ser un sobrevuelo,,archivo
+2026-12-13T03:03:27Z,a05434,N120FE,FDX9122,FedEx,sí,B763,Boeing 767-300F,445.2,57,MMGL,confirmado,KMEM,KMEM,confirmado,2026-12-13T05:37:05Z,2026-12-13T05:37:05Z,adsb.lol,una fuente,,,archivo
+2026-12-13T03:19:25Z,a0cab1,N150FE,FDX66,FedEx,sí,B763,Boeing 767-300F,445.2,57,MMGL,confirmado,KMEM,KMEM,confirmado,2026-12-13T05:43:31Z,2026-12-13T05:43:31Z,adsb.lol,una fuente,,,archivo
+2026-12-13T04:00:40Z,7807bb,B-2080,CSG2501,China Southern Cargo,sí,B77L,Boeing 777F,652.7,107,MMSM,confirmado,,,desconocido,,2026-12-13T23:59:50Z,adsb.lol,por revisar,no se vio el aterrizaje,,archivo
+2026-12-13T04:18:21Z,0d0c9f,XA-TRQ,VTM484,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMGL,confirmado,KLRD,CYXU,confirmado,2026-12-13T10:35:56Z,2026-12-13T05:33:10Z,adsb.lol,una fuente,,,
 2026-12-13T04:28:57Z,0d0f38,XA-VGM,VTM414,Aeronaves TSM,sí,DC93,DC-9-30 carguero,,,MMGL,confirmado,KLRD,KSDF,confirmado,2026-12-13T09:25:25Z,2026-12-13T05:43:00Z,adsb.lol,una fuente,,,
+2026-12-13T04:47:04Z,0d1020,XA-VHC,VTM7723,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMGL,confirmado,KLRD,KMCI,confirmado,2026-12-13T08:25:17Z,2026-12-13T06:39:47Z,adsb.lol,una fuente,,,archivo
+2026-12-13T04:54:38Z,0d0b20,XA-VBF,VTM356,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMGL,confirmado,KLRD,KTOL,confirmado,2026-12-13T09:36:22Z,2026-12-13T06:22:43Z,adsb.lol,una fuente,,,archivo
+2026-12-13T05:03:23Z,0d0c07,XA-VDL,VTM787,Aeronaves TSM,sí,CRJ2,CRJ2,,,MMGL,confirmado,KLRD,KTOL,confirmado,2026-12-13T10:18:28Z,2026-12-13T06:20:42Z,adsb.lol,una fuente,,,archivo
+2026-12-13T05:14:25Z,4d0114,LX-VCK,CLX5166,Cargolux,sí,B748,Boeing 747-8F,850,140,MMGL,confirmado,ELLX,ELLX,confirmado,2026-12-13T15:24:09Z,2026-12-13T15:24:09Z,adsb.lol,una fuente,,,archivo
+2026-12-13T05:36:16Z,0d0efd,XA-VGB,VTM9902,Aeronaves TSM,sí,B734,Boeing 737-400F,142.2,21,MMMY,confirmado,,,por ver,,2026-12-13T10:50:40Z,adsb.lol,por revisar,puede ser un vuelo nacional,,archivo
+2026-12-13T05:51:22Z,4cac45,EI-MAA,MAA3114,mas (MasAir),sí,A332,Airbus A330-200 carguero,453,60,MMSM,confirmado,KLAX,KLAX,confirmado,2026-12-13T10:07:07Z,2026-12-13T10:07:07Z,adsb.lol,una fuente,,ZSWX,archivo
+2026-12-13T07:26:07Z,3951c1,F-GUOB,AFR6723,Air France Cargo,sí,B77L,Boeing 777F,652.7,107,MMSM,confirmado,LFPG,LFPG,confirmado,2026-12-13T17:29:09Z,2026-12-13T17:29:09Z,adsb.lol,una fuente,,,archivo
+2026-12-13T09:23:58Z,a74f64,N570LA,LAE1824,LATAM Cargo Colombia,sí,B763,Boeing 767-300F,445.2,57,,posible,KLAX,KLAX,confirmado,2026-12-13T13:17:15Z,2026-12-13T13:17:15Z,adsb.lol,por revisar,no se vio el despegue; puede ser un sobrevuelo,,archivo
+2026-12-13T09:51:33Z,a6329d,N499MC,GTI574,Atlas Air,sí,B744,Boeing 747-400F,675,110,MMSM,confirmado,LEZG,LEZG,confirmado,2026-12-13T19:57:50Z,2026-12-13T19:57:50Z,adsb.lol,una fuente,,,archivo
+2026-12-13T09:54:25Z,0d0d7f,XA-ADQ,VTM529,Aeronaves TSM,sí,B734,Boeing 737-400F,142.2,21,MMIO,ruta,KLRD,KTOL,confirmado,2026-12-13T14:48:09Z,2026-12-13T14:48:09Z,adsb.lol,por revisar,no se vio el despegue,,archivo
 2026-12-13T10:08:34Z,a3b4f7,N338QT,TNO7084,AeroUnion,sí,A333,Airbus A330-300P2F,526,62,MMGL,confirmado,KLAX,KLAX,confirmado,2026-12-13T13:46:58Z,2026-12-13T13:46:58Z,adsb.lol,una fuente,,,
+2026-12-13T10:27:51Z,c03cf1,C-FXCA,ACA7236,Air Canada Cargo,por confirmar,B763,Boeing 767-300F,445.2,57,MMGL,confirmado,,,por ver,,2026-12-13T11:01:54Z,adsb.lol,por revisar,falta confirmar que sea de carga; puede ser un vuelo nacional,,archivo
+2026-12-13T11:00:10Z,4cac46,EI-MYY,MAA3618,mas (MasAir),sí,A332,Airbus A330-200 carguero,453,60,MMSM,confirmado,KLAX,KLAX,confirmado,2026-12-13T14:59:19Z,2026-12-13T14:59:19Z,adsb.lol,una fuente,,ZSHC,archivo
+2026-12-13T12:10:24Z,89631d,A6-EFM,UAE9915,Emirates SkyCargo,sí,B77L,Boeing 777F,652.7,107,MMSM,confirmado,SEQM,SEQM,confirmado,2026-12-13T15:55:19Z,2026-12-13T15:55:19Z,adsb.lol,una fuente,,,archivo
+2026-12-13T16:03:41Z,04008b,ET-ARI,ETH3516,Ethiopian Cargo,sí,B77L,Boeing 777F,652.7,107,MMSM,confirmado,SKBO,SKBO,ruta,,2026-12-13T19:16:12Z,adsb.lol,por revisar,no se vio el aterrizaje,,archivo
+2026-12-13T17:34:47Z,0c2057,HP-1910DAE,JOS6217,DHL de Guatemala,sí,B752,Boeing 757-200F,187,39,MMSM,confirmado,,,por ver,,2026-12-13T18:19:28Z,adsb.lol,por revisar,puede ser un vuelo nacional,,archivo
+2026-12-13T18:28:50Z,c011b6,C-FGSJ,CJT968,Cargojet,sí,B763,Boeing 767-300F,445.2,57,MMMY,ruta,KCVG,KCVG,confirmado,2026-12-13T21:26:57Z,2026-12-13T21:26:57Z,adsb.lol,por revisar,no se vio el despegue,,
+2026-12-13T18:50:34Z,0d0a9c,XA-EME,ESF510,Estafeta,sí,B734,Boeing 737-400F,142.2,21,MMNL,confirmado,,,por ver,,2026-12-13T19:51:50Z,adsb.lol,por revisar,puede ser un vuelo nacional,,archivo
+2026-12-13T19:26:45Z,a96ecb,N707CK,CKS810,Kalitta Air,sí,B744,Boeing 747-400F,675,110,MMSM,confirmado,KLAX,KLAX,confirmado,2026-12-13T23:04:43Z,2026-12-13T23:04:43Z,adsb.lol,una fuente,,,archivo
 2026-12-13T21:01:07Z,a3b4f7,N338QT,TNO7082,AeroUnion,sí,A333,Airbus A330-300P2F,526,62,MMGL,confirmado,KLAX,KLAX,confirmado,2026-12-14T00:27:47Z,2026-12-14T00:27:47Z,adsb.lol,una fuente,,,
 2026-12-13T21:19:06Z,0d115a,XA-ARU,WIN961,Awesome Cargo,sí,A332,Airbus A330-200 carguero,453,60,MMGL,confirmado,KLAX,KLAX,confirmado,2026-12-14T00:40:01Z,2026-12-14T00:40:01Z,adsb.lol,una fuente,,,
+2026-12-13T21:21:41Z,0d0d1c,XA-TSM,VTM945,Aeronaves TSM,sí,MD83,MD-83 carguero,125,21.1,,posible,KLRD,KLRD,confirmado,2026-12-13T22:21:54Z,2026-12-13T22:21:54Z,adsb.lol,por revisar,no se vio el despegue; puede ser un sobrevuelo,,archivo
 2026-12-13T21:35:19Z,a603b0,N487MC,GTI872,Atlas Air,sí,B744,Boeing 747-400F,675,110,MMSM,confirmado,KLAX,KLAX,confirmado,2026-12-14T01:25:07Z,2026-12-14T01:25:07Z,adsb.lol,una fuente,,,
 2026-12-13T21:54:28Z,780a70,B-LJM,CPA077,Cathay Cargo,sí,B748,Boeing 747-8F,850,140,MMGL,confirmado,PANC,PANC,confirmado,2026-12-14T05:20:36Z,2026-12-14T05:20:36Z,adsb.lol,una fuente,,,
+2026-12-13T22:00:40Z,0d0a7d,XA-UZC,VTM990,Aeronaves TSM,sí,MD82,MD-82 carguero,125,21.1,MMHO,confirmado,,,por ver,,2026-12-13T23:12:09Z,adsb.lol,por revisar,puede ser un vuelo nacional,,
 2026-12-13T22:07:10Z,0d067e,XA-DHL,VTM193,Aeronaves TSM,sí,DC93,DC-9-30 carguero,,,MMCU,confirmado,KLRD,KSDF,confirmado,2026-12-14T02:26:47Z,2026-12-13T23:04:12Z,adsb.lol,una fuente,,,
 2026-12-13T22:58:46Z,a06348,N124HL,FRG884,Freight Runners Express,por confirmar,E120,E120,,,,posible,KLRD,KTOL,confirmado,2026-12-14T05:39:21Z,2026-12-14T05:39:21Z,adsb.lol,por revisar,falta confirmar que sea de carga; no se vio el despegue; puede ser un sobrevuelo,,
 2026-12-13T23:20:00Z,782079,B-225C,CAO3054,Air China Cargo,sí,B77L,Boeing 777F,652.7,107,MMSM,confirmado,KLAX,KLAX,confirmado,2026-12-14T03:00:14Z,2026-12-14T03:00:14Z,adsb.lol,una fuente,,ZSPD,
 2026-12-13T23:21:09Z,0d089a,XA-UUT,VTM355,Aeronaves TSM,sí,DC93,DC-9-30 carguero,,,MMIO,confirmado,KLRD,KLRD,confirmado,2026-12-14T03:44:22Z,2026-12-14T03:44:22Z,adsb.lol,una fuente,,,
-2026-12-13T23:24:34Z,3c70ca,D-ALFJ,GEC8225,Lufthansa Cargo,sí,B77L,Boeing 777F,652.7,107,MMGL,confirmado,EDDF,EDDF,ruta,,2026-12-14T04:11:29Z,adsb.lol+adsb.fi,en curso,,,
-2026-12-14T00:32:05Z,a4dca4,N412MC,GTI9454,Atlas Air,sí,B744,Boeing 747-400F,675,110,MMSM,confirmado,,,desconocido,,2026-12-14T05:27:53Z,adsb.lol+adsb.fi,en curso,,,
-2026-12-14T00:46:25Z,0d0a64,XA-USG,VTM434,Aeronaves TSM,sí,SW3,Swearingen Metro,,,MMHO,confirmado,,,por ver,,2026-12-14T03:15:19Z,adsb.lol,en curso,,,
-2026-12-14T04:19:48Z,0d0d7e,XA-TIF,VTM5002,Aeronaves TSM,sí,B734,Boeing 737-400F,142.2,21,MMMY,confirmado,,,por ver,,2026-12-14T05:05:56Z,adsb.lol,en curso,,,
+2026-12-13T23:24:34Z,3c70ca,D-ALFJ,GEC8225,Lufthansa Cargo,sí,B77L,Boeing 777F,652.7,107,MMGL,confirmado,EDDF,EDDF,confirmado,2026-12-14T09:35:20Z,2026-12-14T09:35:20Z,adsb.lol+adsb.fi,verificado,,,
+2026-12-14T00:32:05Z,a4dca4,N412MC,GTI9454,Atlas Air,sí,B744,Boeing 747-400F,675,110,MMSM,confirmado,RKSI,RKSI,confirmado,2026-12-14T16:38:27Z,2026-12-14T16:38:27Z,adsb.lol+adsb.fi,verificado,,,
+2026-12-14T00:46:25Z,0d0a64,XA-USG,VTM434,Aeronaves TSM,sí,SW3,Swearingen Metro,,,MMHO,confirmado,,,por ver,,2026-12-14T03:15:19Z,adsb.lol,por revisar,puede ser un vuelo nacional,,
+2026-12-14T05:16:30Z,7804c7,B-2072,CSG2526,China Southern Cargo,sí,B77L,Boeing 777F,652.7,107,MMSM,confirmado,ZSPD,ZSPD,ruta,,2026-12-14T13:59:07Z,adsb.lol+adsb.fi,en curso,,,
+2026-12-14T05:56:36Z,4cadab,EI-MAF,MAA6471,mas (MasAir),sí,A333,Airbus A330-300P2F,526,62,MMSM,confirmado,SCEL,SCEL,confirmado,2026-12-14T13:33:28Z,2026-12-14T13:33:28Z,adsb.lol+adsb.fi,verificado,,,
+2026-12-14T11:27:18Z,3c70c1,D-ALFA,GEC8221,Lufthansa Cargo,sí,B77L,Boeing 777F,652.7,107,MMGL,confirmado,EDDF,EDDF,confirmado,2026-12-14T21:29:27Z,2026-12-14T21:29:27Z,adsb.lol+adsb.fi,verificado,,,
+2026-12-14T14:18:48Z,0d0fc0,XA-VGY,VTM4402,Aeronaves TSM,sí,B734,Boeing 737-400F,142.2,21,MMTJ,adsb.fi,,,desconocido,,2026-12-14T14:38:33Z,adsb.fi+OpenSky,en curso,,,
+2026-12-14T15:47:44Z,a0c0ea,N148FE,FDX9122,FedEx,sí,B763,Boeing 767-300F,445.2,57,MMGL,confirmado,KMEM,KMEM,confirmado,2026-12-14T18:08:45Z,2026-12-14T18:08:45Z,adsb.lol+adsb.fi+OpenSky,verificado,,,
+2026-12-14T16:04:31Z,0d0b30,XA-VCB,VTM293,Aeronaves TSM,sí,MD83,MD-83 carguero,125,21.1,MMIO,confirmado,,,por ver,,2026-12-14T16:46:54Z,adsb.lol+adsb.fi+OpenSky,en curso,,,
+2026-12-14T17:49:42Z,0d0a9c,XA-EME,ESF510,Estafeta,sí,B734,Boeing 737-400F,142.2,21,MMNL,confirmado,,,por ver,,2026-12-14T18:55:35Z,adsb.lol+adsb.fi+OpenSky,en curso,,,
+2026-12-14T19:10:11Z,a9767f,N709FE,TSU7123,Gulf & Caribbean Cargo,sí,AT75,AT75,,,MMTJ,confirmado,KSAN,KSAN,confirmado,2026-12-14T19:26:17Z,2026-12-14T19:26:17Z,adsb.lol+adsb.fi,verificado,,,
+2026-12-14T19:53:48Z,ab6552,N833US,JUS712,USA Jet,sí,MD88,MD-88 carguero,125,21.1,MMNL,adsb.fi,KLRD,KLRD,confirmado,2026-12-14T23:54:20Z,2026-12-14T23:54:20Z,adsb.fi+OpenSky,verificado,,,
+2026-12-14T21:29:30Z,c011b6,C-FGSJ,CJT3378,Cargojet,sí,B763,Boeing 767-300F,445.2,57,MMMY,adsb.fi,,,desconocido,,2026-12-14T21:59:30Z,adsb.fi+OpenSky,en curso,,,
