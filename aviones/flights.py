@@ -38,7 +38,7 @@ HOUR, DAY = 3600, 86400
 TRIP = 20 * HOUR  # longest time between a takeoff in Mexico and the last landing of that flight
 FIELDS = ["salida_utc", "hex", "matricula", "vuelo", "aerolinea", "carga", "modelo_icao", "modelo",
           "m3", "toneladas", "origen", "origen_estado", "siguiente", "destino", "destino_estado",
-          "llegada_utc", "visto_utc", "fuentes", "revision", "motivo", "sigue_a"]
+          "llegada_utc", "visto_utc", "fuentes", "revision", "motivo", "sigue_a", "hallado"]
 
 
 class QuotaReached(Exception):
@@ -315,6 +315,20 @@ def drop_domestic(rows: list[dict], track: dict) -> list[dict]:
     return [r for r in rows if r["hex"] != track["icao"] or r["destino_estado"] == "confirmado" or not landed_here(r)]
 
 
+def drop_stops(rows: list[dict]) -> list[dict]:
+    """A plane that leaves again from Mexico with the same flight number, and was not seen landing abroad, only made a stop in Mexico."""
+    def stop(r):
+        t = stamp(r["salida_utc"])
+        return r["destino_estado"] != "confirmado" and any(
+            n["hex"] == r["hex"] and n["vuelo"] == r["vuelo"] and country(n["origen"]) == "MX" and n["origen"] != r["origen"]
+            and 2700 < stamp(n["salida_utc"]) - t < 12 * HOUR for n in rows)
+    rows = [r for r in rows if not stop(r)]
+    for r in rows:  # the usual route stops in Mexico first: it has not left yet
+        if r["destino_estado"] == "ruta" and country(r["siguiente"]) == "MX":
+            r.update(destino="", destino_estado="por ver")
+    return rows
+
+
 def close_open(rows: list[dict], track: dict) -> None:
     """Landings found later: long flights whose takeoff is already off the track, and later stops of the same trip."""
     for r in rows:
@@ -553,6 +567,12 @@ def save_unlisted(seen: dict, path: Path) -> None:
             w.writerow([*key.split(" "), r["times"], r["example"], r["reg"], iso(r["first"]), iso(r["last"])])
 
 
+def full_day(rows: list[dict], day: str) -> dict:
+    """Flights that left that day (UTC), and how many the live runs had found before the full-day check."""
+    left = [r for r in rows if r["salida_utc"][:10] == day and counted(r)]
+    return {"salidas": len(left), "ya_estaban": sum(r["hallado"] != "archivo" for r in left)}
+
+
 def page_data(rows: list[dict], runs: list[float], now: float, models: dict, state: dict | None = None) -> dict:
     state = state or {}
     recent = [r for r in rows if stamp(r["salida_utc"]) > now - 31 * DAY]
@@ -561,7 +581,7 @@ def page_data(rows: list[dict], runs: list[float], now: float, models: dict, sta
             "calidad": {m: i.get("quality", "") for m, i in models.items()},
             "aeropuertos": {c: {k: airports()[c][k] for k in ("iata", "nombre", "ciudad", "pais", "lat", "lon")} for c in sorted(codes)},
             "control": control(recent, state.get("since") or now),
-            "dias_completos": dict(sorted(state.get("days", {}).items())[-31:]),
+            "dias_completos": {d: full_day(rows, d) for d in sorted(state.get("days", {}))[-31:]},
             "aerolineas_por_revisar": sorted({k.split(" ")[0] for k in state.get("unlisted", {})}),
             "salidas": recent}
 
@@ -594,6 +614,7 @@ def load(out: Path) -> tuple[list[dict], dict]:
 
 
 def save(out: Path, rows: list[dict], state: dict, s: dict, now: float) -> None:
+    rows = drop_stops(rows)
     refresh(rows, s)
     assess(rows, state.get("sightings", {}), now)
     save_rows(rows, out / "departures.csv")

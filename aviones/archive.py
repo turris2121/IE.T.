@@ -188,10 +188,11 @@ def compare(rows: list[dict], state: dict, tracks: list[dict], day: str, s: dict
     for t in tracks:
         rows = F.merge(F.drop_domestic(rows, t), F.departures(t, s, route) + F.unseen_takeoffs(t, s, start + 600, route))
         F.close_open(rows, t)
-    today = [r for r in rows if r["salida_utc"][:10] == day and F.counted(r)]
-    known = [r for r in today if any(h == r["hex"] and (abs(t - F.stamp(r["salida_utc"])) < 2700 or (v == r["vuelo"] and abs(t - F.stamp(r["salida_utc"])) < 6 * F.HOUR))
-                                     for h, v, t in before)]
-    state.setdefault("days", {})[day] = {"salidas": len(today), "ya_estaban": len(known)}
+    for r in rows:
+        t = F.stamp(r["salida_utc"])
+        if r["salida_utc"][:10] == day and not any(h == r["hex"] and (abs(b - t) < 2700 or (v == r["vuelo"] and abs(b - t) < 6 * F.HOUR)) for h, v, b in before):
+            r["hallado"] = "archivo"
+    state.setdefault("days", {})[day] = 1
     return rows
 
 
@@ -203,7 +204,7 @@ def do_merge(out: Path, path: Path) -> None:
         return
     rows = compare(rows, state, d["tracks"], d["day"], s, F.Client(F.LOL, [], 0).route)
     F.save(out, rows, state, s, time.time())
-    r = state["days"][d["day"]]
+    r = F.full_day(F.load(out)[0], d["day"])
     print(f"{d['day']}: {r['salidas']} flights left Mexico in the full day; the live runs had {r['ya_estaban']} of them")
 
 

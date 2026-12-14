@@ -266,9 +266,15 @@ class FullDay(unittest.TestCase):
         live = [flight(destino="", destino_estado="por ver", llegada_utc="")]
         state = {}
         rows = A.compare(live, state, tracks, day, S, lambda c: "")
-        self.assertEqual(state["days"][day], {"salidas": 2, "ya_estaban": 1})
+        self.assertEqual(F.full_day(rows, day), {"salidas": 2, "ya_estaban": 1})
         self.assertEqual([r["destino"] for r in rows], ["KLAX", "KMEM"])
         self.assertGreater(m, 0)
+
+    def test_stop_in_mexico_is_not_a_second_flight(self):
+        stop = flight(vuelo="CLX6697", siguiente="MMGL", destino="ELLX", destino_estado="ruta", llegada_utc="")
+        onward = flight(vuelo="CLX6697", origen="MMMY", salida_utc=F.iso(F.stamp(stop["salida_utc"]) + 3.6 * F.HOUR), destino="ELLX")
+        self.assertEqual(F.drop_stops([stop, onward]), [onward])
+        self.assertFalse(F.counted(F.drop_stops([stop])[0]))
 
     def test_domestic_landing_after_midnight(self):
         row = flight(destino="", siguiente="", destino_estado="por ver", llegada_utc="")

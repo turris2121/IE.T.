@@ -23,7 +23,7 @@ table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.3}
 th{background:#f0f0f0;text-align:left;white-space:nowrap}th,td{border:1px solid #333;padding:5px 7px;vertical-align:top}
 .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.w{white-space:nowrap}
 td small{display:block;color:var(--soft)}
-.ok{color:var(--ok);font-weight:600}.usual{color:var(--new);font-weight:600}.unk{color:var(--soft)}
+.ok{color:var(--ok);font-weight:600}.usual{color:var(--new);font-weight:600}.unk{color:var(--soft)}.rev{color:#9a5b00;font-weight:600}.check{margin:6px 0 0;padding:0;list-style:none;font-size:13px}
 .notes{margin:14px 0 0;padding:0 0 0 18px;color:var(--soft);font-size:13px}.notes li{margin:3px 0}
 a{color:#0a4fb8}:focus-visible{outline:2px solid var(--new);outline-offset:1px}
 .mapbox{display:grid;grid-template-columns:minmax(0,1fr) 400px;border:1px solid #333;margin:0 0 14px}
@@ -64,6 +64,7 @@ dialog h2{margin:0 36px 2px 0;font-size:18px}dialog h3{margin:14px 0 4px;font-si
     <label>Origen <select id="origen"></select></label>
     <label>Destino <select id="destino"></select></label>
     <label>Aerolínea <select id="aerolinea"></select></label>
+    <label>Revisión <select id="revision"></select></label>
   </div>
   <div class="mapbox">
     <div class="map">
@@ -78,15 +79,17 @@ dialog h2{margin:0 36px 2px 0;font-size:18px}dialog h3{margin:14px 0 4px;font-si
   </div>
   <p id="count" aria-live="polite"></p>
   <div class="scroll"><table>
-    <thead><tr><th>Salida</th><th>Aerolínea y vuelo</th><th>Avión</th><th>Origen</th><th>Siguiente parada</th><th>Aeropuerto de llegada (destino final)</th><th class="n">Máx. m³</th><th class="n">Máx. toneladas</th></tr></thead>
+    <thead><tr><th>Salida</th><th>Aerolínea y vuelo</th><th>Avión</th><th>Origen</th><th>Siguiente parada</th><th>Aeropuerto de llegada (destino final)</th><th class="n">Máx. m³</th><th class="n">Máx. toneladas</th><th>Revisión</th></tr></thead>
     <tbody id="rows"></tbody>
   </table></div>
   <ul class="notes">
+    <li>Verificado: dos fuentes vieron el vuelo y se vio aterrizar en el extranjero. Una fuente: se vio aterrizar, pero solo lo vio una. En curso: salió hace menos de 20 horas y todavía no se ve el aterrizaje. Por revisar: falta un dato o algo no coincide.</li>
+    <li>Cada noche se revisa el día anterior completo en el archivo de adsb.lol y se agregan los vuelos que faltaban.</li>
     <li>m³ y toneladas: lo máximo que cabe en ese modelo, no lo que lleva a bordo. «≈» = cifra aproximada de una guía de carga.</li>
     <li>Destino final: la última parada conocida del avión, no el destino de la mercancía. «Aterrizó» = se vio el aterrizaje. «Ruta habitual» = la que suele hacer ese vuelo; puede no ser la de hoy.</li>
     <li>Globo y mapa: las líneas unen los aeropuertos; no son el camino que voló el avión. Los avioncitos del globo solo indican el sentido del vuelo, no dónde va el avión. Los números sirven para encontrar cada aeropuerto del mapa en la lista.</li>
     <li>No incluye la carga en vuelos de pasajeros ni los aviones que ningún receptor detectó. Hay pocos receptores en la península de Yucatán.</li>
-    <li>Horas del centro de México. Datos: <a href="https://www.adsb.lol" target="_blank" rel="noopener">adsb.lol</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>). Aeropuertos: OurAirports. Mapa: Natural Earth.</li>
+    <li>Horas del centro de México. Datos: <a href="https://www.adsb.lol" target="_blank" rel="noopener">adsb.lol</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>), comparados con <a href="https://adsb.fi" target="_blank" rel="noopener">adsb.fi</a>. Uso personal, no comercial. <a href="https://github.com/turris2121/aviones-carga" target="_blank" rel="noopener">Cómo se revisa</a>. Aeropuertos: OurAirports. Mapa: Natural Earth.</li>
   </ul>
 </main>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
@@ -99,17 +102,21 @@ const num=(v,d=1)=>Number(v).toLocaleString("es-MX",{maximumFractionDigits:d});
 const day=t=>new Date(t).toLocaleDateString("en-CA",{timeZone:TZ});
 const when=t=>new Date(t).toLocaleString("es-MX",{timeZone:TZ,day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false});
 let D;
-const place=c=>{const a=D.aeropuertos[c];return a?`${a.ciudad||a.nombre} (${a.iata||c})`:c};
+const place=c=>{if(!c)return "Sin dato";const a=D.aeropuertos[c];return a?`${a.ciudad||a.nombre} (${a.iata||c})`:c};
 const country=c=>{try{return new Intl.DisplayNames("es",{type:"region"}).of(D.aeropuertos[c].pais)}catch{return ""}};
 const full=c=>D.aeropuertos[c]?`${D.aeropuertos[c].nombre}, ${country(c)}`:null;
+// "por ver" may be a domestic flight; "posible" may only have flown over Mexico
+const counts=r=>r.destino_estado!=="por ver"&&r.origen_estado!=="posible";
+const STATUS={"verificado":["Verificado","ok"],"una fuente":["Una fuente","usual"],"en curso":["En curso","unk"],"por revisar":["Por revisar","rev"]};
 const within=(r,n)=>day(r.salida_utc)>=day(Date.now()-(n-1)*24*HOUR);
 
 function totals(){
   $("totals").replaceChildren(...[[1,"Hoy"],[7,"Últimos 7 días"],[30,"Últimos 30 días"]].map(([n,name])=>{
-    const r=D.salidas.filter(x=>within(x,n)&&x.destino_estado!=="por ver"),b=h("div",null,"box"),p=h("p");
+    const r=D.salidas.filter(x=>within(x,n)&&counts(x)),b=h("div",null,"box"),p=h("p");
     const sum=k=>r.reduce((a,x)=>a+(+x[k]||0),0),gap=r.filter(x=>!x.m3||!x.toneladas).length;
     p.append(h("b",num(r.length,0)),` ${r.length===1?"salida":"salidas"}`);
     b.append(h("h2",name),p,h("p",`Capacidad: ${num(sum("m3"),0)} m³ · ${num(sum("toneladas"),0)} t`));
+    if(r.some(x=>x.revision)){const u=h("ul",null,"check");for(const [k,[t,c]] of Object.entries(STATUS)){const m=r.filter(x=>x.revision===k).length;if(m){const li=h("li");li.append(h("span",`${t}: `,c),num(m,0));u.append(li)}}b.append(u)}
     if(gap)b.append(h("small",`${gap} sin dato completo de capacidad, no sumado`));
     return b}));
 }
@@ -118,29 +125,34 @@ function status(){
   const start=Math.max(Date.now()-24*HOUR,seen[0]||0),t=[start,...seen.filter(x=>x>start),Date.now()];
   let off=0;for(let i=1;i<t.length;i++)if(t[i]-t[i-1]>HOUR)off+=t[i]-t[i-1];
   $("when").textContent=`Última consulta: ${when(last)}. Registro desde ${when(seen[0]||last)}.`;
-  const w=["Datos incompletos: todavía no se ha comparado un día entero con otra fuente, así que pueden faltar vuelos."];
-  // The online page is a copy that does not update by itself
-  const local=["127.0.0.1","localhost"].includes(location.hostname);
-  if(!local)w.unshift(`Copia pública: datos hasta ${when(last)}.`);
-  else if(age>1)w.push(`No hay consultas desde hace ${num(age)} horas; revisa que la Mac esté encendida.`);
-  else if(off)w.push(`En las últimas 24 horas hubo ${num(off/HOUR)} horas sin consultas.`);
+  const w=[],c=D.control;
+  if(c&&c.vuelos){
+    const lol=c.ambas+c.solo_adsb_lol,fi=c.ambas+c.solo_adsb_fi;
+    w.push(`Comparación de fuentes desde ${when(c.desde)}: de ${c.vuelos} ${c.vuelos===1?"salida":"salidas"}, adsb.lol vio ${lol} y adsb.fi vio ${fi}.`);
+  }else w.push("La comparación entre dos fuentes acaba de empezar.");
+  const [day,full]=Object.entries(D.dias_completos||{}).pop()||[];
+  if(full)w.push(`Último día revisado completo (${new Date(day+"T12:00Z").toLocaleDateString("es-MX",{day:"numeric",month:"short",timeZone:"UTC"})}, hora UTC): ${full.salidas} ${full.salidas===1?"salida":"salidas"}; las consultas en vivo ya tenían ${full.ya_estaban}.`);
+  w.push("Pueden faltar vuelos que ninguna fuente detectó.");
+  if(D.copia)w.unshift(`No se pudo leer la lista en línea; esta es una copia con datos hasta ${when(last)}.`);
+  else if(age>1.5)w.push(`No hay consultas desde hace ${num(age)} horas.`);
+  if(off)w.push(`En las últimas 24 horas hubo ${num(off/HOUR)} horas sin consultas.`);
   $("warn").textContent=w.join(" ");$("warn").hidden=false;
 }
 function options(){
-  for(const [k,name] of [["origen",place],["destino",c=>c?place(c):"Sin dato"],["aerolinea",x=>x]]){
-    const s=$(k),vals=[...new Set(D.salidas.map(r=>r[k]))].sort((a,b)=>name(a).localeCompare(name(b),"es"));
-    const all=h("option","Todos");all.value="*";if(k==="aerolinea")all.textContent="Todas";
+  for(const [k,name] of [["origen",place],["destino",c=>c?place(c):"Sin dato"],["aerolinea",x=>x],["revision",x=>STATUS[x]?.[0]||"Sin dato"]]){
+    const s=$(k),vals=[...new Set(D.salidas.map(r=>r[k]||""))].sort((a,b)=>name(a).localeCompare(name(b),"es"));
+    const all=h("option","Todos");all.value="*";if(k==="aerolinea"||k==="revision")all.textContent="Todas";
     s.replaceChildren(all,...vals.map(v=>{const o=h("option",name(v));o.value=v;return o}));s.onchange=table;
   }
   $("days").onchange=table;
 }
 function table(){
-  const f=["origen","destino","aerolinea"].map(k=>[k,$(k).value]);
-  const list=D.salidas.filter(r=>within(r,+$("days").value)&&f.every(([k,v])=>v==="*"||r[k]===v)).reverse();
-  const maybe=list.filter(r=>r.destino_estado==="por ver").length,n=list.length-maybe;
+  const f=["origen","destino","aerolinea","revision"].map(k=>[k,$(k).value]);
+  const list=D.salidas.filter(r=>within(r,+$("days").value)&&f.every(([k,v])=>v==="*"||(r[k]||"")===v)).reverse();
+  const maybe=list.filter(r=>!counts(r)).length,n=list.length-maybe;
   draw(list);
-  $("count").textContent=`${n} ${n===1?"salida":"salidas"}`+(maybe?` y ${maybe} por ver (${maybe===1?"puede ser un vuelo nacional; no se cuenta":"pueden ser vuelos nacionales; no se cuentan"})`:"");
-  if(!list.length){const c=h("td","No hay salidas registradas con estos filtros.");c.colSpan=8;const r=h("tr");r.append(c);return $("rows").replaceChildren(r)}
+  $("count").textContent=`${n} ${n===1?"salida":"salidas"}`+(maybe?` y ${maybe} por ver (${maybe===1?"puede ser un vuelo nacional o un sobrevuelo; no se cuenta":"pueden ser vuelos nacionales o sobrevuelos; no se cuentan"})`:"");
+  if(!list.length){const c=h("td","No hay salidas registradas con estos filtros.");c.colSpan=9;const r=h("tr");r.append(c);return $("rows").replaceChildren(r)}
   $("rows").replaceChildren(...list.map(r=>{
     const tr=h("tr"),cell=(x,small,c)=>{const d=h("td",x,c);if(small)d.append(h("small",small));tr.append(d);return d};
     cell(when(r.salida_utc),null,"w");
@@ -152,8 +164,10 @@ function table(){
     const d=cell(r.destino?place(r.destino):r.destino_estado==="por ver"?"Por ver: quizá vuelo nacional":"Desconocido",full(r.destino),r.destino?"":"unk");
     if(r.destino_estado==="confirmado"){const x=h("small");x.append(h("span","Aterrizó","ok"),` ${when(r.llegada_utc)}`);d.append(x)}
     else if(r.destino_estado==="ruta"){const x=h("small");x.append(h("span","Ruta habitual","usual"));d.append(x)}
+    if(r.sigue_a)d.append(h("small",`Sigue a ${place(r.sigue_a)}, según su ruta habitual`));
     const q=D.calidad[r.modelo_icao]==="indicativa"?"≈ ":"";
     for(const k of ["m3","toneladas"])cell(r[k]?q+num(r[k]):"sin dato",null,r[k]?"n":"n unk");
+    const [t,c]=STATUS[r.revision]||["Sin dato","unk"],v=cell("",r.motivo||(r.fuentes?r.fuentes.replace("+"," y "):null));v.prepend(h("span",t,c));
     return tr}));
 }
 // Two views of the same airports: the globe (globo.js) and a flat Mercator map of North America
@@ -169,7 +183,7 @@ const capacity=f=>{const gap=f.filter(r=>!r.m3||!r.toneladas).length;return `${n
 function ports(list){
   const all={},at=c=>all[c]??={c,sale:[],llega:[],escala:[]};
   for(const r of list){
-    at(r.origen).sale.push(r);
+    if(r.origen)at(r.origen).sale.push(r);
     if(r.destino)at(r.destino).llega.push(r);
     if(r.siguiente&&r.siguiente!==r.destino)at(r.siguiente).escala.push(r);
   }
@@ -198,7 +212,7 @@ const mark=(c,on)=>{hot(c,on);globe.light(on?c:null)};
 const live=(e,c)=>{e.onmouseenter=()=>mark(c,true);e.onmouseleave=()=>mark(c,false)};
 function draw(list){
   shown=list??shown;
-  const f=shown.filter(r=>r.destino_estado!=="por ver"),all=ports(f),drawn=all.filter(a=>a.a.lat!=null);
+  const f=shown.filter(counts),all=ports(f),drawn=all.filter(a=>a.a.lat!=null);
   const fits=a=>{const x=X(a.a.lon),y=Y(a.a.lat);return x>=0&&x<=1240&&y>=0&&y<=H},inside=drawn.filter(fits),out=drawn.filter(a=>!fits(a));
   const has=new Set(drawn.map(a=>a.c)),ways={};
   for(const r of f){
@@ -278,13 +292,18 @@ function show(a){
   dlg.showModal();
 }
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+// The list that GitHub updates; if it cannot be read, the copy next to this page
+const LIVE="https://raw.githubusercontent.com/turris2121/IE.T./aviones-datos/aviones.json";
+async function read(){
+  const get=async u=>{const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw 0;return r.json()};
+  try{return await get(LIVE)}catch{return{...await get("data/aviones.json"),copia:true}}
+}
 async function load(){
   try{
-    const r=await fetch("data/aviones.json",{cache:"no-store"});if(!r.ok)throw 0;
-    const first=!D,keep=first?[]:["origen","destino","aerolinea"].map(k=>[k,$(k).value]);
-    D=await r.json();options();for(const [k,v] of keep)if([...$(k).options].some(o=>o.value===v))$(k).value=v;
+    const first=!D,keep=first?[]:["origen","destino","aerolinea","revision"].map(k=>[k,$(k).value]);
+    D=await read();options();for(const [k,v] of keep)if([...$(k).options].some(o=>o.value===v))$(k).value=v;
     totals();status();table();
-  }catch{if(!D)$("when").textContent="No se pudieron leer los datos. Abre esta página con open-map.command y revisa que ya se haya corrido: uv run btm flights"}
+  }catch{if(!D)$("when").textContent="No se pudieron leer los datos. Revisa la conexión a internet."}
 }
 change("globo");load();setInterval(load,5*60e3);
 </script>
