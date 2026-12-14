@@ -441,6 +441,20 @@ def fetch(url: str, limit: int = MAX_BYTES) -> bytes:
             time.sleep(5 * (attempt + 1))
 
 
+def whole(data: bytes, suffix: str) -> bool:
+    """A schedule that arrived complete. Altamira's server sometimes stops halfway without giving the size."""
+    return zipfile.is_zipfile(io.BytesIO(data)) if suffix == ".xlsx" else data.startswith(b"%PDF") and b"%%EOF" in data[-2048:]
+
+
+def schedule(get, url: str, suffix: str) -> bytes:
+    for attempt in range(5):
+        data = get(url)
+        if whole(data, suffix):
+            return data
+        time.sleep(10 * (attempt + 1))
+    raise ValueError(f"the port sent {len(data)} bytes that are not a complete file")
+
+
 def tuxpan_url(get) -> str:
     """The weekly PDF changes its address; take the one the port's page links as the weekly schedule."""
     page = get(TUXPAN_PAGE).decode("utf-8", "replace")
@@ -480,7 +494,7 @@ def run(out: Path, get=fetch) -> list[str]:
     for port, (address, suffix) in SOURCES.items():
         info = state["fuentes"].setdefault(port, {"publicado": "", "revisado": "", "sha256": "", "problema": ""})
         try:
-            data = get(address(get))
+            data = schedule(get, address(get), suffix)
             digest = hashlib.sha256(data).hexdigest()
             if digest != info["sha256"] or info["problema"]:
                 with tempfile.TemporaryDirectory() as d:

@@ -97,9 +97,17 @@ class Value(unittest.TestCase):
 class Run(unittest.TestCase):
     def test_a_port_that_fails_keeps_its_rows_and_is_reported(self):
         with tempfile.TemporaryDirectory() as d:
-            problems = B.run(Path(d), get=lambda url: b"not a schedule")
+            with mock.patch.object(B.time, "sleep"):
+                problems = B.run(Path(d), get=lambda url: b"not a schedule")
             self.assertEqual(len(problems), 3)
             self.assertTrue((Path(d) / "barcos.json").exists())
+
+    def test_a_file_cut_without_warning_is_tried_again(self):
+        good = b"%PDF-1.7 ... %%EOF\n"
+        answers = iter([good[:9], good])
+        with mock.patch.object(B.time, "sleep"):
+            self.assertEqual(B.schedule(lambda url: next(answers), "x", ".pdf"), good)
+        self.assertFalse(B.whole(b"PK\x03\x04 half a file", ".xlsx"))
 
     def test_a_cut_download_is_tried_again(self):
         def answer(size):
