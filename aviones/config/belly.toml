@@ -1,0 +1,55 @@
+# Passenger planes: what fits in the belly after a full load of passengers and their bags.
+# Source: Aircraft Commerce no. 97 (Dec 2014/Jan 2015), page 56, "remaining belly volume", and cargo at its typical density of 8 lb per cubic foot.
+# Assumes 100 % of the seats taken and 1.2 bags per passenger, so a half-full plane can carry more; a long flight may carry less.
+# The article gives no tonnes for the 787-10 and the A350, only volume: their tonnes use the same density.
+# Models without m3 have no figure with the same method: their flights are counted, their capacity is not.
+
+B763 = {name = "Boeing 767-300ER", m3 = 42.1, tonnes = 5.4}
+A332 = {name = "Airbus A330-200", m3 = 39.0, tonnes = 5.0}
+A333 = {name = "Airbus A330-300", m3 = 56.3, tonnes = 7.2}
+A343 = {name = "Airbus A340-300", m3 = 65.0, tonnes = 8.3}
+A346 = {name = "Airbus A340-600", m3 = 95.3, tonnes = 12.2}
+B772 = {name = "Boeing 777-200ER", m3 = 60.7, tonnes = 7.8}
+B77L = {name = "Boeing 777-200LR", m3 = 60.7, tonnes = 7.8}
+B773 = {name = "Boeing 777-300", m3 = 82.3, tonnes = 10.5}
+B77W = {name = "Boeing 777-300ER", m3 = 95.3, tonnes = 12.2}
+B744 = {name = "Boeing 747-400", m3 = 54.5, tonnes = 7.0}
+B748 = {name = "Boeing 747-8", m3 = 89.2, tonnes = 11.4}
+A388 = {name = "Airbus A380-800", m3 = 30.3, tonnes = 3.9}
+B788 = {name = "Boeing 787-8", m3 = 52.0, tonnes = 6.7}
+B789 = {name = "Boeing 787-9", m3 = 69.3, tonnes = 8.9}
+B78X = {name = "Boeing 787-10", m3 = 82.3, tonnes = 10.5}
+A359 = {name = "Airbus A350-900", m3 = 69.3, tonnes = 8.9}
+A35K = {name = "Airbus A350-1000", m3 = 86.6, tonnes = 11.1}
+A339 = {name = "Airbus A330-900"}
+A318 = {name = "Airbus A318"}
+A319 = {name = "Airbus A319"}
+A320 = {name = "Airbus A320"}
+A321 = {name = "Airbus A321"}
+A19N = {name = "Airbus A319neo"}
+A20N = {name = "Airbus A320neo"}
+A21N = {name = "Airbus A321neo"}
+BCS1 = {name = "Airbus A220-100"}
+BCS3 = {name = "Airbus A220-300"}
+B737 = {name = "Boeing 737-700"}
+B738 = {name = "Boeing 737-800"}
+B739 = {name = "Boeing 737-900"}
+B37M = {name = "Boeing 737 MAX 7"}
+B38M = {name = "Boeing 737 MAX 8"}
+B39M = {name = "Boeing 737 MAX 9"}
+B3XM = {name = "Boeing 737 MAX 10"}
+B752 = {name = "Boeing 757-200"}
+B753 = {name = "Boeing 757-300"}
+B762 = {name = "Boeing 767-200"}
+B764 = {name = "Boeing 767-400ER"}
+E170 = {name = "Embraer E170"}
+E75S = {name = "Embraer E175"}
+E75L = {name = "Embraer E175"}
+E190 = {name = "Embraer E190"}
+E195 = {name = "Embraer E195"}
+E290 = {name = "Embraer E190-E2"}
+E295 = {name = "Embraer E195-E2"}
+CRJ7 = {name = "CRJ-700"}
+CRJ9 = {name = "CRJ-900"}
+CRJX = {name = "CRJ-1000"}
+SU95 = {name = "Superjet 100"}

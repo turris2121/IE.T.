@@ -248,6 +248,20 @@ class FullDay(unittest.TestCase):
         found, _ = A.scan(self.tar(left, elsewhere), S, {"a00002"})      # a plane whose landing is still missing
         self.assertEqual(len(found), 2)
 
+    def test_passenger_flights_by_route(self):
+        day = T0 - 3600
+        seen_both = track([pt(0, GDL, "ground", "AAL10", True), pt(5, GDL, 9000), pt(200, LAX, "ground")], "B789", hexid="a00001")
+        domestic = track([pt(0, GDL, "ground", "VOI7", True), pt(5, GDL, 9000), pt(80, MTY, "ground")], "A20N", hexid="a00002")
+        lost = track([pt(0, GDL, "ground", "VOI9", True), pt(5, GDL, 9000), pt(30, (23, -103), 33000)], "A20N", hexid="a00003")
+        private = track([pt(0, GDL, "ground", "N12AB", True), pt(5, GDL, 9000), pt(200, LAX, "ground")], "GLF5", hexid="a00004")
+        found, info = A.scan(self.tar(seen_both, domestic, lost, private), S, set(), day)
+        self.assertEqual(found, [])
+        got = A.resolve(info["rest"], A.belly_models(), {"VOI9": "MMGL-KLAX"}.get)
+        self.assertEqual(got["rutas"], [["MMGL", "KLAX", "A20N", 1], ["MMGL", "KLAX", "B789", 1]])
+        self.assertEqual((got["info"], got["otros"]), ({"visto": 1, "ruta": 1}, {"sin aerolínea GLF5": 1}))
+        got = A.resolve(info["rest"], A.belly_models(), lambda c: "")
+        self.assertEqual(got["info"], {"visto": 1, "dudosos": 1})   # it may have been a domestic flight
+
     def test_damaged_archive_is_refused(self):
         with self.assertRaises(SystemExit):
             A.scan(self.tar(junk=b"\x1f\x8bnot really gzip"), S, set())

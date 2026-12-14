@@ -28,7 +28,9 @@ This finds flights missed because of timing. It cannot find planes that no adsb.
 - Planes that no receiver hears are missed by both sources. Both depend on volunteers, and the Yucatán peninsula has few receivers.
 - Capacity (`m3`, `toneladas`) is the most the model can hold, not what is on board.
 - The destination is the last landing seen, not where the goods end up. `sigue_a` is where that flight number normally goes next.
-- Cargo in passenger flights is not counted.
+- Passenger flights are counted apart, once a day, in `pasajeros.json`: routes by airport pair and model. `config/belly.toml` has the cargo space
+  left in their belly with every seat taken. Narrow-body planes have no figure with the same method, so their flights are counted without capacity.
+- Capacity is never what was exported. It is only what fits.
 - GitHub can start a run late or skip it. Each adsb.lol track covers about one day, so a short delay loses little.
 
 ## Files

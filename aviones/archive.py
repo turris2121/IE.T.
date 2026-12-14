@@ -11,8 +11,11 @@ It shows what adsb.lol missed because of timing. It cannot show planes that no a
 from __future__ import annotations
 
 import base64
+import functools
 import hashlib
+import collections
 import http.client
+import tomllib
 import json
 import lzma
 import os
@@ -90,10 +93,61 @@ def touches_mexico(legs: list[dict]) -> bool:
     return any(F.country(leg["origin"]) == "MX" or (not leg["origin"] and F.in_mexico(leg["first"][1], leg["first"][2])) for leg in legs)
 
 
-def scan(stream, s: dict, wanted: set[str]) -> tuple[list[dict], dict]:
+def belly_models() -> dict:
+    return tomllib.loads((F.ROOT / "config/belly.toml").read_text(encoding="utf-8"))
+
+
+def other_flights(icao_model: str, reg: str, legs: list[dict], s: dict, start: float) -> list[list]:
+    """Flights of planes that are not cargo planes and may have left Mexico: [origin, destination, model, flight, where it was last heard].
+    An empty origin or destination was not heard. `last` is "fuera", "dentro" (over Mexico) or "corte" (the day ended)."""
+    out = []
+    for i, leg in enumerate(legs):
+        if F.cargo_status(leg["callsign"], icao_model, s, reg) or F.country(leg["dest"]) == "MX" or leg["start"] < start:
+            continue
+        if leg["origin"]:
+            if F.country(leg["origin"]) != "MX":
+                continue
+        elif (i == 0 and leg["start"] < start + 600) or leg["first"][3] == "ground" or not F.in_mexico(*leg["first"][1:3]):
+            continue
+        last = "corte" if leg["end"] > start + F.DAY - 1200 else "dentro" if F.in_mexico(*leg["last"][1:3]) else "fuera"
+        out.append([leg["origin"] or "", leg["dest"] or "", icao_model, leg["callsign"] or "", last])
+    return out
+
+
+def resolve(flights: list[list], models: dict, route) -> dict:
+    """Passenger flights by route and model. What was not heard comes from the flight's usual route; without one, a flight last
+    heard over Mexico may be a domestic one and a flight with no takeoff may have flown over: those are only counted as doubtful."""
+    routes, others, info = collections.Counter(), collections.Counter(), collections.Counter()
+    for origin, dest, model, name, last in flights:
+        airline = re.fullmatch(r"([A-Z]{3})\d[0-9A-Z]*", name)
+        if model not in models or not airline:
+            if origin:  # neither cargo nor a passenger airline: private planes, or a cargo company missing from the lists
+                others[f"{airline[1] if airline else 'sin aerolínea'} {model or '?'}"] += 1
+            continue
+        kind = "visto"
+        if not origin or not dest:
+            stops = [c for c in route(name).split("-") if c]
+            k = next((k for k, c in enumerate(stops[:-1]) if F.country(c) == "MX" and (not origin or c == origin)
+                      and (not dest or stops[k + 1] == dest)), None)
+            if k is not None:
+                origin, dest, kind = stops[k], stops[k + 1], "ruta"
+            elif not origin or last != "fuera":
+                info["dudosos"] += 1
+                continue
+            else:
+                kind = "sin_destino"
+        if F.country(dest) == "MX":
+            continue
+        info[kind] += 1
+        routes[f"{origin} {dest or '?'} {model}"] += 1
+    return {"rutas": [[*k.split(" "), n] for k, n in sorted(routes.items())], "info": dict(info), "otros": dict(others.most_common(80))}
+
+
+def scan(stream, s: dict, wanted: set[str], start: float = 0) -> tuple[list[dict], dict]:
     """Cargo planes that took off in Mexico or were first heard over it, plus the `wanted` ones, with their flights."""
     codes = {c.encode() for k in ("cargo_airlines", "unsure_airlines", "cargo_by_name", "mixed_airlines") for c in s[k]}
-    found, planes, bad, total, members = [], 0, 0, 0, 0
+    found, planes, bad, total, members, rest = [], 0, 0, 0, 0, []
+    near = re.compile(rb", ?(?:1[3-9]|2\d|3[0-3])\.\d+, ?-(?:8[6-9]|9\d|1[01]\d)\.")  # latitude and longitude of Mexico and around
     with tarfile.open(fileobj=stream, mode="r|") as tar:
         for m in tar:
             members += 1
@@ -108,12 +162,13 @@ def scan(stream, s: dict, wanted: set[str]) -> tuple[list[dict], dict]:
                     raise ValueError("too big")
                 text = unpack(tar.extractfile(m).read())
                 total += len(text)
-                if not codes.intersection(re.findall(rb'"flight": ?"([A-Z]{3})\d', text)):
+                if name[1] not in wanted and not near.search(text):
                     continue
                 track = json.loads(text)
-                if name[1] not in wanted and not any(13 < p[1] < 33.5 and -118 < p[2] < -86 for p in track["trace"]):
-                    continue
                 legs = F.split_legs(track)
+                rest += other_flights(track.get("t") or "", track.get("r") or "", legs, s, start)
+                if not codes.intersection(re.findall(rb'"flight": ?"([A-Z]{3})\d', text)):
+                    continue
             except (ValueError, KeyError, TypeError, IndexError, zlib.error):
                 bad += 1
                 continue
@@ -121,7 +176,7 @@ def scan(stream, s: dict, wanted: set[str]) -> tuple[list[dict], dict]:
                 found.append({"icao": track["icao"], "r": track.get("r") or "", "t": track.get("t") or "", "legs": legs})
     if not planes or bad > planes / 100:
         raise SystemExit(f"{bad} of {planes} aircraft could not be read; nothing is used.")
-    return found, {"planes": planes, "bad": bad}
+    return found, {"planes": planes, "bad": bad, "rest": rest}
 
 
 def release(day: str, now: float) -> list[dict] | None:
@@ -147,15 +202,15 @@ def release(day: str, now: float) -> list[dict] | None:
 
 def pending(days: dict, now: float) -> list[str]:
     """Past days not checked yet, oldest first, so a landing after midnight finds its takeoff."""
-    last = max(days, default="")
-    return [d for d in (F.iso(now - n * F.DAY)[:10] for n in range(BACK, 0, -1)) if d not in days and d > last]
+    return [d for d in (F.iso(now - n * F.DAY)[:10] for n in range(BACK, 0, -1)) if d not in days]
 
 
 def do_scan(path: Path) -> None:
     now, s = time.time(), F.load_settings()
     repo = os.environ["GITHUB_REPOSITORY"]
     with fetch(DATA.format(repo=repo, file="aviones.json")) as r:
-        days = json.load(r).get("dias_completos", {})
+        d = json.load(r)
+        days = set(d.get("dias_completos", {})) & set(d.get("dias_pasajeros", []))
     for day in pending(days, now):
         parts = release(day, now)
         if not parts:
@@ -169,11 +224,13 @@ def do_scan(path: Path) -> None:
         wanted = {r["hex"] for r in rows if end - 1.25 * F.DAY < F.stamp(r["salida_utc"]) < end + F.DAY}
         stream = Parts(parts)
         started = time.time()
-        found, info = scan(stream, s, wanted)
+        found, info = scan(stream, s, wanted, end)
         while stream.read(1 << 20):  # to the end, so the SHA-256 is complete
             pass
         print(f"{day}: {info['planes']} aircraft read in {time.time() - started:.0f} s ({info['bad']} unreadable), {len(found)} cargo planes kept")
-        packed = base64.b64encode(lzma.compress(json.dumps({"day": day, "tracks": found}).encode())).decode()
+        pax = resolve(info["rest"], belly_models(), functools.lru_cache(None)(F.Client(F.LOL, [], 0).route))
+        print("passenger planes:", sum(r[3] for r in pax["rutas"]), pax["info"], "others:", pax["otros"])
+        packed = base64.b64encode(lzma.compress(json.dumps({"day": day, "tracks": found, "pax": pax}).encode())).decode()
         print(f"result: {len(packed)} characters")
         if len(packed) > 125_000:  # it travels to the next job in a variable, which Linux limits to 128 KB
             raise SystemExit("The result is too big to pass on.")
@@ -196,13 +253,24 @@ def compare(rows: list[dict], state: dict, tracks: list[dict], day: str, s: dict
     return rows
 
 
+def save_passengers(out: Path, state: dict, day: str, pax: dict) -> None:
+    file = out / "pasajeros.json"
+    days = json.loads(file.read_text())["dias"] if file.exists() else {}
+    days[day] = pax
+    days = dict(sorted(days.items())[-31:])
+    codes = {c for d in days.values() for r in d["rutas"] for c in r[:2]}
+    used = {r[2] for d in days.values() for r in d["rutas"]}
+    places = {c: {k: F.airports()[c][k] for k in ("iata", "nombre", "ciudad", "pais", "lat", "lon")} for c in sorted(codes) if c in F.airports()}
+    F.write_atomic(file, json.dumps({"dias": days, "modelos": {m: i for m, i in belly_models().items() if m in used}, "aeropuertos": places}, ensure_ascii=False))
+    state["pax_days"] = sorted(days)
+
+
 def do_merge(out: Path, path: Path) -> None:
     d, s = json.loads(lzma.decompress(base64.b64decode(path.read_text()))), F.load_settings()
     rows, state = F.load(out)
-    if d["day"] in state.get("days", {}):
-        print(f"{d['day']} was already checked.")
-        return
-    rows = compare(rows, state, d["tracks"], d["day"], s, F.Client(F.LOL, [], 0).route)
+    if d["day"] not in state.get("days", {}):
+        rows = compare(rows, state, d["tracks"], d["day"], s, F.Client(F.LOL, [], 0).route)
+    save_passengers(out, state, d["day"], d["pax"])
     F.save(out, rows, state, s, time.time())
     r = F.full_day(F.load(out)[0], d["day"])
     print(f"{d['day']}: {r['salidas']} flights left Mexico in the full day; the live runs had {r['ya_estaban']} of them")

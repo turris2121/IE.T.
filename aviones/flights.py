@@ -582,6 +582,7 @@ def page_data(rows: list[dict], runs: list[float], now: float, models: dict, sta
             "aeropuertos": {c: {k: airports()[c][k] for k in ("iata", "nombre", "ciudad", "pais", "lat", "lon")} for c in sorted(codes)},
             "control": control(recent, state.get("since") or now),
             "dias_completos": {d: full_day(rows, d) for d in sorted(state.get("days", {}))[-31:]},
+            "dias_pasajeros": state.get("pax_days", []),
             "aerolineas_por_revisar": sorted({k.split(" ")[0] for k in state.get("unlisted", {})}),
             "salidas": recent}
 
