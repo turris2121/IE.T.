@@ -7,6 +7,7 @@ What Mexico sends and receives by sea, for [barcos.html](https://turris2121.gith
 | `oficial.py` | SEMAR monthly report (PDF) | Official tonnes to and from other countries, by port and kind of cargo | About six weeks |
 | `portwatch.py` | IMF PortWatch | Recent change, months since 2019, usual routes of each port | About ten days |
 | `boats.py` | Schedules of Altamira, Tuxpan and Tampico | Ships, products, planned amounts, estimated value | Days |
+| W.E.D. (`scripts/seaimports.py` there) | US Census Bureau | Check: value and weight of what reached the US from Mexico by ship | About six weeks |
 
 The results are in the branch [`barcos-datos`](../../../tree/barcos-datos). A source that fails keeps its old data, the page says so, and the run is marked as failed.
 

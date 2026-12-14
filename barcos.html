@@ -79,6 +79,8 @@ h2.part{font-size:18px;font-weight:500;margin:22px 0 4px}.lead{margin:0 0 10px;c
   </div>
   <details><summary>¿Qué tan confiable es la señal de satélite en cada puerto?</summary><p id="relnote"></p><div class="scroll" id="rel"></div></details>
 
+  <details id="usbox" hidden><summary>Comprobación: lo que Estados Unidos registró que llegó de México por barco</summary><p id="usnote"></p><div class="scroll" id="us"></div></details>
+
   <h2 class="part">Barcos en Altamira, Tuxpan y Tampico</h2>
   <p class="lead" id="shipnote"></p>
   <div class="tools">
@@ -98,7 +100,7 @@ h2.part{font-size:18px;font-weight:500;margin:22px 0 4px}.lead{margin:0 0 10px;c
     <li><b>Destino:</b> las rutas habituales llegan al siguiente puerto, no al destino final. Muchos contenedores cambian de barco en el camino, por ejemplo en Panamá.</li>
     <li><b>Valor estimado:</b> cantidad × precio medio de ese producto en el comercio de México en 2025. El petróleo y sus derivados cambian mucho de precio. «Sin estimar» significa que el producto no tiene un precio claro; nunca es cero. Los contenedores no tienen valor porque su contenido no se publica.</li>
     <li><b>Programas de los puertos:</b> son planes, no cifras de aduana. Tuxpan no dice si la carga entra o sale. «Sin confirmar» es un plan que el puerto no volvió a mostrar.</li>
-    <li>Fuentes: <a href="https://www.gob.mx/asuntosmaritimosyportuarios/es/acciones-y-programas/direccion-general-de-puertos-345903" target="_blank" rel="noopener">SEMAR, Dirección General de Puertos</a> (cifras oficiales). Source: International Monetary Fund, PortWatch, <a href="https://portwatch.imf.org/" target="_blank" rel="noopener">portwatch.imf.org</a> (señal mensual y rutas; sumas y porcentajes calculados aquí). Source: UN Comtrade (precios medios calculados aquí). Programas de <a href="https://www.puertoaltamira.com.mx/programacion-de-buques/" target="_blank" rel="noopener">Altamira</a>, <a href="https://puertotuxpan.com.mx/programacion-de-buques/" target="_blank" rel="noopener">Tuxpan</a> y <a href="https://puertodetampico.com.mx/hoja-de-programacion/" target="_blank" rel="noopener">Tampico</a>. Esta página no es oficial ni de esas instituciones.</li>
+    <li>Fuentes: <a href="https://www.gob.mx/asuntosmaritimosyportuarios/es/acciones-y-programas/direccion-general-de-puertos-345903" target="_blank" rel="noopener">SEMAR, Dirección General de Puertos</a> (cifras oficiales). Source: International Monetary Fund, PortWatch, <a href="https://portwatch.imf.org/" target="_blank" rel="noopener">portwatch.imf.org</a> (señal mensual y rutas; sumas y porcentajes calculados aquí). Source: UN Comtrade (precios medios calculados aquí). Source: <a href="https://www.census.gov/foreign-trade" target="_blank" rel="noopener">US Census Bureau</a> (llegadas a Estados Unidos por barco; este producto usa la API de datos de la Oficina del Censo, que no lo respalda ni certifica). Programas de <a href="https://www.puertoaltamira.com.mx/programacion-de-buques/" target="_blank" rel="noopener">Altamira</a>, <a href="https://puertotuxpan.com.mx/programacion-de-buques/" target="_blank" rel="noopener">Tuxpan</a> y <a href="https://puertodetampico.com.mx/hoja-de-programacion/" target="_blank" rel="noopener">Tampico</a>. Esta página no es oficial ni de esas instituciones.</li>
   </ul>
 </main>
 <script src="mundo.js"></script>
@@ -118,7 +120,8 @@ const regions=new Intl.DisplayNames("es",{type:"region"}),money=new Intl.Display
 const title=s=>s.toLowerCase().replace(/(^|[ -])\p{L}/gu,m=>m.toUpperCase());
 const KINDS={contenedores:"Contenedores",mineral:"Minerales a granel",petroleo:"Petróleo y derivados",general:"Carga general",otros_fluidos:"Otros fluidos",agricola:"Granos y agrícola"};
 const STATE={"salió":["Salió","ok"],"en puerto":["En puerto","ok"],"fondeado":["Fondeado, espera muelle","usual"],"programado":["Programado","usual"],"sin confirmar":["Sin confirmar","rev"]};
-let O,P,S,view="exportacion";
+const SEA="https://raw.githubusercontent.com/turris2121/W.E.D./main/site/data/ussea.json"; // monthly, from US Census; W.E.D. keeps the key
+let O,P,S,U,view="exportacion";
 const exp=()=>view==="exportacion",idx=()=>exp()?0:1;
 // Change in percent, with an arrow so it does not depend on colour
 function change(a,b,none="sin comparación"){if(!b)return h("span",none,"unk");const c=100*(a/b-1);return h("span",`${c>=0?"▲ +":"▼ −"}${num(Math.abs(c),1)} %`,c>=0?"up":"down")}
@@ -213,6 +216,20 @@ function reliability(o){
     const q=v/a,good=q>=.75&&q<=1.33;tr(t,[portName(p)],[ton(a),"n"],[ton(v),"n"],[num(q,2)+"×","n"],[good?"Se parece":q>1.33?"Muy alta":"Muy baja",good?"ok":"rev"])}
   $("rel").replaceChildren(t);
 }
+// US Census: what arrived in the US by ship with Mexican origin, against the estimate made here
+const HS={"08":"Frutas","09":"Café, té y especias","17":"Azúcar","20":"Conservas de frutas y verduras","22":"Bebidas","25":"Sal, yeso, piedra y cemento","26":"Minerales","27":"Petróleo y combustibles","28":"Químicos inorgánicos","29":"Químicos orgánicos","31":"Fertilizantes","39":"Plásticos","40":"Caucho","70":"Vidrio","72":"Hierro y acero","73":"Artículos de hierro o acero","74":"Cobre","76":"Aluminio","84":"Maquinaria","85":"Equipo eléctrico","87":"Vehículos y partes"};
+function census(o,r){
+  $("usbox").hidden=!U||!exp();if(!U||!exp())return;
+  const end=U.months.at(-1),y=+end.slice(0,4),has=new Set(U.months),cut=m=>m.slice(5)<=end.slice(5);
+  const sum=(v,yr)=>U.months.reduce((s,m,i)=>s+(+m.slice(0,4)===yr&&cut(m)?v[i]:0),0),usd=v=>`US$ ${num(v/1e6)} M`;
+  const a=sum(U.total.usd,y),t=sum(U.total.t,y),n=$("usnote");
+  n.replaceChildren(`Enero a ${monthName(end)}: US$ ${num(a/1e9,1)} mil millones (`,change(a,sum(U.total.usd,y-1)),`) y ${mill(t)} (`,change(t,sum(U.total.t,y-1)),") contra un año antes. ");
+  if(r?.land.USA&&O.hasta===end&&has.has(`${y}-01`))n.append(`La estimación de esta página para Estados Unidos en los mismos meses es ${mill(r.land.USA)}. Se parecen, pero no miden lo mismo: Estados Unidos cuenta por origen de la mercancía, y parte del petróleo sin destino conocido también puede ir allá.`);
+  const g=table([["Producto"],["Valor","n"],["Cambio","n"],["Toneladas","n"],["Cambio","n"]]);
+  const list=Object.entries(U.products).map(([c,p])=>[HS[c]||`${p.name.toLowerCase().replace(/^./,x=>x.toUpperCase())}`,sum(p.usd,y),sum(p.usd,y-1),sum(p.t,y),sum(p.t,y-1)]).sort((p,q)=>q[1]-p[1]).slice(0,10);
+  for(const [k,b,c,d,e] of list)tr(g,[k],[usd(b),"n"],td(change(b,c),"n"),[ton(d),"n"],td(change(d,e),"n"));
+  $("us").replaceChildren(g);
+}
 // ---------- ships of the three ports ----------
 const op=()=>exp()?"carga":"descarga",inView=r=>r.cantidad!==""&&(r.operacion===op()||r.operacion==="");
 function options(){
@@ -241,16 +258,16 @@ function ships(){
 function draw(){
   for(const b of $("views").children)b.setAttribute("aria-pressed",b.dataset.v===view);
   const o=O?.hasta?official():null,r=routes(o);
-  totals(o);destinations(o,r);kinds(o);history();map(o,r);reliability(o);if(S){options();ships()}
+  totals(o);destinations(o,r);kinds(o);history();map(o,r);reliability(o);census(o,r);if(S){options();ships()}
 }
 const globe=Globe($("ball"),{pick:a=>globe.go(a),hover:c=>globe.light(c),name:a=>`${a.name}: ${ton(a.t)} t${a.kind==="llega"?" (estimación)":""}`,icon:[[9,0],[5,-3],[-7,-3],[-8,0],[-7,3],[5,3]]});
 $("in").onclick=()=>globe.zoom(1.5);$("out").onclick=()=>globe.zoom(1/1.5);$("home").onclick=()=>globe.home();
 for(const b of $("views").children)b.onclick=()=>{view=b.dataset.v;draw()};
 for(const k of ["days","puerto","producto"])$(k).onchange=ships;$("serie").onchange=history;
 async function load(){
-  const get=async f=>{try{const r=await fetch(DATA+f,{cache:"no-store"});return r.ok?await r.json():null}catch{return null}};
-  const [o,p,s]=await Promise.all(["oficial.json","portwatch.json","barcos.json"].map(get));
-  O=o||O;P=p||P;S=s||S;status();draw();
+  const get=async f=>{try{const r=await fetch(f,{cache:"no-store"});return r.ok?await r.json():null}catch{return null}};
+  const [o,p,s,u]=await Promise.all([DATA+"oficial.json",DATA+"portwatch.json",DATA+"barcos.json",SEA].map(get));
+  O=o||O;P=p||P;S=s||S;U=u||U;status();draw();
 }
 globe.active(true);load();setInterval(load,60*60e3);
 </script>
