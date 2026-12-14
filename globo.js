@@ -1,5 +1,5 @@
 // The 3D globe of aviones.html, drawn on a canvas without any library.
-// Globe(canvas, {pick, hover}) -> {set(airports, ways), go(airport), home(), zoom(factor), light(code), active(on)}
+// Globe(canvas, {pick, hover, name, icon}) -> {set(airports, ways), go(airport), home(), zoom(factor), light(code), active(on)}
 function Globe(canvas,on){
   const ctx=canvas.getContext("2d"),RAD=Math.PI/180,TAU=2*Math.PI,HOME=[-100,24],calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const C={sale:"#0a8a2a",llega:"#0a66d8",escala:"#666"};
@@ -67,6 +67,7 @@ function Globe(canvas,on){
   function plane(f,t){
     const p=along(f,t),q=along(f,Math.min(1,t+.01)),o=along(f,Math.max(0,t-.01));if(hidden(p))return;
     ctx.save();ctx.translate(p[0],p[1]);ctx.rotate(Math.atan2(q[1]-o[1],q[0]-o[0]));const k=ways.length>15?.75:1.1;ctx.scale(k,k);
+    if(on.icon){ctx.beginPath();for(const [x,y] of on.icon)ctx.lineTo(x,y);ctx.closePath();ctx.lineJoin="round";ctx.lineWidth=2.5;ctx.strokeStyle="#fff";ctx.stroke();ctx.fillStyle="#111";ctx.fill();ctx.restore();return}
     ctx.beginPath();for(const [x,y] of [[8,0],[5,-1.3],[2,-1.3],[-2,-7],[-4,-7],[-2,-1.3],[-5,-1.3],[-7,-3.5],[-8,-3.5],[-7,0]])ctx.lineTo(x,y);
     for(const [x,y] of [[-8,3.5],[-7,3.5],[-5,1.3],[-2,1.3],[-4,7],[-2,7],[2,1.3],[5,1.3]])ctx.lineTo(x,y);
     ctx.closePath();ctx.lineJoin="round";ctx.lineWidth=2.5;ctx.strokeStyle="#fff";ctx.stroke();ctx.fillStyle="#111";ctx.fill();ctx.restore();

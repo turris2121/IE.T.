@@ -1,8 +1,8 @@
-# Full-day check with adsb.lol's daily archive. Runs every hour of the day but does nothing once all past days are checked.
+# Full-day check with adsb.lol's daily archive. Runs twice an hour but does nothing once all past days are checked.
 name: Aviones, día completo
 on:
   schedule:
-    - cron: "13 4-23 * * *"   # the archive of a day appears around 03:30 UTC of the next one
+    - cron: "13,43 4-23 * * *"   # the archive of a day appears around 03:30 UTC of the next one
   workflow_dispatch:
   push:
     branches: [main]
