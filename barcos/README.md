@@ -19,5 +19,6 @@ The results are in the branch [`barcos-datos`](../../../tree/barcos-datos). A so
 
 ## Upkeep
 - Once a year: `python3 barcos/ops/precios.py 2026` writes the new average prices.
+- The lines on the globe are drawn by `barcos/ops/rutas.py` into `rutas-mar.js`: the shortest way by water, not real tracks. Run it again if PortWatch changes its usual routes.
 - A port without a nice name or place on the globe: add it to `config/puertos.csv`.
 - Tests: `python3 -m unittest discover barcos/tests`

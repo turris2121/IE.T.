@@ -104,6 +104,7 @@ h2.part{font-size:18px;font-weight:500;margin:22px 0 4px}.lead{margin:0 0 10px;c
   </ul>
 </main>
 <script src="mundo.js"></script>
+<script src="rutas-mar.js"></script>
 <script src="globo.js"></script>
 <script>
 const DATA="https://raw.githubusercontent.com/turris2121/IE.T./barcos-datos/";
@@ -195,14 +196,14 @@ function history(){
 }
 const slug=s=>s.replace(/[ ,.]+/g,"_");
 function map(o,r){
-  const pts=[],ways={},M={};
+  const pts=[],ways={},M={},sea=l=>MAR[P.puertos[l[0]][1]]?.[l[1]];
   if(o)for(const [p,[t]] of Object.entries(o.ports)){const q=P?.puertos?.[p];if(t&&q)pts.push(M[p]={c:slug(p),kind:"sale",name:q[0],t,n:t/5e5,a:{lat:q[2],lon:q[3],iata:q[0]}})}
-  if(r){const lines=r.lines.filter(l=>M[l[0]]).sort((a,b)=>b[2]-a[2]).slice(0,30),F={};
-    for(const [p,id,t] of lines){const [name,c,lat,lon]=P.rutas.lugares[id];F[id]??={c:id,kind:"llega",name,land:c,t:0,n:0,a:{lat,lon,iata:name}};F[id].t+=t;F[id].n=F[id].t/5e5;
-      ways[exp()?`${M[p].c} ${id}`:`${id} ${M[p].c}`]={n:t/4e5,seen:true}}
+  if(r){const lines=r.lines.filter(l=>M[l[0]]&&sea(l)).sort((a,b)=>b[2]-a[2]).slice(0,30),F={};
+    for(const l of lines){const [p,id,t]=l,path=sea(l),[name,c,lat,lon]=P.rutas.lugares[id];F[id]??={c:id,kind:"llega",name,land:c,t:0,n:0,a:{lat,lon,iata:name}};F[id].t+=t;F[id].n=F[id].t/5e5;
+      ways[exp()?`${M[p].c} ${id}`:`${id} ${M[p].c}`]={n:t/4e5,seen:true,path:exp()?path:[...path].reverse()}}
     pts.push(...Object.values(F))}
   pts.sort((a,b)=>b.t-a.t).forEach((p,i)=>p.num=i+1);globe.set(pts,ways);
-  $("mapnote").textContent="Arrastra para girar. Las 30 rutas habituales con más toneladas estimadas. Los barquitos y las líneas son un dibujo: no muestran barcos reales ni su camino.";
+  $("mapnote").textContent="Arrastra para girar. Las 30 rutas habituales con más toneladas estimadas. Los barquitos y las líneas son un dibujo del camino más corto por mar: no muestran barcos reales ni su recorrido.";
   const t=table([["Puerto mexicano"],[`Oficial ${o?.y??""}`,"n"],["Cambio","n"]]);
   if(o)for(const [p,[a,b]] of Object.entries(o.ports).sort((x,y)=>y[1][0]-x[1][0])){if(!a&&!b)continue;const d=h("td");if(M[p]){const x=h("button",portName(p));x.type="button";x.onclick=()=>globe.go(M[p]);d.append(x)}else d.textContent=portName(p);tr(t,d,[ton(a),"n"],td(change(a,b,"nuevo"),"n"))}
   $("side").replaceChildren(t);

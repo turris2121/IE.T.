@@ -57,15 +57,22 @@ function Globe(canvas,on){
     ctx.stroke();
   }
   // Point t (0 to 1) of a flight, lifted above the surface
-  const along=(f,t,up=true)=>{const a=Math.sin((1-t)*f.g)/Math.sin(f.g),b=Math.sin(t*f.g)/Math.sin(f.g),r=up?1+f.g*.2*Math.sin(Math.PI*t):1;return look(...[0,1,2].map(i=>(f.a[i]*a+f.b[i]*b)*r))};
+  // A way with its own points (a sea route) stays on the surface; s = distance from the start to each point
+  const follow=line=>{const p=[],s=[0];line.forEach((q,i)=>{const b=vec(...q);if(i){const a=p.at(-1),g=Math.acos(clamp(a[0]*b[0]+a[1]*b[1]+a[2]*b[2],-1,1)),n=Math.ceil(g*40),o=s.at(-1);
+    for(let k=1;k<n;k++){const u=Math.sin((1-k/n)*g)/Math.sin(g),v=Math.sin(k/n*g)/Math.sin(g);p.push([0,1,2].map(j=>a[j]*u+b[j]*v));s.push(o+g*k/n)}s.push(o+g)}p.push(b)});return{p,s}};
+  const along=(f,t,up=true)=>{
+    if(f.sea){const {p,s}=f.sea,d=t*s.at(-1);let i=1;while(i<s.length-1&&s[i]<d)i++;const k=(d-s[i-1])/(s[i]-s[i-1]||1);return look(...[0,1,2].map(j=>p[i-1][j]+(p[i][j]-p[i-1][j])*k))}
+    const a=Math.sin((1-t)*f.g)/Math.sin(f.g),b=Math.sin(t*f.g)/Math.sin(f.g),r=up?1+f.g*.2*Math.sin(Math.PI*t):1;return look(...[0,1,2].map(i=>(f.a[i]*a+f.b[i]*b)*r))};
   const hidden=([x,y,z])=>z<0&&Math.hypot(x-cx,y-cy)<R;
   function trail(f,up){
-    const n=Math.max(16,Math.ceil(f.g*50));let pen=false;ctx.beginPath();
+    let pen=false;ctx.beginPath();
+    if(f.sea){for(const v of f.sea.p){const p=look(...v);if(p[2]<=0){pen=false;continue}pen?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);pen=true}ctx.stroke();return}
+    const n=Math.max(16,Math.ceil(f.g*50));
     for(let i=0;i<=n;i++){const p=along(f,i/n,up);if(up?hidden(p):p[2]<=0){pen=false;continue}pen?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);pen=true}
     ctx.stroke();
   }
   function plane(f,t){
-    const p=along(f,t),q=along(f,Math.min(1,t+.01)),o=along(f,Math.max(0,t-.01));if(hidden(p))return;
+    const p=along(f,t),q=along(f,Math.min(1,t+.01)),o=along(f,Math.max(0,t-.01));if(f.sea?p[2]<=0:hidden(p))return;
     ctx.save();ctx.translate(p[0],p[1]);ctx.rotate(Math.atan2(q[1]-o[1],q[0]-o[0]));const k=ways.length>15?.75:1.1;ctx.scale(k,k);
     if(on.icon){ctx.beginPath();for(const [x,y] of on.icon)ctx.lineTo(x,y);ctx.closePath();ctx.lineJoin="round";ctx.lineWidth=2.5;ctx.strokeStyle="#fff";ctx.stroke();ctx.fillStyle="#111";ctx.fill();ctx.restore();return}
     ctx.beginPath();for(const [x,y] of [[8,0],[5,-1.3],[2,-1.3],[-2,-7],[-4,-7],[-2,-1.3],[-5,-1.3],[-7,-3.5],[-8,-3.5],[-7,0]])ctx.lineTo(x,y);
@@ -87,7 +94,7 @@ function Globe(canvas,on){
     const shade=ctx.createRadialGradient(cx-R*.35,cy-R*.4,R*.2,cx,cy,R);shade.addColorStop(0,"rgba(255,255,255,.28)");shade.addColorStop(.55,"rgba(255,255,255,0)");shade.addColorStop(1,"rgba(0,35,70,.34)");
     ctx.fillStyle=shade;disc();ctx.fill();
     const size=clamp(zoom,1,2);
-    for(const f of ways){ctx.lineWidth=1.5;ctx.strokeStyle="rgba(0,20,40,.16)";trail(f,false)}
+    for(const f of ways){if(f.sea)continue;ctx.lineWidth=1.5;ctx.strokeStyle="rgba(0,20,40,.16)";trail(f,false)}
     for(const f of ways){
       const on=lit&&f.ends.includes(lit)||chosen&&f.ends.includes(chosen);
       ctx.lineWidth=Math.min(5,1.3+f.n*.4);ctx.setLineDash(f.seen?[]:[7,5]);ctx.strokeStyle=on?"#d00":"rgba(25,25,25,.8)";trail(f,true);ctx.setLineDash([]);
@@ -146,7 +153,7 @@ function Globe(canvas,on){
     set(list,routes){
       airports=list;for(const a of list)a.v=vec(a.a.lon,a.a.lat);
       const by=Object.fromEntries(list.map(a=>[a.c,a]));
-      ways=Object.entries(routes).map(([k,r])=>{const ends=k.split(" "),[a,b]=ends.map(c=>by[c].v);return{...r,ends,a,b,g:Math.acos(clamp(a[0]*b[0]+a[1]*b[1]+a[2]*b[2],-1,1))}}).filter(f=>f.g>1e-4&&f.g<3.14);
+      ways=Object.entries(routes).map(([k,r])=>{const ends=k.split(" "),[a,b]=ends.map(c=>by[c].v);if(r.path){const sea=follow(r.path);return{...r,ends,sea,g:sea.s.at(-1)}}return{...r,ends,a,b,g:Math.acos(clamp(a[0]*b[0]+a[1]*b[1]+a[2]*b[2],-1,1))}}).filter(f=>f.g>1e-4&&(f.sea||f.g<3.14));
       if(!by[chosen])chosen=null;paint(last);wake()},
     go(a){chosen=a.c;fly(a.a.lon,a.a.lat,Math.max(zoom,1.6))},
     home(){chosen=null;fly(...HOME,1)},
