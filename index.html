@@ -66,6 +66,9 @@ dialog p{margin:4px 0}.x{position:absolute;right:10px;top:10px;font:22px/1 Arial
 .tabs{display:flex;gap:6px;margin:14px 14px -14px}.tabs a{padding:9px 18px;border:2px solid #111;border-bottom:0;background:#e9e9e9;color:#111;font-size:15px;text-decoration:none}.tabs a:hover{background:#d8d8d8}.tabs a[aria-current]{background:#111;color:#fff;font-weight:700}
 .sur th:nth-child(4),.sur td:nth-child(4),.sur .onlyN{display:none}
 @media print{.tabs{display:none}}
+.pt.off{opacity:.28;pointer-events:none}.tren .cols{grid-template-columns:1fr}.tren .tools,.tren #c2{display:none}
+.rail th,.rail td,.rail td:first-child,.rail td:last-child{font-size:13px;padding:6px 8px;width:auto;text-align:right;white-space:nowrap;color:inherit;font-variant-numeric:tabular-nums}.rail th:nth-child(2),.rail td:nth-child(2){text-align:left;white-space:normal;width:99%}.rail td button{display:block}.rail tfoot td{font-weight:700;background:#f0f0f0}.rail th{white-space:normal;vertical-align:bottom}
+@media(max-width:800px){.rail th,.rail td,.rail td:first-child,.rail td:last-child{padding:6px 5px}}
 .print .tools{display:none}
 .menu{display:flex;gap:6px;margin:14px 14px -4px}.menu a{padding:6px 14px;border:2px solid #111;color:#111;text-decoration:none;font-weight:600}.menu a[aria-current]{background:#111;color:#fff}
 @media print{.menu{display:none}}
@@ -75,7 +78,7 @@ dialog p{margin:4px 0}.x{position:absolute;right:10px;top:10px;font:22px/1 Arial
 </head>
 <body>
 <nav class="menu" aria-label="Secciones"><a href="index.html" aria-current="page">Cruces</a><a href="aviones.html">Aviones de carga</a></nav>
-<nav class="tabs" aria-label="Sentido de los camiones"><a href="#norte">Hacia Estados Unidos</a><a href="#sur">Hacia México</a></nav>
+<nav class="tabs" aria-label="Camiones por sentido, y trenes"><a href="#norte">Hacia Estados Unidos</a><a href="#sur">Hacia México</a><a href="#trenes">Trenes</a></nav>
 <div class="sheet" id="sheet">
   <div class="map"><svg id="map" viewBox="0 0 1240 886" role="group" aria-label="Mapa de la frontera con los 61 cruces"></svg></div>
   <div class="side">
@@ -93,12 +96,15 @@ dialog p{margin:4px 0}.x{position:absolute;right:10px;top:10px;font:22px/1 Arial
 const $=id=>document.getElementById(id),svg=$("map"),NS="http://www.w3.org/2000/svg";
 const s=(t,a={},x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e};
 const h=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
-// Two tabs: "#sur" shows only the cameras of trucks going to Mexico, any other address only those going to the US
-const SUR=location.hash=="#sur",way=SUR?"hacia México":"hacia Estados Unidos";
+// Three tabs: "#sur" = cameras of trucks going to Mexico, "#trenes" = trains entering the US, any other address = trucks going to the US
+const SUR=location.hash=="#sur",TREN=location.hash=="#trenes",way=SUR?"hacia México":"hacia Estados Unidos";
 onhashchange=()=>location.reload();
-document.querySelector(`.tabs [href="#${SUR?"sur":"norte"}"]`).setAttribute("aria-current","page");
-for(const c of CRUCES)c.camaras=c.camaras.filter(k=>k.sur==SUR);
+document.querySelector(`.tabs [href="#${SUR?"sur":TREN?"trenes":"norte"}"]`).setAttribute("aria-current","page");
+for(const c of CRUCES)c.camaras=c.camaras.filter(k=>!TREN&&k.sur==SUR); // no rail cameras yet
 if(SUR){document.body.classList.add("sur");$("h1").textContent="Camiones hacia México: cámaras por cruce";document.title="Camiones hacia México"}
+// Rail crossing -> CBP port where BTS counts its trains. 23 and 25 are counted together.
+const RAIL={2:"2506",7:"2507",16:"2604",23:"2402",25:"2402",37:"2303",40:"2304",53:"2301"};
+if(TREN){document.body.classList.add("tren");$("h1").textContent=document.title="Trenes que entran a Estados Unidos"}
 const X=lon=>(lon+118.95)*54,Y=lat=>(35.25-lat)*63;
 svg.append(s("clipPath",{id:"c"}));$("c").append(s("rect",{width:1240,height:792}));
 const path=(k,c)=>svg.append(s("path",{class:c,"clip-path":"url(#c)",d:BASE[k].map(l=>"M"+l.map(p=>X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join("L")).join("")}));
@@ -116,17 +122,20 @@ const state=c=>atBorder(c).some(k=>k.confirmada)?"cam":atBorder(c).length?"maybe
 const truck=c=>c.camiones=="sí";
 // Circle radius and number size: trucks (or not known yet) 11, no trucks 8.25, closed 6
 const noTruck=c=>c.estatus=="existente"&&c.camiones=="no";
-const size=c=>c.estatus=="cerrado"?[6,7]:noTruck(c)?[8.25,9]:[11,11];
+const size=c=>TREN&&RAIL[c.numero]?[11,11]:c.estatus=="cerrado"?[6,7]:noTruck(c)?[8.25,9]:[11,11];
 // Truck symbol, 18 x 11, facing right
 const sym=s("symbol",{id:"truck",viewBox:"0 0 18 11"});
 sym.append(s("path",{d:"M0 0H10.5V8H0ZM11.5 2.5H15L18 5.5V8H11.5Z"}),s("circle",{cx:4,cy:8.7,r:2.3,fill:"#111",stroke:"#fff","stroke-width":.8}),s("circle",{cx:14,cy:8.7,r:2.3,fill:"#111",stroke:"#fff","stroke-width":.8}));
 // Camera symbol, 14 x 10
 const camSym=s("symbol",{id:"camera",viewBox:"0 0 14 10"});camSym.append(s("path",{d:"M0 1H9V9H0ZM10 4L14 1.5V8.5L10 6Z"}));
-svg.append(sym,camSym);
+// Train symbol, 18 x 11
+const trainSym=s("symbol",{id:"train",viewBox:"0 0 18 11"});
+trainSym.append(s("path",{d:"M0 1.5H7V8H0ZM8 4H12V1H14V4H16L18 8H8Z"}));for(const x of[2,5,10,13,16])trainSym.append(s("circle",{cx:x,cy:9.2,r:1.5,fill:"#111"}));
+svg.append(sym,camSym,trainSym);
 const roadBadge=(x,y)=>{const b=s("g",{class:"road"});b.append(s("rect",{x:x-9,y:y-6,width:18,height:12,rx:2}),s("use",{href:"#camera",x:x-6,y:y-4.3,width:12,height:8.6}));return b};
-const badge=(x,y)=>{const b=s("g",{class:"badge"});b.append(s("rect",{x:x-9,y:y-6,width:18,height:12,rx:2}),s("use",{href:"#truck",x:x-8,y:y-4.9,width:16,height:9.8}));return b};
+const badge=(x,y,k="truck")=>{const b=s("g",{class:"badge"});b.append(s("rect",{x:x-9,y:y-6,width:18,height:12,rx:2}),s("use",{href:"#"+k,x:x-8,y:y-4.9,width:16,height:9.8}));return b};
 const dots={},rows={};
-const hot=(n,on)=>{dots[n].classList.toggle("hot",on);rows[n].classList.toggle("hot",on)};
+const hot=(n,on)=>{dots[n].classList.toggle("hot",on);rows[n]?.classList.toggle("hot",on)};
 const pts=CRUCES.map(c=>({c,x:X(+c.lon),y:Y(+c.lat)}));
 for(const {c,x,y} of pts)svg.append(s("circle",{cx:x,cy:y,r:2,fill:"#d00"}));
 // Put each truck on the side of its circle with the most free space
@@ -143,9 +152,11 @@ function place(n){
 }
 for(const {c,x,y} of pts){
   const bx=x+ +c.dx,by=y+ +c.dy,L=Math.hypot(c.dx,c.dy),[R,F]=size(c);
-  const a=s("g",{class:`pt ${c.estatus} ${state(c)}`,tabindex:0,role:"button","aria-label":`${c.numero}. ${c.nombre}${truck(c)?", permite camiones":""}`,"data-n":c.numero});
+  const a=s("g",{class:`pt ${c.estatus} ${state(c)}`,tabindex:0,role:"button","aria-label":`${c.numero}. ${c.nombre}${TREN?"":truck(c)?", permite camiones":""}`,"data-n":c.numero});
   a.append(s("title",{},`${c.numero}. ${c.nombre}`),s("line",{x1:x,y1:y,x2:bx-c.dx/L*R,y2:by-c.dy/L*R}),s("circle",{cx:bx,cy:by,r:R}),s("text",{x:bx,y:by+F*.36,style:`font-size:${F}px`},c.numero),s("circle",{cx:bx,cy:by,r:11,style:"fill:transparent;stroke:none"}));
-  if(truck(c)){const[px,py]=place(c.numero);a.append(badge(px,py))}
+  if(TREN&&!RAIL[c.numero]){a.classList.add("off");a.removeAttribute("tabindex");a.setAttribute("aria-hidden","true")}
+  if(TREN){if(RAIL[c.numero]){const[px,py]=place(c.numero);a.append(badge(px,py,"train"))}}
+  else if(truck(c)){const[px,py]=place(c.numero);a.append(badge(px,py))}
   if(road(c)){const[px,py]=place(c.numero);a.append(roadBadge(px,py))}
   a.onclick=()=>show(c);a.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();show(c)}};
   a.onmouseenter=()=>hot(c.numero,true);a.onmouseleave=()=>hot(c.numero,false);
@@ -154,6 +165,11 @@ for(const {c,x,y} of pts){
 // Legend
 const count=f=>CRUCES.filter(f).length,g=s("g",{transform:"translate(0,792)"});
 g.append(s("line",{x2:1240,stroke:"#111"}));
+if(TREN){
+  const on=s("g",{class:"pt existente",style:"cursor:default"}),off=s("g",{class:"pt existente off"});
+  on.append(s("circle",{cx:35,cy:35,r:11}),s("text",{x:35,y:39,style:"font-size:11px"},"#"));off.append(s("circle",{cx:375,cy:35,r:8.25}),s("text",{x:375,y:38.2,style:"font-size:9px"},"#"));
+  g.append(on,badge(60,35,"train"),s("text",{x:76,y:40,"font-size":15},`Cruces de tren existentes: ${Object.keys(RAIL).length}`),off,s("text",{x:392,y:40,"font-size":15},"Los demás cruces (en las otras pestañas)"));
+}else{
 [["existente","","Existentes",count(c=>c.estatus=="existente")],["propuesto","","Propuestos",count(c=>c.estatus=="propuesto")],["cerrado","","Cerrados",count(c=>c.estatus=="cerrado")],["existente","cam","Con cámara",count(c=>state(c)=="cam")],["existente","maybe","Cámara sugerida",count(c=>state(c)=="maybe")]].forEach(([k,m,t,n],i)=>{
   const x=[35,185,340,480,642][i],r=s("g",{class:`pt ${k} ${m}`,style:"cursor:default"});const [R,F]=k=="cerrado"?[6,7]:[11,11];r.append(s("circle",{cx:x,cy:35,r:R}),s("text",{x,y:35+F*.36,style:`font-size:${F}px`},"#"));
   g.append(r,s("text",{x:x+20,y:40,"font-size":15},`${t}: ${n}`));
@@ -162,13 +178,14 @@ g.append(badge(853,35),s("text",{x:869,y:40,"font-size":15},`Permite camiones: $
 const small=s("g",{class:"pt existente",style:"cursor:default"});small.append(s("circle",{cx:1050,cy:35,r:8.25}),s("text",{x:1050,y:38.2,style:"font-size:9px"},"#"));
 g.append(small,s("text",{x:1066,y:40,"font-size":15},`Sin camiones: ${count(noTruck)}`));
 g.append(roadBadge(35,66),s("text",{x:55,y:71,"font-size":15},`Cámara de carretera, no mira hacia la frontera: ${count(road)}`));
+}
 svg.append(g);
 // Table
 const groups=[...["Baja California / California","Sonora / Arizona","Chihuahua / Nuevo México","Chihuahua / Texas","Coahuila / Texas","Nuevo León / Texas","Tamaulipas / Texas"].map(e=>[e,c=>c.estatus=="existente"&&c.estados==e]),["Propuestos",c=>c.estatus=="propuesto"],["Cerrados",c=>c.estatus=="cerrado"]];
 const tables=[];
 const month=c=>(c.camiones_estimado?"~":"")+c.camiones_mes.toLocaleString("en-US");
 const icon=t=>{const i=s("svg",{class:"truck",viewBox:"0 0 18 11",role:"img","aria-label":t});i.append(s("title",{},t),s("use",{href:"#truck",width:18,height:11}));return i};
-groups.forEach(([t,f],i)=>{
+if(!TREN)groups.forEach(([t,f],i)=>{
   const tb=h("table"),hd=h("tr");for(const x of ["No.",t,"","Al mes","Cámara"])hd.append(h("th",x));hd.cells[2].append(icon("Camiones"));hd.cells[3].title="Camiones que entran a Estados Unidos, promedio mensual";tb.append(hd);
   for(const c of CRUCES.filter(f)){
     const tr=h("tr"),b=h("button",c.nombre),n=h("td"),tk=h("td"),mo=h("td"),cam=h("td");if(c.rango)mo.append(h("span","#"+c.rango,"rk"),month(c));if(truck(c))tk.append(icon("Permite camiones"));else if(c.camiones=="por confirmar"){tk.textContent="?";tk.title="Camiones: por confirmar"}b.type="button";b.onclick=()=>show(c);n.append(b);
@@ -179,10 +196,10 @@ groups.forEach(([t,f],i)=>{
   }
   $(i<4?"c1":"c2").append(tb);tables.push(tb);
 });
-$("src").textContent=SUR?"No se muestra el número de camiones al mes: los datos del mapa (BTS) solo cuentan los camiones que entran a Estados Unidos. Los cruces marcados con camión son los que permiten camiones hacia Estados Unidos; falta confirmar cada uno hacia México.":NOTA_CAMIONES;
+if(!TREN)$("src").textContent=SUR?"No se muestra el número de camiones al mes: los datos del mapa (BTS) solo cuentan los camiones que entran a Estados Unidos. Los cruces marcados con camión son los que permiten camiones hacia Estados Unidos; falta confirmar cada uno hacia México.":NOTA_CAMIONES;
 // "Más camiones primero": the same rows, moved to two ranking tables and back
 const home=tables.map(t=>[t,[...t.rows]]),order=CRUCES.filter(c=>c.rango).sort((a,b)=>a.rango-b.rango),half=Math.ceil(order.length/2);
-const ranking=[order.slice(0,half),order.slice(half)].map((part,i)=>{
+const ranking=(TREN?[]:[order.slice(0,half),order.slice(half)]).map((part,i)=>{
   const tb=h("table"),hd=home[0][1][0].cloneNode(true);hd.cells[1].textContent=i?"Siguientes":"Más camiones hacia Estados Unidos";
   tb.append(hd);tb.hidden=true;$(i?"c2":"c1").prepend(tb);return[tb,part];
 });
@@ -194,7 +211,7 @@ const bar=(name,ok,maybe,total,value,wait)=>{
   b.setAttribute("role","img");b.setAttribute("aria-label",`${name}: ${top.lastChild.textContent}. ${wait(maybe,Math.round(pct(maybe)))}`);
   for(const n of[ok,maybe]){const i=h("i");i.style.width=pct(n)+"%";b.append(i)}
   d.append(top,b,h("div",wait(maybe,Math.round(pct(maybe))),"wait"));return d};
-$("count").append(
+if(!TREN)$("count").append(
   bar("Cruces de camiones con cámara confirmada",count(c=>truck(c)&&state(c)=="cam"),count(c=>truck(c)&&state(c)=="maybe"),count(truck),(n,p)=>`${n} de ${count(truck)} (${p}%)`,n=>`+ ${n} por confirmar`),
   ...SUR?[]:[bar("Volumen de camiones con cámara confirmada",sum(is("cam")),sum(is("maybe")),sum(all),(n,p)=>`~${p}% del total`,(n,p)=>`+ ~${p}% por confirmar`)]);
 $("only").onchange=$("trucks").onchange=$("rank").onchange=()=>{
@@ -205,6 +222,35 @@ $("only").onchange=$("trucks").onchange=$("rank").onchange=()=>{
   for(const t of tables)t.hidden=rk||empty(t);
   for(const[t]of ranking)t.hidden=!rk||empty(t);
 };
+// Trains tab: numbers read from BTS every time the page opens; trenes.json is the saved copy
+const trains={};
+function rail(d,live){
+  const ports=new Set(Object.values(RAIL)),months=[...new Set(d.map(r=>r.date.slice(0,7)))].sort().slice(-12),last=months[11];
+  const gap=(+last.slice(0,4)-months[0].slice(0,4))*12+ +last.slice(5)-months[0].slice(5);
+  if(months.length<12||gap!=11)throw Error("months");
+  const v={};for(const r of d){const n=+r.value;if(ports.has(r.port_code)&&months.includes(r.date.slice(0,7))&&r.value!=null&&Number.isInteger(n)&&n>=0)(v[r.port_code]??={})[r.date.slice(0,7)]=n}
+  if(Object.keys(v).length<ports.size)throw Error("ports");
+  const name=m=>new Date(m+"-15T12:00Z").toLocaleDateString("es-MX",{month:"long",year:"numeric",timeZone:"UTC"}),num=n=>n.toLocaleString("en-US");
+  const list=[...ports].map(p=>{const x=Object.values(v[p]),total=x.reduce((a,b)=>a+b,0);return{n:Object.keys(RAIL).filter(k=>RAIL[k]==p).map(Number),total,months:x.length,avg:Math.round(total/x.length),last:v[p][last]}}).sort((a,b)=>b.total-a.total);
+  const sum=k=>list.reduce((a,r)=>a+(r[k]||0),0),tb=h("table",null,"rail"),hd=h("tr"),foot=h("tfoot"),fr=h("tr");
+  for(const t of["Lugar","Cruce de tren","Al mes","12 meses",name(last)[0].toUpperCase()+name(last).slice(1)])hd.append(h("th",t));hd.cells[2].title="Promedio de los meses con dato";tb.append(hd);
+  list.forEach((r,i)=>{
+    const tr=h("tr"),n=h("td");
+    for(const k of r.n){const c=CRUCES.find(c=>c.numero==k),b=h("button",`${k}. ${c.nombre}`);b.type="button";b.onclick=()=>show(c);n.append(b);rows[k]=tr;trains[k]={...r,rank:i+1,of:list.length,month:name(last)}}
+    tr.append(h("td","#"+(i+1)),n,h("td",num(r.avg)),h("td",num(r.total)+(r.months<12?` (${r.months} meses)`:"")),h("td",r.last==null?"sin dato":num(r.last)));
+    tr.onmouseenter=()=>r.n.forEach(k=>hot(k,true));tr.onmouseleave=()=>r.n.forEach(k=>hot(k,false));tb.append(tr)});
+  fr.append(h("td"),h("td","Total"),h("td",num(Math.round(sum("total")/12))),h("td",num(sum("total"))),h("td",num(sum("last"))));foot.append(fr);tb.append(foot);$("c1").replaceChildren(tb);
+  $("count").replaceChildren(h("div",`Los números cuentan trenes, no carga: no dicen cuántos vagones traen ni cuántos vienen vacíos. Ningún cruce de tren tiene cámara en vivo todavía.`));
+  $("src").textContent=`Trenes que entran a Estados Unidos, de ${name(months[0])} a ${name(last)}. Fuente: BTS, que publica una vez al mes. ${live?"Datos leídos de BTS al abrir esta página.":"BTS no respondió: esta es una copia guardada el 14 de diciembre de 2026."} Los cruces 23 y 25 comparten un solo número. BTS cuenta los trenes de Tijuana (2) en el puerto «Otay Mesa» y los de Mexicali (7) en «Calexico East». No hay datos de trenes hacia México.`;
+}
+async function loadRail(){
+  const get=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error(r.status);return r.json()};
+  $("src").textContent="Leyendo los datos de BTS…";
+  const q=new URLSearchParams({$select:"port_code,date,value",$where:"measure='Trains' and border='US-Mexico Border'",$order:"date DESC,port_code",$limit:200});
+  try{rail(await get("https://data.bts.gov/resource/keg4-3bc2.json?"+q),true)}
+  catch{try{rail(await get("trenes.json"),false)}catch{$("src").textContent="No se pudieron leer los datos de trenes. Vuelve a abrir la página más tarde."}}
+}
+if(TREN)loadRail();
 // Aerial photo with the crossing, its cameras and the direction they look
 const wind=d=>["norte","noreste","este","sureste","sur","suroeste","oeste","noroeste"][Math.round(d/45)%8];
 const km=(c,k)=>{const r=Math.PI/180,d=Math.hypot((k.lat-c.lat)*111.32,(k.lon-c.lon)*111.32*Math.cos(c.lat*r));return d<1?Math.round(d*20)*50+" m":d.toFixed(1)+" km"};
@@ -234,10 +280,11 @@ function show(c){
   const t=h("h2",`${c.numero}. ${c.nombre}`);t.id="dt";dlg.append(x,t,h("p",`${c.estados}. Estatus: ${c.estatus}`));
   const can=["camiones","autos","peatones","tren"],yes=can.filter(k=>c[k]=="sí"),q=can.filter(k=>c[k]=="por confirmar");
   if(yes.length)dlg.append(h("p",`Cruzan: ${yes.join(", ")}${q.length?". Por confirmar: "+q.join(", "):""}`));
-  if(c.rango&&!SUR){const p=h("p");p.append(h("b","Camiones al mes hacia Estados Unidos: "),`${month(c)}${c.camiones_estimado?" (estimado)":""}. Lugar ${c.rango} de ${order.length}`);dlg.append(p)}
+  if(trains[c.numero]){const r=trains[c.numero],p=h("p");p.append(h("b","Trenes al mes hacia Estados Unidos: "),`${r.avg.toLocaleString("en-US")} en promedio. Lugar ${r.rank} de ${r.of}${r.n.length>1?`. Número de los cruces ${r.n.join(" y ")} juntos`:""}. ${r.month}: ${r.last??"sin dato"}`);dlg.append(p)}
+  if(c.rango&&!SUR&&!TREN){const p=h("p");p.append(h("b","Camiones al mes hacia Estados Unidos: "),`${month(c)}${c.camiones_estimado?" (estimado)":""}. Lugar ${c.rango} de ${order.length}`);dlg.append(p)}
   if(c.horario)dlg.append(h("p","Horario: "+c.horario));
   if(c.nota)dlg.append(h("p",c.nota));
-  if(!c.camaras.length)dlg.append(h("p",`Este cruce no tiene cámara ${way} todavía. Para agregarla, manda el enlace con el número ${c.numero}.`,"none"));
+  if(!c.camaras.length)dlg.append(h("p",`Este cruce no tiene cámara ${TREN?"de trenes":way} todavía. Para agregarla, manda el enlace con el número ${c.numero}.`,"none"));
   for(const k of c.camaras){
     const d=h("div",null,"view"),a=h("a",k.enlace);a.href=k.enlace;a.target="_blank";a.rel="noopener";
     d.append(h("b",(c.camaras.length>1?c.camaras.indexOf(k)+1+". ":"")+(k.carretera?"Cámara de carretera"+(k.confirmada?": ":", por confirmar: "):k.confirmada?"Cámara: ":"Sugerencia por confirmar: ")),a);if(k.nota)d.append(h("p",k.nota));
