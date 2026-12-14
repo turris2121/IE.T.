@@ -107,6 +107,8 @@ class Run(unittest.TestCase):
         answers = iter([good[:9], good])
         with mock.patch.object(B.time, "sleep"):
             self.assertEqual(B.schedule(lambda url: next(answers), "x", ".pdf"), good)
+        with self.assertRaisesRegex(ValueError, "web page: Busy"):
+            B.schedule(lambda url: b"<html><script>x</script><h1>Busy</h1></html>", "x", ".xlsx")
         self.assertFalse(B.whole(b"PK\x03\x04 half a file", ".xlsx"))
 
     def test_a_cut_download_is_tried_again(self):

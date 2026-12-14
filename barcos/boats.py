@@ -451,6 +451,9 @@ def schedule(get, url: str, suffix: str) -> bytes:
         data = get(url)
         if whole(data, suffix):
             return data
+        if re.match(rb"\s*<", data):  # a web page, perhaps a block: do not insist, say what it is
+            text = re.sub(r"(?s)<(script|style).*?</\1>|<[^>]+>", " ", data.decode("utf-8", "replace"))
+            raise ValueError(f"the port sent a web page: {clean(text)[:120]}")
         time.sleep(10 * (attempt + 1))
     raise ValueError(f"the port sent {len(data)} bytes that are not a complete file")
 
