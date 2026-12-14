@@ -6,7 +6,7 @@ GitHub runs the checker every 5 minutes, without stopping: each run lasts about 
 This is a personal, non-commercial project. It is not an official count.
 
 ## How a flight is checked
-Two independent live sources are asked on every run: adsb.lol and adsb.fi. Each flight gets a status (`revision`):
+Three live sources are asked: adsb.fi every 5 minutes, OpenSky every 15 (no account) and adsb.lol every 45 (without a key). Each flight gets a status (`revision`):
 
 | Status | Meaning |
 |---|---|
@@ -22,7 +22,7 @@ only have flown over Mexico).
 Every night `archive.py` reads adsb.lol's whole archive of the day before (every aircraft it heard, about 3.4 GB, checked against its
 SHA-256) and adds the flights that the live runs missed. `dias_completos` in `aviones.json` keeps the result of each day (UTC):
 `salidas` = flights that left Mexico in the full day, `ya_estaban` = how many of them the live runs already had.
-This finds flights missed because of timing. It cannot find planes that no adsb.lol receiver heard; adsb.fi helps with those.
+This finds flights missed because of timing. It cannot find planes that no adsb.lol receiver heard; adsb.fi and OpenSky help with those.
 
 ## Limits
 - Planes that no receiver hears are missed by both sources. Both depend on volunteers, and the Yucatán peninsula has few receivers.
@@ -48,6 +48,6 @@ adsb.lol less often and some requests may be refused, because GitHub's addresses
 
 ## Sources
 - Full days: [adsblol/globe_history_2026](https://github.com/adsblol/globe_history_2026) (ODbL)
-- Flights: [adsb.lol](https://www.adsb.lol) ([ODbL](https://opendatacommons.org/licenses/odbl/1-0/)) and [adsb.fi](https://adsb.fi) (personal, non-commercial use only)
+- Flights: [adsb.lol](https://www.adsb.lol) ([ODbL](https://opendatacommons.org/licenses/odbl/1-0/)) [adsb.fi](https://adsb.fi) and [The OpenSky Network](https://opensky-network.org) (personal, non-commercial use only)
 - Airports: [OurAirports](https://ourairports.com/data/) (public domain)
 - Airline codes and usual routes: [Virtual Radar Server standing data](https://github.com/vradarserver/standing-data) (CC0)

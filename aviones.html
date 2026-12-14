@@ -100,7 +100,7 @@ dialog h2{margin:0 36px 2px 0;font-size:18px}dialog h3{margin:14px 0 4px;font-si
     <tbody id="rows"></tbody>
   </table></div>
   <ul class="notes">
-    <li>Verificado: dos fuentes vieron el vuelo y se vio aterrizar en el extranjero. Una fuente: se vio aterrizar, pero solo lo vio una. En curso: salió hace menos de 20 horas y todavía no se ve el aterrizaje. Por revisar: falta un dato o algo no coincide.</li>
+    <li>Verificado: dos o más fuentes vieron el vuelo y se vio aterrizar en el extranjero. Una fuente: se vio aterrizar, pero solo lo vio una. En curso: salió hace menos de 20 horas y todavía no se ve el aterrizaje. Por revisar: falta un dato o algo no coincide.</li>
     <li>Cada noche se revisa el día anterior completo en el archivo de adsb.lol y se agregan los vuelos que faltaban.</li>
     <li>m³ y toneladas: lo máximo que cabe en ese modelo, no lo que lleva a bordo. «≈» = cifra aproximada de una guía de carga.</li>
     <li>Destino final: la última parada conocida del avión, no el destino de la mercancía. «Aterrizó» = se vio el aterrizaje. «Ruta habitual» = la que suele hacer ese vuelo; puede no ser la de hoy.</li>
@@ -108,7 +108,7 @@ dialog h2{margin:0 36px 2px 0;font-size:18px}dialog h3{margin:14px 0 4px;font-si
     <li>Capacidad de carga en vuelos de pasajeros: espacio que queda en la panza con todos los asientos ocupados y su equipaje, según <a href="https://www.aircraft-commerce.com/wp-content/uploads/aircraft-commerce-docs1/Freight/2014/97_FRT_B.pdf" target="_blank" rel="noopener">Aircraft Commerce</a> (2014). Para aviones de un pasillo, como el 737 y el A320, no hay cifra con el mismo método: se cuentan sus vuelos, no su capacidad.</li>
     <li>Los vuelos de pasajeros se revisan una vez al día y solo aparecen en «Rutas más frecuentes».</li>
     <li>No incluye los aviones que ningún receptor detectó. Hay pocos receptores en la península de Yucatán.</li>
-    <li>Horas del centro de México. Datos: <a href="https://www.adsb.lol" target="_blank" rel="noopener">adsb.lol</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>), comparados con <a href="https://adsb.fi" target="_blank" rel="noopener">adsb.fi</a>. Uso personal, no comercial. <a href="https://github.com/turris2121/aviones-carga" target="_blank" rel="noopener">Cómo se revisa</a>. Aeropuertos: OurAirports. Mapa: Natural Earth.</li>
+    <li>Horas del centro de México. Datos: <a href="https://www.adsb.lol" target="_blank" rel="noopener">adsb.lol</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>), comparados con <a href="https://adsb.fi" target="_blank" rel="noopener">adsb.fi</a> y <a href="https://opensky-network.org" target="_blank" rel="noopener">The OpenSky Network</a>. Uso personal, no comercial. <a href="https://github.com/turris2121/aviones-carga" target="_blank" rel="noopener">Cómo se revisa</a>. Aeropuertos: OurAirports. Mapa: Natural Earth.</li>
   </ul>
 </main>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
@@ -146,9 +146,8 @@ function status(){
   $("when").textContent=`Última consulta: ${when(last)}. Registro desde ${when(seen[0]||last)}.`;
   const w=[],c=D.control;
   if(c&&c.vuelos){
-    const lol=c.ambas+c.solo_adsb_lol,fi=c.ambas+c.solo_adsb_fi;
-    w.push(`Comparación de fuentes desde ${when(c.desde)}: de ${c.vuelos} ${c.vuelos===1?"salida":"salidas"}, adsb.lol vio ${lol} y adsb.fi vio ${fi}.`);
-  }else w.push("La comparación entre dos fuentes acaba de empezar.");
+    w.push(`Comparación de fuentes desde ${when(c.desde)}: de ${c.vuelos} ${c.vuelos===1?"salida":"salidas"}, ${Object.entries(c.por_fuente||{}).map(([k,n])=>`${k} vio ${n}`).join(", ")}.`);
+  }else w.push("La comparación entre tres fuentes acaba de empezar.");
   const [day,full]=Object.entries(D.dias_completos||{}).pop()||[];
   if(full)w.push(`Último día revisado completo (${new Date(day+"T12:00Z").toLocaleDateString("es-MX",{day:"numeric",month:"short",timeZone:"UTC"})}, hora UTC): ${full.salidas} ${full.salidas===1?"salida":"salidas"}${D.control&&day>D.control.desde.slice(0,10)?`; las consultas en vivo ya tenían ${full.ya_estaban}`:""}.`);
   w.push("Pueden faltar vuelos que ninguna fuente detectó.");
@@ -165,6 +164,7 @@ async function live_now(){
   $("vivo").hidden=false;
   $("vsum").textContent=age>30?`Sin datos en vivo desde hace ${age>120?num(age/60,0)+" horas":age+" minutos"}.`
     :`Hace ${age<1?"menos de 1 minuto":age===1?"1 minuto":age+" minutos"}: ya en camino al extranjero, ${n("salio")}; en vuelo sobre México, ${n("vuelo")}; en tierra, ${n("tierra")}. Los que vuelan sobre México pueden ir al extranjero, venir de fuera o hacer un vuelo nacional.`;
+  if(v.fuentes)$("vsum").append(h("small",` Última respuesta de cada fuente: ${Object.entries(v.fuentes).map(([k,t])=>`${k} ${when(t)}`).join("; ")}.`));
   if(age>30||!v.aviones.length)return $("vlist").replaceChildren();
   const t=h("table"),hd=h("tr");hd.append(...["Estado","Aerolínea y vuelo","Avión","Sale de","Va a","Posición"].map(x=>h("th",x)),h("th","Máx. t","n"));t.append(hd);
   for(const a of v.aviones){
@@ -236,7 +236,7 @@ function table(){
     if(r.sigue_a)d.append(h("small",`Sigue a ${place(r.sigue_a)}, según su ruta habitual`));
     const q=D.calidad[r.modelo_icao]==="indicativa"?"≈ ":"";
     for(const k of ["m3","toneladas"])cell(r[k]?q+num(r[k]):"sin dato",null,r[k]?"n":"n unk");
-    const [t,c]=STATUS[r.revision]||["Sin dato","unk"],v=cell("",r.motivo||(r.fuentes?r.fuentes.replace("+"," y "):null));v.prepend(h("span",t,c));
+    const [t,c]=STATUS[r.revision]||["Sin dato","unk"],v=cell("",r.motivo||(r.fuentes?r.fuentes.replaceAll("+",", "):null));v.prepend(h("span",t,c));
     return tr}));
 }
 // Two views of the same airports: the globe (globo.js) and a flat Mercator map of North America

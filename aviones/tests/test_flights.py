@@ -234,6 +234,18 @@ class Live(unittest.TestCase):
         self.assertEqual({h: a["estado"] for h, a in got.items()}, {"a3b4f7": "salio", "a00001": "tierra"})
         self.assertEqual((got["a00001"]["aeropuerto"], got["a00001"]["ruta"]), ("MMGL", ["MMGL", "KMEM"]))
 
+    def test_opensky_alone_finds_a_departure(self):
+        state = lambda lat, lon, meters, ground: ["a3b4f7", "TNO7084 ", "Mexico", 0, T0 - 5, lon, lat, meters, ground, 200, 10, 0, None, None, None, False, 0]
+        planes, sightings = {}, {}
+        for minute, v in ((0, state(*GDL, None, True)), (15, state(22, -104, 9000, False)), (120, state(33, -115, 10000, False))):
+            now = T0 + minute * 60
+            v[3] = now - 5
+            F.note_sightings(F.sky_planes({"states": [v]}, {"a3b4f7": ("B763", "XA-1")}, now), F.SKY, sightings, planes, {}, S, now)
+        rows = F.second_source_takeoffs(sightings, planes, [], S)
+        self.assertEqual([(r["origen"], r["origen_estado"], r["fuentes"], r["modelo_icao"]) for r in rows], [("MMGL", F.SKY, F.SKY, "B763")])
+        F.assess(rows, sightings, T0 + 3 * 3600)
+        self.assertEqual((rows[0]["fuentes"], rows[0]["revision"]), (F.SKY, "en curso"))
+
     def test_only_useful_sightings_are_kept(self):
         base = [T0, F.FI, "FDX9", 20.5, -103.3, "ground"]
         self.assertTrue(F.repeated([base], [T0 + 300, *base[1:]]))

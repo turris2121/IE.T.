@@ -19,5 +19,5 @@ This is a copy of the pages. It is not an official CILA, CBP or government map.
 - Crossing notes: [Wikipedia](https://en.wikipedia.org/wiki/List_of_Mexico%E2%80%93United_States_border_crossings) (CC BY-SA 4.0).
 - Crossing locations and border line: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL).
 - Aerial photos: USGS The National Map. Coast, states and rivers: Natural Earth. Both public domain.
-- Flights: [adsb.lol](https://www.adsb.lol) ([ODbL](https://opendatacommons.org/licenses/odbl/1-0/)), compared with [adsb.fi](https://adsb.fi) (personal, non-commercial use). Airports: OurAirports.
+- Flights: [adsb.lol](https://www.adsb.lol) ([ODbL](https://opendatacommons.org/licenses/odbl/1-0/)), compared with [adsb.fi](https://adsb.fi) and [The OpenSky Network](https://opensky-network.org) (personal, non-commercial use). Airports: OurAirports.
 - Sea trade: official tonnes from SEMAR, Dirección General de Puertos. Recent signal and usual routes: International Monetary Fund, [PortWatch](https://portwatch.imf.org/), added up here. Average prices: UN Comtrade, calculated here. Ships: schedules of the ports of Altamira, Tuxpan and Tampico. See [barcos/README.md](barcos/README.md).

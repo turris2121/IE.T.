@@ -1,15 +1,15 @@
 """Cargo planes leaving Mexico for another country. One pass per run; ops/vivo.sh runs it every 5 minutes.
 
-1. Ask two independent live sources, adsb.lol and adsb.fi, which aircraft are over Mexico (circles in config/flights.toml).
+1. Ask three live sources, adsb.lol, adsb.fi and OpenSky, which aircraft are over Mexico (circles in config/flights.toml).
 2. Keep the cargo ones, using the airline code in the callsign.
 3. Read each cargo plane's adsb.lol track for the last day. It shows where the plane took off and landed, so a late or
    skipped run loses little.
-4. Compare both sources and give every flight a status (assess).
+4. Compare the sources and give every flight a status (assess).
 5. Write departures.csv (one row per flight), aviones.json and vivo.json (for the page; vivo.json has the planes heard right now)
    and state.json in the data folder.
 
 Capacity is the model's maximum (config/freighters.toml), not what is on board.
-Data: adsb.lol (ODbL) and adsb.fi (personal, non-commercial use). Airports: OurAirports (public domain).
+Data: adsb.lol (ODbL) and adsb.fi and OpenSky (personal, non-commercial use). Airports: OurAirports (public domain).
 Uses only Python's standard library (3.11 or newer). Run: python3 flights.py DATA_FOLDER
 """
 
@@ -32,8 +32,9 @@ from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-LOL, FI = "adsb.lol", "adsb.fi"
-APIS = {LOL: "https://api.adsb.lol", FI: "https://opendata.adsb.fi/api"}
+LOL, FI, SKY = "adsb.lol", "adsb.fi", "OpenSky"
+LIVE = (FI, SKY)  # sources that only give live positions; adsb.lol also gives tracks
+APIS = {LOL: "https://api.adsb.lol", FI: "https://opendata.adsb.fi/api", SKY: "https://opensky-network.org/api"}
 ROUTES = "https://vrs-standing-data.adsb.lol/routes"
 HOUR, DAY = 3600, 86400
 TRIP = 20 * HOUR  # longest time between a takeoff in Mexico and the last landing of that flight
@@ -351,10 +352,11 @@ def close_open(rows: list[dict], track: dict) -> None:
 # ---------- two sources ----------
 # A sighting is [time, source, callsign, lat, lon, altitude]; altitude is feet, "ground" or None.
 
-def trip_sightings(r: dict, sightings: dict, source: str) -> list:
+def trip_sightings(r: dict, sightings: dict) -> list:
+    """What the live sources heard of this flight."""
     start = stamp(r["salida_utc"]) - 600
     end = stamp(r["llegada_utc"]) + HOUR if r["llegada_utc"] else start + TRIP
-    return [v for v in sightings.get(r["hex"], []) if v[1] == source and start <= v[0] <= end]
+    return [v for v in sightings.get(r["hex"], []) if v[1] in LIVE and start <= v[0] <= end]
 
 
 def landings(seen: list, callsign: str) -> list[tuple]:
@@ -372,20 +374,20 @@ def landings(seen: list, callsign: str) -> list[tuple]:
 
 
 def second_source_takeoffs(sightings: dict, planes: dict, rows: list[dict], s: dict) -> list[dict]:
-    """Departures that only adsb.fi saw: low at a Mexican airport, then outside Mexico with the same flight number."""
+    """Departures that only a live source saw: low at a Mexican airport, then outside Mexico with the same flight number."""
     out = []
     for h, seen in sightings.items():
-        fi = [v for v in seen if v[1] == FI and v[2]]
-        for a, b in zip(fi, fi[1:]):
+        live = [v for v in seen if v[1] in LIVE and v[2]]
+        for a, b in zip(live, live[1:]):
             if a[2] != b[2] or b[0] - a[0] > 4 * HOUR or in_mexico(b[3], b[4]) or not in_mexico(a[3], a[4]):
                 continue
-            same = [v for v in fi if v[2] == a[2] and a[0] - 4 * HOUR < v[0] <= a[0]]
+            same = [v for v in live if v[2] == a[2] and a[0] - 4 * HOUR < v[0] <= a[0]]
             model = planes.get(h, {}).get("model", "")
-            origin = next((c for v in same if (c := low_airport(v[:1] + v[3:], model))), None)
-            if country(origin) != "MX" or any(r["hex"] == h and -2700 < b[0] - stamp(r["salida_utc"]) < TRIP and r["vuelo"] == a[2] for r in rows):
+            first = next(((v, c) for v in same if (c := low_airport(v[:1] + v[3:], model))), None)
+            if not first or country(first[1]) != "MX" or any(r["hex"] == h and -2700 < b[0] - stamp(r["salida_utc"]) < TRIP and r["vuelo"] == a[2] for r in [*rows, *out]):
                 continue
-            out.append(new_row(s, h, planes.get(h, {}).get("reg", ""), model, a[2], same[0][0], b[0], origen=origin,
-                               origen_estado=FI, destino_estado="desconocido", fuentes=FI))
+            out.append(new_row(s, h, planes.get(h, {}).get("reg", ""), model, a[2], same[0][0], b[0], origen=first[1],
+                               origen_estado=first[0][1], destino_estado="desconocido", fuentes=first[0][1]))
     return out
 
 
@@ -396,26 +398,25 @@ def counted(r: dict) -> bool:
 
 def assess(rows: list[dict], sightings: dict, now: float) -> None:
     """Which sources saw each flight, and its status:
-    verificado   both sources saw it and its landing abroad was seen
+    verificado   two or more sources saw it and its landing abroad was seen
     una fuente   its landing abroad was seen, by one source only
     en curso     left less than 20 hours ago, landing not seen yet
     por revisar  something is missing or does not match (motivo says what)"""
     for r in rows:
         sources = set(filter(None, (r.get("fuentes") or "").split("+")))
-        if r["origen_estado"] != FI:
+        if r["origen_estado"] not in LIVE:
             sources.add(LOL)
-        seen = trip_sightings(r, sightings, FI)
-        if any(v[2] == r["vuelo"] and v[5] != "ground" for v in seen):
-            sources.add(FI)
+        seen = trip_sightings(r, sightings)
+        sources |= {v[1] for v in seen if v[2] == r["vuelo"] and v[5] != "ground"}
         down, clash = landings(seen, r["vuelo"]), "no coinciden" in (r.get("motivo") or "")
         if down and r["destino_estado"] != "confirmado":
             code, t = down[-1]
             onward = r["destino"] if r["destino_estado"] == "ruta" and code == r["siguiente"] != r["destino"] else ""
             r.update(siguiente=down[0][0], destino=code, destino_estado="confirmado", llegada_utc=iso(t), visto_utc=iso(t), sigue_a=onward)
-            sources.add(FI)
+            sources |= {v[1] for v in seen if v[0] == t}
         elif down and down[0][0] not in (r["siguiente"], r["destino"]):
             clash = True
-        r["fuentes"] = "+".join(x for x in (LOL, FI) if x in sources)
+        r["fuentes"] = "+".join(x for x in (LOL, FI, SKY) if x in sources)
         why = []
         if r["carga"] != "sí":
             why.append("falta confirmar que sea de carga")
@@ -426,7 +427,7 @@ def assess(rows: list[dict], sightings: dict, now: float) -> None:
         if clash:
             why.append("las fuentes no coinciden en la llegada")
         if r["destino_estado"] == "confirmado":
-            status = "por revisar" if why else "verificado" if len(sources) == 2 else "una fuente"
+            status = "por revisar" if why else "verificado" if len(sources) > 1 else "una fuente"
         elif now - stamp(r["salida_utc"]) < TRIP:
             status = "por revisar" if why else "en curso"
         else:
@@ -436,10 +437,10 @@ def assess(rows: list[dict], sightings: dict, now: float) -> None:
 
 
 def control(rows: list[dict], since: float) -> dict:
-    """How many flights each source saw since both are in use. If one misses many that the other saw, the count is low."""
-    both = [set(r["fuentes"].split("+")) for r in rows if counted(r) and stamp(r["salida_utc"]) >= since]
-    return {"desde": iso(since), "vuelos": len(both), "ambas": sum(len(x) == 2 for x in both),
-            "solo_adsb_lol": sum(x == {LOL} for x in both), "solo_adsb_fi": sum(x == {FI} for x in both)}
+    """How many flights each source saw since all are in use. If one misses many that others saw, the count is low."""
+    seen = [set(r["fuentes"].split("+")) for r in rows if counted(r) and stamp(r["salida_utc"]) >= since]
+    return {"desde": iso(since), "vuelos": len(seen), "dos_o_mas": sum(len(x) > 1 for x in seen),
+            "por_fuente": {n: sum(n in x for x in seen) for n in (LOL, FI, SKY)}}
 
 
 # ---------- network ----------
@@ -598,7 +599,7 @@ def note_sightings(found: list, source: str, sightings: dict, planes: dict, unli
         if near:
             note_unlisted(unlisted, a, s, now)
         if near and cargo_status(callsign, model, s, reg):
-            planes.setdefault(h, {}).update(seen=now, callsign=callsign, model=model, reg=reg)
+            planes.setdefault(h, {}).update(seen=now, callsign=callsign, model=model or planes[h].get("model", ""), reg=reg or planes[h].get("reg", ""))
         if h in planes:
             age = a.get("seen_pos") or 0
             alt = a.get("alt_baro")
@@ -607,6 +608,19 @@ def note_sightings(found: list, source: str, sightings: dict, planes: dict, unli
                 planes[h].update(pos=new, rumbo=a.get("track"), nudos=a.get("gs"))
             if not repeated(sightings.setdefault(h, []), new):
                 sightings[h].append(new)
+
+
+def sky_planes(answer: dict, known: dict, now: float) -> list[dict]:
+    """OpenSky's answer in the form of the other sources. It gives no model or registration: `known` has those seen before."""
+    out = []
+    for v in answer.get("states") or []:
+        if v[5] is None or v[6] is None or not v[3]:
+            continue
+        model, reg = known.get(v[0], ("", ""))
+        out.append({"hex": v[0], "flight": v[1], "lon": v[5], "lat": v[6], "t": model, "r": reg, "seen_pos": max(0, now - v[3]),
+                    "alt_baro": "ground" if v[8] else None if v[7] is None else round(v[7] * 3.28084),
+                    "gs": None if v[9] is None else v[9] * 1.94384, "track": v[10]})
+    return out
 
 
 def repeated(seen: list, new: list) -> bool:
@@ -676,6 +690,7 @@ def run(out: Path) -> None:
     # Without a key the limit belongs to the address, and each GitHub run has another one: an old block says nothing
     lol = Client(LOL, used.get(LOL, []), s["daily_limit_key" if key else "daily_limit"], blocked.get(LOL, 0) if key else 0, key)
     fi = Client(FI, used.get(FI, []), 5000, blocked.get(FI, 0))
+    sky = Client(SKY, [], 5)
     errors, counts, traced = [], {}, 0
     for client, path in ((fi, "/v3/lat/{lat}/lon/{lon}/dist/250"), (lol, "/v2/point/{lat}/{lon}/250")):
         if client is lol:  # fewer questions, to stay under its daily limit; tracks are still read
@@ -694,8 +709,17 @@ def run(out: Path) -> None:
             found = answer.get("ac") or []
             counts[client.name] = counts.get(client.name, 0) + len(found)
             note_sightings(found, client.name, sightings, planes, unlisted, s, now)
-    if FI in counts:
-        since = since or now
+    if now - state.get("sky_asked", 0) > 60 * s["opensky_every"] - 60:  # all of Mexico in one question, no account: 100 a day for each address
+        state["sky_asked"] = now
+        known = {r["hex"]: (r["modelo_icao"], r["matricula"]) for r in rows} | {h: (p["model"], p.get("reg", "")) for h, p in planes.items() if p.get("model")}
+        try:
+            found = sky_planes(sky.get("/states/all?lamin=14&lomin=-118&lamax=33&lomax=-86", retry=False) or {}, known, now)
+            counts[SKY] = len(found)
+            note_sightings(found, SKY, sightings, planes, unlisted, s, now)
+            state["sky_since"] = state.get("sky_since") or now
+        except (QuotaReached, OSError, ValueError) as e:
+            errors.append(f"{SKY}: {e}")
+    since = state.get("sky_since") or since or (now if FI in counts else 0)
     # Where are the planes whose landing is still missing? One question, anywhere in the world.
     missing = sorted({r["hex"] for r in rows if r["destino_estado"] != "confirmado" and stamp(r["salida_utc"]) > now - TRIP})
     for i in range(0, len(missing), 50):
@@ -737,8 +761,9 @@ def run(out: Path) -> None:
             p["ruta"] = [name, lol.route(name)]
     state.update(planes=planes, sightings=sightings, passes=passes + 1, since=since, runs=runs, unlisted=unlisted,
                  used={c.name: [round(t) for t in c.used] for c in (lol, fi)}, blocked={c.name: c.blocked_until for c in (lol, fi)})
+    heard = state["heard"] = {**state.get("heard", {}), **{n: now for n, found in counts.items() if found}}
     save(out, rows, state, s, now)
-    write_atomic(out / "vivo.json", json.dumps(live_data(planes, rows, s, now), ensure_ascii=False))
+    write_atomic(out / "vivo.json", json.dumps({**live_data(planes, rows, s, now), "fuentes": {n: iso(t) for n, t in heard.items()}, "problemas": errors[:5]}, ensure_ascii=False))
     status = [r["revision"] for r in rows if counted(r)]
     print(f"{iso(now)} aircraft {counts} | cargo planes followed {len(planes)} | tracks read {traced} | flights {len(status)} "
           f"{ {k: status.count(k) for k in sorted(set(status))} } | not counted {len(rows) - len(status)} | adsb.lol requests 24 h {len(lol.used)}/{lol.limit}"

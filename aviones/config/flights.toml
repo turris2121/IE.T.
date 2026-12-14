@@ -7,6 +7,7 @@ daily_limit_key = 950   # with a free key (secret ADSB_LOL_KEY): 1,000 a day
 # Minutes between two questions to adsb.lol about the areas; adsb.fi is asked on every pass (5 minutes).
 lol_every = 45
 lol_every_key = 15
+opensky_every = 15      # 400 credits a day without an account, 4 for each question about all of Mexico
 
 # Areas asked on every run: radius 250 nautical miles.
 circles = [
