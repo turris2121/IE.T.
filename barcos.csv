@@ -1,0 +1,327 @@
+puerto,buque,bandera,estado,fecha,atraque,salida,procedencia,procedencia_pais,destino,destino_pais,operacion,producto,cantidad,unidad,sentido,valor_usd,nota,primera_vez,ultima_vez
+ALTAMIRA,RHAPSODY,Singapur,sin confirmar,2026-06-22T08:00,,,,,,,descarga,Acetona,1990.0,t,por confirmar,1823000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,OOCL BREMERHAVEN,Liberia,sin confirmar,2026-06-22T14:30,,,,,,,descarga,Contenedores,450.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,OOCL BREMERHAVEN,Liberia,sin confirmar,2026-06-22T14:30,,,,,,,carga,Contenedores,600.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,JOINT MANDARINE,Islas Marshall,sin confirmar,2026-06-27T07:00,,,,,,,descarga,Productos de acero y derivados,46081.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,JOINT MANDARINE,Islas Marshall,sin confirmar,2026-06-27T07:00,,,,,,,carga,Productos de acero y derivados,55.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,AEGEAN SPIRIT,Islas Marshall,sin confirmar,2026-06-28T20:00,,,,,,,descarga,Productos de acero y derivados,11198.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,SAKURA GLORY,Panama,sin confirmar,2026-06-29T23:00,,,,,,,descarga,Rollos de acero,21799.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,RSC CARIBE,Panama,sin confirmar,2026-06-30T08:00,,,,,,,carga,Automoviles,1050.0,vehículos,por confirmar,24045000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,SEA PIONEER,Panama,sin confirmar,2026-07-02T14:00,,,,,,,descarga,Rollos de acero,14098.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,SEA PIONEER,Panama,sin confirmar,2026-07-02T14:00,,,,,,,descarga,Placas de acero,7279.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,NAVIGATOR SOLAR,Liberia,sin confirmar,2026-07-06T18:00,,,,,,,descarga,Cloruro de vinilo (vcm),10000.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,INDUSTRIAL CHARGER,Antigua Y Barbuda,sin confirmar,2026-07-06T23:00,,,,,,,descarga,Carga proyecto,45.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT ILEX,Liberia,sin confirmar,2026-07-07T07:00,,,,,,,descarga,Xileno,1200.0,t,por confirmar,995000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT ILEX,Liberia,sin confirmar,2026-07-07T07:00,,,,,,,descarga,Alcohol isopropilico (ipa),1000.0,t,por confirmar,1162000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT CALLUNA,Filipinas,sin confirmar,2026-07-07T08:00,,,,,,,descarga,Alquibenceno lineal (lab),1250.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT CALLUNA,Filipinas,sin confirmar,2026-07-07T08:00,,,,,,,descarga,Acetona,1458.0,t,por confirmar,1336000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT KIRI,Liberia,sin confirmar,2026-07-07T08:00,,,,,,,descarga,Dotp plasticizer,500.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT KIRI,Liberia,sin confirmar,2026-07-07T08:00,,,,,,,descarga,Butil acrilato,800.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT KIRI,Liberia,sin confirmar,2026-07-07T08:00,,,,,,,descarga,2-ethylexanol,800.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT KIRI,Liberia,sin confirmar,2026-07-07T08:00,,,,,,,descarga,Meg,800.0,t,por confirmar,382000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT KIRI,Liberia,sin confirmar,2026-07-07T08:00,,,,,,,descarga,Deg,225.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT KIRI,Liberia,sin confirmar,2026-07-07T08:00,,,,,,,descarga,Mono etil glicol,7000.0,t,por confirmar,3339000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT KIRI,Liberia,sin confirmar,2026-07-07T08:00,,,,,,,descarga,Diethylene glycol,1000.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT KIRI,Liberia,sin confirmar,2026-07-07T08:00,,,,,,,descarga,Mono etil glicol,1700.0,t,por confirmar,811000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT KIRI,Liberia,sin confirmar,2026-07-07T08:00,,,,,,,descarga,Diethylene glycol,775.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT SPAN,Liberia,sin confirmar,2026-07-07T18:00,,,,,,,descarga,Aceite basico ac 600,1500.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT SPAN,Liberia,sin confirmar,2026-07-07T18:00,,,,,,,descarga,Aceite basico ac 150,600.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT SPAN,Liberia,sin confirmar,2026-07-07T18:00,,,,,,,descarga,America sn 330,1000.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT SPAN,Liberia,sin confirmar,2026-07-07T18:00,,,,,,,descarga,Metanol,1600.0,t,por confirmar,691000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT SPAN,Liberia,sin confirmar,2026-07-07T18:00,,,,,,,descarga,Xileno,1200.0,t,por confirmar,995000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT SPAN,Liberia,sin confirmar,2026-07-07T18:00,,,,,,,descarga,Hexano,600.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,H-407,Rusia,sin confirmar,2026-07-08T08:00,,,,,,,,,,,,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,PRINCESS,Rusia,sin confirmar,2026-07-08T08:00,,,,,,,,,,,,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,ZAO GALAXY,Islas Marshall,sin confirmar,2026-07-08T18:00,,,,,,,descarga,Alquibenceno lineal (lab),3228.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MSC ALDEBARAN III,Liberia,sin confirmar,2026-07-09T12:00,,,,,,,descarga,Contenedores,350.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MSC ALDEBARAN III,Liberia,sin confirmar,2026-07-09T12:00,,,,,,,carga,Contenedores,350.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,CENTURY EMERALD,Panama,sin confirmar,2026-07-10T08:00,,,,,,,carga,Fluorita,15000.0,t,por confirmar,7455000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK FELIXSTOWE,Panama,sin confirmar,2026-07-11T03:30,,,,,,,descarga,Contenedores,323.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK FELIXSTOWE,Panama,sin confirmar,2026-07-11T03:30,,,,,,,carga,Contenedores,673.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK CHACHAI,Hong Kong,sin confirmar,2026-07-12T21:30,,,,,,,descarga,Contenedores,424.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK CHACHAI,Hong Kong,sin confirmar,2026-07-12T21:30,,,,,,,carga,Contenedores,740.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,BH STRIVE,China,sin confirmar,2026-07-15T07:00,,,,,,,descarga,Mineral en super sacos,15462.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,ALONI,Islas Marshall,sin confirmar,2026-07-19T07:00,,,,,,,descarga,Arroz,11000.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,OSLO BULK 6,Noruega,sin confirmar,2026-07-22T18:00,,,,,,,descarga,Bauxita,5383.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,ALDEN,Noruega,sin confirmar,2026-07-24T08:00,,,,,,,descarga,Paraxileno,14951.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,CHEM NEW YORK,Liberia,sin confirmar,2026-07-24T20:00,,,,,,,descarga,Alpha-methylstyrene,1000.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,PORTO KAGIO,Liberia,sin confirmar,2026-07-25T03:00,,,,,,,descarga,Contenedores,865.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,PORTO KAGIO,Liberia,sin confirmar,2026-07-25T03:00,,,,,,,carga,Contenedores,430.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,CARTAGENA,Liberia,sin confirmar,2026-07-25T07:00,,,,,,,descarga,Petcoke,16500.0,t,por confirmar,1568000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MISTRAL RADIANCE,Liberia,sin confirmar,2026-07-25T12:00,,,,,,,descarga,2-ethylhexanol,1499.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,THALEA SCHULTE,Singapur,sin confirmar,2026-07-25T12:00,,,,,,,descarga,Butadieno,7200.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK PANGANI,Liberia,sin confirmar,2026-07-26T21:30,,,,,,,descarga,Contenedores,229.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK PANGANI,Liberia,sin confirmar,2026-07-26T21:30,,,,,,,carga,Contenedores,735.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,AMBER,Mexico,sin confirmar,2026-07-30T07:00,,,,,,,,,,,,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,RSC CARIBE,Panama,sin confirmar,2026-07-30T08:00,,,,,,,carga,Automoviles,1100.0,vehículos,por confirmar,25190000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT SPAN,Liberia,sin confirmar,2026-07-30T20:00,,,,,,,descarga,Metanol,2500.0,t,por confirmar,1080000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT SPAN,Liberia,sin confirmar,2026-07-30T20:00,,,,,,,descarga,Tolueno,1200.0,t,por confirmar,1046000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT SPAN,Liberia,sin confirmar,2026-07-30T20:00,,,,,,,descarga,Xileno,1200.0,t,por confirmar,995000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT SPAN,Liberia,sin confirmar,2026-07-30T20:00,,,,,,,descarga,Hexano,600.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,ENERGOS MARIA,Rumanía,sin confirmar,2026-07-31T08:00,,,,,,,,,,,,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,NAVIGATOR SOLAR,Liberia,sin confirmar,2026-07-31T12:00,,,,,,,descarga,Cloruro de vinilo,14000.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,ALLIANCE ST. LOUIS,Estados Unidos De America,sin confirmar,2026-08-01T10:00,,,,,,,carga,Automoviles,800.0,vehículos,por confirmar,18320000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MARTI CARIBS,Liberia,sin confirmar,2026-08-01T10:00,,,,,,,descarga,Contenedores,100.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MARTI CARIBS,Liberia,sin confirmar,2026-08-01T10:00,,,,,,,carga,Contenedores,100.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT STREAM,Islas Caiman,sin confirmar,2026-08-01T12:00,,,,,,,descarga,Monomero de estireno,11000.0,t,por confirmar,11814000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT STREAM,Islas Caiman,sin confirmar,2026-08-01T12:00,,,,,,,descarga,America sn 330,1000.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT STREAM,Islas Caiman,sin confirmar,2026-08-01T12:00,,,,,,,descarga,Aceite basico ac 600,2000.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,LE HAVRE EXPRESS,Liberia,sin confirmar,2026-08-01T13:00,,,,,,,descarga,Contenedores,500.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,LE HAVRE EXPRESS,Liberia,sin confirmar,2026-08-01T13:00,,,,,,,carga,Contenedores,600.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT KIRI,Liberia,sin confirmar,2026-08-01T16:00,,,,,,,descarga,Ethylene glycol,6000.0,t,por confirmar,2862000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT KIRI,Liberia,sin confirmar,2026-08-01T16:00,,,,,,,descarga,Hexano,600.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT KIRI,Liberia,sin confirmar,2026-08-01T16:00,,,,,,,descarga,Tolueno,1200.0,t,por confirmar,1046000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT KIRI,Liberia,sin confirmar,2026-08-01T16:00,,,,,,,descarga,Alcohol isopropilico (ipa),400.0,t,por confirmar,465000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT KIRI,Liberia,sin confirmar,2026-08-01T16:00,,,,,,,descarga,Linveol 11,1369.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT KIRI,Liberia,sin confirmar,2026-08-01T16:00,,,,,,,descarga,Xileno,1200.0,t,por confirmar,995000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,CONTSHIP REX II,Chipre,sin confirmar,2026-08-02T06:00,,,,,,,descarga,Contenedores,200.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,CONTSHIP REX II,Chipre,sin confirmar,2026-08-02T06:00,,,,,,,carga,Contenedores,250.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,NEW BLISS,Panama,sin confirmar,2026-08-02T08:00,,,,,,,descarga,Rollos de acero,21988.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,AYMAR GRACE,Rusia,sin confirmar,2026-08-02T18:00,,,,,,,descarga,Productos de acero y derivados,46560.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK RUBICON,Singapur,sin confirmar,2026-08-02T21:30,,,,,,,descarga,Contenedores,238.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK RUBICON,Singapur,sin confirmar,2026-08-02T21:30,,,,,,,carga,Contenedores,728.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,GRANDE LAGOS,Italia,sin confirmar,2026-08-02T22:00,,,,,,,carga,Automoviles,950.0,vehículos,por confirmar,21755000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,GRANDE SICILIA,Italia,sin confirmar,2026-08-03T10:00,,,,,,,carga,Automoviles,700.0,vehículos,por confirmar,16030000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,GLOVIS CLIPPER,Bahamas,sin confirmar,2026-08-03T12:00,,,,,,,carga,Automoviles,4500.0,vehículos,por confirmar,103050000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STINNES PASSAT,Antigua Y Barbuda,sin confirmar,2026-08-03T12:00,,,,,,,descarga,Carga proyecto,1020.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STINNES PASSAT,Antigua Y Barbuda,sin confirmar,2026-08-03T12:00,,,,,,,carga,Fluorita,14000.0,t,por confirmar,6958000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MSC ANSHIKA VI,Portugal,sin confirmar,2026-08-03T14:00,,,,,,,descarga,Contenedores,450.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MSC ANSHIKA VI,Portugal,sin confirmar,2026-08-03T14:00,,,,,,,carga,Contenedores,550.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,SYN ANTARES,Malta,sin confirmar,2026-08-03T15:00,,,,,,,descarga,Propileno,4600.0,t,por confirmar,4292000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,HORIZON RAY,Bahamas,sin confirmar,2026-08-03T16:00,,,,,,,carga,Automoviles,3163.0,vehículos,por confirmar,72433000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,CHEM ALTAMIRA,Liberia,sin confirmar,2026-08-03T18:00,,,,,,,descarga,Paraxileno,5000.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,DONINGTON,Liberia,sin confirmar,2026-08-04T16:00,,,,,,,carga,Automoviles,918.0,vehículos,por confirmar,21022000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,ASTRO DENEBOLA,,sin confirmar,2026-08-07T12:00,,,,,,,descarga,Rollos de acero,5884.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,ASTRO DENEBOLA,,sin confirmar,2026-08-07T12:00,,,,,,,descarga,Placas de acero,2814.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,GSL MARIA,Liberia,sin confirmar,2026-08-07T12:30,,,,,,,descarga,Contenedores,267.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,GSL MARIA,Liberia,sin confirmar,2026-08-07T12:30,,,,,,,carga,Contenedores,297.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,NIKKEI PROGRESSO,Panama,sin confirmar,2026-08-08T12:00,,,,,,,descarga,Rollos de acero,18480.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,BOABARGE 30,Noruega,en puerto,2026-08-10T13:48,2026-08-10T13:48,,Tampico,MX,Tampico,MX,,,,,,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT SPAN,Liberia,sin confirmar,2026-08-12T07:00,,,,,,,descarga,Mono etil glicol,10000.0,t,por confirmar,4770000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT SPAN,Liberia,sin confirmar,2026-08-12T07:00,,,,,,,descarga,Diethylene glycol,1200.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,NORSE SAVANNAH,Singapur,sin confirmar,2026-08-12T08:00,,,,,,,descarga,Rollos de acero,12767.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,DAIWAN GLORY,Panama,sin confirmar,2026-08-13T08:00,,,,,,,descarga,Fertilizante mineral,4750.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,BOW GLORY,Panama,sin confirmar,2026-08-13T20:00,,,,,,,descarga,Acetona,994.0,t,por confirmar,911000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK DANUBE,Singapur,sin confirmar,2026-08-14T12:00,,,,,,,descarga,Contenedores,291.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK DANUBE,Singapur,sin confirmar,2026-08-14T12:00,,,,,,,carga,Contenedores,702.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,OOCL BREMERHAVEN,Liberia,sin confirmar,2026-08-16T12:00,,,,,,,descarga,Contenedores,400.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,OOCL BREMERHAVEN,Liberia,sin confirmar,2026-08-16T12:00,,,,,,,carga,Contenedores,500.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK KARUN,Panama,sin confirmar,2026-08-16T21:30,,,,,,,descarga,Contenedores,577.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK KARUN,Panama,sin confirmar,2026-08-16T21:30,,,,,,,carga,Contenedores,906.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,UMA NAREE,Singapur,sin confirmar,2026-08-21T07:00,,,,,,,descarga,Nodulos de manganeso,14500.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,GSL TEGEA,Liberia,sin confirmar,2026-08-21T12:30,,,,,,,descarga,Contenedores,355.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,GSL TEGEA,Liberia,sin confirmar,2026-08-21T12:30,,,,,,,carga,Contenedores,803.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STINNES ZEPHIR,Antigua Y Barbuda,sin confirmar,2026-08-22T18:00,,,,,,,descarga,Productos de acero y derivados7contenedores,3991.0,contenedores,por confirmar,,cantidad por revisar,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STINNES ZEPHIR,Antigua Y Barbuda,sin confirmar,2026-08-22T18:00,,,,,,,carga,Silicomanganeso,8080.0,t,por confirmar,7975000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK CHAMBAL,Hong Kong,sin confirmar,2026-08-23T21:30,,,,,,,descarga,Contenedores,534.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK CHAMBAL,Hong Kong,sin confirmar,2026-08-23T21:30,,,,,,,carga,Contenedores,776.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,PALMGRACHT,Holanda,sin confirmar,2026-08-25T07:00,,,,,,,descarga,Carga proyecto,38.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,GLOBAL VISION,Panama,sin confirmar,2026-09-03T12:00,,,,,,,descarga,Rollos de acero,22985.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,ATLANTICA STAR,Islas Marshall,sin confirmar,2026-09-03T21:00,,,,,,,descarga,Mineral en super sacos,15643.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,CLEMENS SCHULTE,Singapur,sin confirmar,2026-09-04T12:30,,,,,,,descarga,Contenedores,435.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,CLEMENS SCHULTE,Singapur,sin confirmar,2026-09-04T12:30,,,,,,,carga,Contenedores,286.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MARIA,Antigua Y Barbuda,sin confirmar,2026-09-06T16:00,,,,,,,carga,Torres eolicas,12.0,,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,CHEM MERCURY,Luxemburgo,sin confirmar,2026-09-09T08:00,,,,,,,descarga,Paraxileno,4999.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,RDO CONCORD,Liberia,sin confirmar,2026-09-09T13:00,,,,,,,descarga,Contenedores,500.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,RDO CONCORD,Liberia,sin confirmar,2026-09-09T13:00,,,,,,,carga,Contenedores,600.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,CMA CGM FRANCOISE SAGAN,Malta,sin confirmar,2026-09-10T08:00,,,,,,,descarga,Contenedores,100.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,CMA CGM FRANCOISE SAGAN,Malta,sin confirmar,2026-09-10T08:00,,,,,,,carga,Contenedores,300.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,RED ORCHID,Panama,sin confirmar,2026-09-11T06:00,,,,,,,descarga,Manganeso,28200.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK CHACHAI,Hong Kong,sin confirmar,2026-09-11T06:30,,,,,,,descarga,Contenedores,411.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK CHACHAI,Hong Kong,sin confirmar,2026-09-11T06:30,,,,,,,carga,Contenedores,731.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,CHEM SELENIUM,Islas Marshall,sin confirmar,2026-09-11T12:00,,,,,,,descarga,Acetona,1198.0,t,por confirmar,1097000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,PORTO KAGIO,Liberia,sin confirmar,2026-09-11T12:30,,,,,,,descarga,Contenedores,422.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,PORTO KAGIO,Liberia,sin confirmar,2026-09-11T12:30,,,,,,,carga,Contenedores,315.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,OOCL VERACRUZ,Liberia,sin confirmar,2026-09-13T16:00,,,,,,,descarga,Contenedores,400.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,OOCL VERACRUZ,Liberia,sin confirmar,2026-09-13T16:00,,,,,,,carga,Contenedores,500.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,HAPPY DRAGON,Holanda,sin confirmar,2026-09-14T06:00,,,,,,,descarga,Carga proyecto,3881.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,SYN ANTARES,Napoli,sin confirmar,2026-09-17T01:00,,,,,,,descarga,Propileno,4500.0,t,por confirmar,4198000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,SYN ANTARES,Napoli,sin confirmar,2026-09-17T01:00,,,,,,,carga,Contenedores,550.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,GALLOP,Singapur,sin confirmar,2026-09-18T03:00,,,,,,,descarga,Acetona,2100.0,t,por confirmar,1924000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,BBC KIMBERLEY,Antigua Y Barbuda,sin confirmar,2026-09-21T10:00,,,,,,,descarga,Contenedores,2.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,OCEAN IRIS,Singapur,sin confirmar,2026-09-21T12:00,,,,,,,descarga,Rollos de alambron,2750.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,PAN VISION,Liberia,sin confirmar,2026-09-21T16:00,,,,,,,descarga,Rollos de acero,21600.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MARIA,Antigua Y Barbuda,sin confirmar,2026-09-22T20:00,,,,,,,carga,Torres eolicas,12.0,,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,CHENNAI EXPRESS,Liberia,sin confirmar,2026-09-23T10:00,,,,,,,descarga,Contenedores,500.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,CHENNAI EXPRESS,Liberia,sin confirmar,2026-09-23T10:00,,,,,,,carga,Contenedores,600.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK PANGANI,Liberia,sin confirmar,2026-09-23T12:30,,,,,,,descarga,Contenedores,382.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK PANGANI,Liberia,sin confirmar,2026-09-23T12:30,,,,,,,carga,Contenedores,706.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,FRIEDERIKE SCHULTE,Ucrania,sin confirmar,2026-09-23T20:00,,,,,,,descarga,Productos de acero y derivados,19955.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,CL HARMONY,Singapur,sin confirmar,2026-09-24T12:00,,,,,,,descarga,Tuberia de acero,5651.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,CL HARMONY,Singapur,sin confirmar,2026-09-24T12:00,,,,,,,descarga,Mineral en super sacos,3007.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT SPAN,Liberia,sin confirmar,2026-09-25T08:00,,,,,,,descarga,Metanol,3450.0,t,por confirmar,1490000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT SPAN,Liberia,sin confirmar,2026-09-25T08:00,,,,,,,descarga,Acido acetico,1500.0,t,por confirmar,759000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT SPAN,Liberia,sin confirmar,2026-09-25T08:00,,,,,,,descarga,Acrilonitrilo,4000.0,t,por confirmar,5224000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,GSL MARIA,Liberia,sin confirmar,2026-09-25T12:30,,,,,,,descarga,Contenedores,253.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,GSL MARIA,Liberia,sin confirmar,2026-09-25T12:30,,,,,,,carga,Contenedores,641.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,VICTORIAN TRADER,Panama,sin confirmar,2026-09-26T18:00,,,,,,,descarga,Chatarra,12700.0,t,por confirmar,4432000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,GLOVIS SUNSHINE,Liberia,sin confirmar,2026-09-28T18:00,,,,,,,carga,Automoviles,3200.0,vehículos,por confirmar,73280000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,BBG CONFIDENCE,China,sin confirmar,2026-09-28T20:00,,,,,,,descarga,Rollos de acero,14074.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,ARDMORE CHEYENNE,Islas Marshall,sin confirmar,2026-09-29T12:00,,,,,,,descarga,Paraxileno,7348.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,INDUSTRIAL AIM,Antigua Y Barbuda,sin confirmar,2026-09-30T07:00,,,,,,,carga,Contenedores,200.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,RSC CARIBE,Panama,sin confirmar,2026-09-30T08:00,,,,,,,carga,Automoviles,1230.0,vehículos,por confirmar,28167000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,CHEM SELENIUM,Islas Marshall,sin confirmar,2026-09-30T12:00,,,,,,,descarga,Acetona,1198.0,t,por confirmar,1097000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT TEAL,Islas Caiman,sin confirmar,2026-10-01T04:00,,,,,,,descarga,Ethylene glycol,3875.0,t,por confirmar,1848000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MICHIGAN HIGHWAY,Japon,sin confirmar,2026-10-01T06:00,,,,,,,descarga,Automoviles,7.0,vehículos,por confirmar,106000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MICHIGAN HIGHWAY,Japon,sin confirmar,2026-10-01T06:00,,,,,,,carga,Automoviles,558.0,vehículos,por confirmar,12778000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,SWANSEA,Liberia,sin confirmar,2026-10-01T08:00,,,,,,,descarga,Contenedores,100.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,SWANSEA,Liberia,sin confirmar,2026-10-01T08:00,,,,,,,carga,Contenedores,250.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK DANUBE,Singapur,sin confirmar,2026-10-02T12:30,,,,,,,descarga,Contenedores,226.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK DANUBE,Singapur,sin confirmar,2026-10-02T12:30,,,,,,,carga,Contenedores,583.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,X-PRESS MOY,Singapur,sin confirmar,2026-10-02T21:00,,,,,,,descarga,Contenedores,60.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,X-PRESS MOY,Singapur,sin confirmar,2026-10-02T21:00,,,,,,,carga,Contenedores,90.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK RUBICON,Singapur,sin confirmar,2026-10-04T07:30,,,,,,,descarga,Contenedores,474.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK RUBICON,Singapur,sin confirmar,2026-10-04T07:30,,,,,,,carga,Contenedores,782.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK SENANG,Singapur,sin confirmar,2026-10-09T14:00,,,,,,,descarga,Contenedores,879.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK SENANG,Singapur,sin confirmar,2026-10-09T14:00,,,,,,,carga,Contenedores,454.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MARIA,Antigua Y Barbuda,sin confirmar,2026-10-09T18:00,,,,,,,,,,,,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,GLOBAL VEGA,Panama,sin confirmar,2026-10-10T15:00,,,,,,,descarga,Rollos de acero,18196.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,WYATT CANDIES,Estados Unidos De America,sin confirmar,2026-10-12T08:00,,,,,,,,,,,,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,PRT BELLE,Panama,sin confirmar,2026-10-13T21:00,,,,,,,descarga,Rollos de acero,21196.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,CLEMENS SCHULTE,Singapur,sin confirmar,2026-10-23T12:30,,,,,,,descarga,Contenedores,266.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,CLEMENS SCHULTE,Singapur,sin confirmar,2026-10-23T12:30,,,,,,,carga,Contenedores,6662.0,contenedores,por confirmar,,cantidad por revisar,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,BRASILIA HIGHWAY,Panama,sin confirmar,2026-10-24T06:00,,,,,,,descarga,Automoviles,313.0,vehículos,por confirmar,4758000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,BRASILIA HIGHWAY,Panama,sin confirmar,2026-10-24T06:00,,,,,,,carga,Automoviles,700.0,vehículos,por confirmar,16030000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,HUNTEGAS,Liberia,sin confirmar,2026-10-25T08:00,,,,,,,descarga,Cloruro de vinilo,5100.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STELLAR ISABELA,Leberia,sin confirmar,2026-10-25T19:00,,,,,,,descarga,Rollos de acero,10963.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,IPSEA COLOSSUS,Singapur,sin confirmar,2026-10-25T20:00,,,,,,,descarga,Maiz amarillo,48063.0,t,por confirmar,11006000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MARIA,Antigua Y Barbuda,sin confirmar,2026-10-26T07:00,,,,,,,carga,Torres eolicas,12.0,,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,ROSE III,Liberia,sin confirmar,2026-10-26T07:00,,,,,,,descarga,Mineral en super sacos,14331.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,CHEMROAD WING,Panama,sin confirmar,2026-10-26T08:00,,,,,,,descarga,Paraxileno,14317.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,DELTAGAS,Antigua Y Barbuda,sin confirmar,2026-10-26T12:00,,,,,,,descarga,Butadieno,6000.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,CENTURY EMERALD,Panama,sin confirmar,2026-10-26T16:00,,,,,,,carga,Fluorita,15000.0,t,por confirmar,7455000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,TAURUS HONOR,Islas Marshall,sin confirmar,2026-10-26T22:00,,,,,,,descarga,Productos de acero y derivados,47811.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STAR STOCKHOLM,Liberia,sin confirmar,2026-10-27T17:00,,,,,,,descarga,Rollos de acero,3723.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,TOMINI UNITY,Islas Marshall,sin confirmar,2026-10-28T10:00,,,,,,,descarga,Rollos de acero,22032.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,RSC CARIBE,Panama,sin confirmar,2026-10-30T08:00,,,,,,,carga,Automoviles,1216.0,vehículos,por confirmar,27846000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK CHACHAI,Hong Kong,sin confirmar,2026-11-01T21:30,,,,,,,descarga,Contenedores,586.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK CHACHAI,Hong Kong,sin confirmar,2026-11-01T21:30,,,,,,,carga,Contenedores,932.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,ETAGAS,Antigua Y Barbuda,sin confirmar,2026-11-04T12:00,,,,,,,descarga,Propileno,7000.0,t,por confirmar,6531000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,ADAMS,Liberia,sin confirmar,2026-11-06T12:30,,,,,,,descarga,Contenedores,774.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,ADAMS,Liberia,sin confirmar,2026-11-06T12:30,,,,,,,carga,Contenedores,667.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,FORTE GALAXY,Singapur,sin confirmar,2026-11-08T12:00,,,,,,,descarga,Acetona,1424.0,t,por confirmar,1304000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MALTO ELAN,Islas Marshall,sin confirmar,2026-11-11T15:00,,,,,,,descarga,Rollos de acero,21439.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,DONINGTON,Liberia,sin confirmar,2026-11-12T02:00,,,,,,,descarga,Automoviles,6.0,vehículos,por confirmar,91000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,DONINGTON,Liberia,sin confirmar,2026-11-12T02:00,,,,,,,carga,Automoviles,1440.0,vehículos,por confirmar,32976000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MARIA,Antigua Y Barbuda,sin confirmar,2026-11-12T12:00,,,,,,,carga,Torres eolicas,12.0,,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,TOMINI SAKURA,Islas Marshall,sin confirmar,2026-11-15T12:00,,,,,,,descarga,Rollos de acero,12078.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,NAVIGATOR LEO,Liberia,sin confirmar,2026-11-18T15:00,,,,,,,descarga,Butadieno,2700.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK PANGANI,Liberia,sin confirmar,2026-11-20T08:30,,,,,,,descarga,Contenedores,645.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK PANGANI,Liberia,sin confirmar,2026-11-20T08:30,,,,,,,carga,Contenedores,732.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK DANUBE,Singapur,sin confirmar,2026-11-21T12:30,,,,,,,descarga,Contenedores,723.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK DANUBE,Singapur,sin confirmar,2026-11-21T12:30,,,,,,,carga,Contenedores,668.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,SOLAR AFRICA,Liberia,sin confirmar,2026-11-23T06:30,,,,,,,descarga,Rollos de acero,18000.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,ENAV PEREGRINA,Mexico,sin confirmar,2026-11-24T08:00,,,,,,,carga,Carga proyecto,1200.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,LITTLE EMMA,Liberia,sin confirmar,2026-11-24T08:00,,,,,,,descarga,Contenedores,480.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,LITTLE EMMA,Liberia,sin confirmar,2026-11-24T08:00,,,,,,,carga,Contenedores,300.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT AGUILA,Islas Caiman,sin confirmar,2026-11-24T08:00,,,,,,,descarga,Tolueno,1200.0,t,por confirmar,1046000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT AGUILA,Islas Caiman,sin confirmar,2026-11-24T08:00,,,,,,,descarga,Butil cellosolve,700.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT AGUILA,Islas Caiman,sin confirmar,2026-11-24T08:00,,,,,,,descarga,Xileno,1800.0,t,por confirmar,1492000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT SUN,Islas Cayman,sin confirmar,2026-11-24T08:00,,,,,,,descarga,Monomero de estireno,7000.0,t,por confirmar,7518000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT SUN,Islas Cayman,sin confirmar,2026-11-24T08:00,,,,,,,descarga,Butil acrilato,700.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT SUN,Islas Cayman,sin confirmar,2026-11-24T08:00,,,,,,,descarga,Alcohol isopropilico,1200.0,t,por confirmar,1394000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT SUN,Islas Cayman,sin confirmar,2026-11-24T08:00,,,,,,,descarga,America core 100,701.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT SUN,Islas Cayman,sin confirmar,2026-11-24T08:00,,,,,,,descarga,Aceite basico ac 150,301.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT SUN,Islas Cayman,sin confirmar,2026-11-24T08:00,,,,,,,descarga,Aceite basico ac 600,1500.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT SUN,Islas Cayman,sin confirmar,2026-11-24T08:00,,,,,,,descarga,Aceite basico ac 2500,400.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT SUN,Islas Cayman,sin confirmar,2026-11-24T08:00,,,,,,,descarga,America sn 330,1098.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MSC CANBERRA III,Panama,sin confirmar,2026-11-24T15:00,,,,,,,descarga,Contenedores,250.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MSC CANBERRA III,Panama,sin confirmar,2026-11-24T15:00,,,,,,,carga,Contenedores,350.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT SAKURA,Singapur,sin confirmar,2026-11-25T08:00,,,,,,,descarga,Mono etil glicol,3300.0,t,por confirmar,1574000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK RUBICON,Singapur,sin confirmar,2026-11-25T16:00,,,,,,,descarga,Contenedores,486.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK RUBICON,Singapur,sin confirmar,2026-11-25T16:00,,,,,,,carga,Contenedores,919.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,SELENA,Bulgaria,sin confirmar,2026-11-25T20:00,,,,,,,descarga,Rollos de acero,7287.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+TUXPAN,RELIABILITY,Liberia,fondeado,2026-11-27T17:30,,,Houston,US,Houston,US,,M.t.b.e. y gasolina premium,34816.0,t,por confirmar,,,2026-12-09T12:00,2026-12-11T12:00
+ALTAMIRA,DEMA,Barbados,sin confirmar,2026-11-27T18:00,,,,,,,descarga,Rollos de acero,17598.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,NORMAND INSTALLER,Noruega,en puerto,2026-12-03T07:02,2026-12-03T07:02,,Chaguaramas,TT,Costa afuera,MX,,,,,,,,2026-12-09T13:30,2026-12-09T13:30
+TUXPAN,STI DONALD C TRAUSCHT,Islas Marshall,fondeado,2026-12-03T13:30,,,Beaumont,US,,,,M.t.b.e. y gasolina premium,29969.0,t,por confirmar,,,2026-12-09T12:00,2026-12-11T12:00
+TUXPAN,GREEN EXCELLENCE,Singapur,en puerto,2026-12-03T20:30,,,Freeport,US,Houston,US,,Propano,22000.0,t,por confirmar,,,2026-12-09T12:00,2026-12-11T12:00
+TUXPAN,MAI TAI,Liberia,en puerto,2026-12-04T06:30,,,Nueva Orleans,US,Nueva Orleans,US,,Maíz amarillo,32999.0,t,por confirmar,,,2026-12-09T12:00,2026-12-11T12:00
+ALTAMIRA,APOLLO,Bahamas,sin confirmar,2026-12-04T08:00,,,,,,,descarga,Mineral en super sacos,13580.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK FELIXSTOWE,Panama,sin confirmar,2026-12-04T12:30,,,,,,,descarga,Contenedores,743.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK FELIXSTOWE,Panama,sin confirmar,2026-12-04T12:30,,,,,,,carga,Contenedores,135.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+TAMPICO,ASP SUNSHINE,,en puerto,2026-12-05T15:26,2026-12-05T15:26,,,US,,US,descarga,Gasolina premium,17395.0,t,importación,,,2026-12-11T07:51,2026-12-14T14:19
+TAMPICO,ASP SUNSHINE,,en puerto,2026-12-05T15:26,2026-12-05T15:26,,,US,,US,descarga,Turbosina,7763.0,t,importación,5023000.0,,2026-12-11T07:51,2026-12-14T14:19
+TAMPICO,HOS BROWNING,,en puerto,2026-12-05T16:40,2026-12-05T16:40,,,MX,,MX,descarga,Carga proyecto,189.7,t,por confirmar,,,2026-12-11T07:51,2026-12-14T14:19
+ALTAMIRA,MARIBELLA,Malta,en puerto,2026-12-06T12:13,2026-12-06T12:13,,Nueva Orleans,US,Houston,US,,,,,,,,2026-12-09T13:30,2026-12-09T13:30
+TUXPAN,MANOLATES,Bahamas,en puerto,2026-12-06T17:00,,,Dos Bocas,MX,,,,M.t.b.e. y gasolina premium,25752.0,t,por confirmar,,,2026-12-09T12:00,2026-12-11T12:00
+ALTAMIRA,STOLT QUETZAL,,salió,2026-12-08T07:15,,2026-12-08T07:15,,,Houston,US,,,,,,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK KARUN,Panama,salió,2026-12-08T07:27,,2026-12-08T07:27,,,,,descarga,Contenedores,578.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK KARUN,Panama,salió,2026-12-08T07:27,,2026-12-08T07:27,,,,,carga,Contenedores,1059.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+TUXPAN,TRADEWIND ENDURANCE,Islas Marshall,fondeado,2026-12-08T08:30,,,Houston,US,,,,M.t.b.e. y gasolina premium,34050.0,t,por confirmar,,,2026-12-09T12:00,2026-12-11T12:00
+TAMPICO,AMPARO PAOLA,,en puerto,2026-12-08T08:50,2026-12-08T08:50,,,MX,,MX,carga,Cemento gris,12500.0,t,por confirmar,962000.0,,2026-12-11T07:51,2026-12-11T07:51
+ALTAMIRA,BBC CHALLENGER,Antigua Y Barbuda,en puerto,2026-12-08T10:39,2026-12-08T10:39,,Houston,US,Houston,US,,,,,,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,GLOBAL JOURNEY,Panama,en puerto,2026-12-08T12:17,2026-12-08T12:17,,Kisarazu,JP,,,,,,,,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,GASCHEM FUJI,Portugal,en puerto,2026-12-08T12:20,2026-12-08T12:20,,Houston,US,Houston,US,descarga,Etileno,2500.0,t,importación,2110000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,HMM NARU,Panama,en puerto,2026-12-08T12:33,2026-12-08T12:33,,Houston,US,Hibikinada,JP,carga,Fluorita,14000.0,t,exportación,6958000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,DENSA CHEETAH,Malta,en puerto,2026-12-08T13:04,2026-12-08T13:04,,Cartagena,,Houston,US,,,,,,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,RSC CARIBE,,salió,2026-12-08T13:49,,2026-12-08T13:49,,,,,,,,,,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT ILEX,Liberia,en puerto,2026-12-08T15:24,2026-12-08T15:24,,Freeport,,Coatzacoalcos,MX,,,,,,,,2026-12-09T13:30,2026-12-09T13:30
+TAMPICO,DAIQUIRI,,en puerto,2026-12-08T18:05,2026-12-08T18:05,,,JM,,US,carga,Combustoleo pesado,31500.0,t,exportación,13766000.0,,2026-12-11T07:51,2026-12-11T07:51
+ALTAMIRA,MARTI LINK,Liberia,en puerto,2026-12-08T18:56,2026-12-08T18:56,,San Juan,PR,Veracruz,MX,,,,,,,,2026-12-09T13:30,2026-12-09T13:30
+TUXPAN,SEAWAYS KYTHNOS,Islas Marshall,en puerto,2026-12-08T22:30,,,Dos Bocas,MX,Dos Bocas,MX,,Gasolina regular (cabotaje),8231.0,t,nacional,,,2026-12-09T12:00,2026-12-11T12:00
+ALTAMIRA,MISS LEE,Mexico,salió,2026-12-09T04:52,2026-12-09T04:52,2026-12-08T18:15,Tampico,MX,Costa afuera,MX,,,,,,,,2026-12-09T13:30,2026-12-09T13:30
+TUXPAN,LAKE VICTORIA,Liberia,en puerto,2026-12-09T07:00,,,Baltimore,US,Freeport,US,,Automóvil volkswagen,1795.0,t,por confirmar,,,2026-12-09T12:00,2026-12-11T12:00
+ALTAMIRA,KOTKA,,salió,2026-12-09T07:43,,2026-12-09T07:43,,,Houston,US,,,,,,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,PUNTA JEREZ,,salió,2026-12-09T08:42,,2026-12-09T08:42,,,Costa afuera,MX,,,,,,,,2026-12-09T13:30,2026-12-09T13:30
+TAMPICO,ATLANTIC JOURNEY,,en puerto,2026-12-09T11:48,2026-12-09T11:48,,,US,,US,descarga,M.t.b.e.,24872.0,t,importación,20146000.0,,2026-12-11T07:51,2026-12-14T14:19
+ALTAMIRA,HERBEIRA,Portugal,fondeado,2026-12-09T13:30,,,,,,,descarga,Arcilla calcinada,7200.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,LAKSHMI,Liberia,fondeado,2026-12-09T13:30,,,,,,,,,,,,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MARIA,Antigua Y Barbuda,fondeado,2026-12-09T13:30,,,,,,,carga,Torres eolicas,1420.0,,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,NAVIGATOR SOLAR,Liberia,fondeado,2026-12-09T13:30,,,,,,,descarga,Cloruro de vinilo,9000.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,PERSEUS,Bahamas,fondeado,2026-12-09T13:30,,,,,,,descarga,Briqueta mineral de hierro,64006.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,PANAMA EXPRESS,Islas Marshall,en puerto,2026-12-09T13:47,2026-12-09T13:47,,Veracruz,MX,Houston,US,,,,,,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,ORION OCEAN,Panama,programado,2026-12-09T17:00,,,,,,,descarga,Rollos de acero,13755.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MSC SAGITTA III,Portugal,programado,2026-12-10T01:00,,,,,,,descarga,Contenedores,443.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MSC SAGITTA III,Portugal,programado,2026-12-10T01:00,,,,,,,carga,Contenedores,904.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+TUXPAN,HAFNIA ANE,Malta,fondeado,2026-12-10T02:42,,,Houston,US,Houston,US,,Gasolina regular y gasolina premium y diésel,37754.0,t,por confirmar,,,2026-12-09T12:00,2026-12-11T12:00
+ALTAMIRA,OOCL BREMERHAVEN,Liberia,programado,2026-12-10T05:00,,,,,,,descarga,Contenedores,426.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,OOCL BREMERHAVEN,Liberia,programado,2026-12-10T05:00,,,,,,,carga,,450.0,,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,ETAGAS,Antigua Y Barbuda,programado,2026-12-10T07:00,,,,,,,descarga,Propileno,7000.0,t,por confirmar,6531000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,ECO FUTURE,Liberia,programado,2026-12-10T12:00,,,,,,,,,,,,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,SILVERFJORD,Islas Marshall,programado,2026-12-10T12:00,,,,,,,descarga,Carga proyecto,1558.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MARTI CARIBS,Liberia,programado,2026-12-11T07:00,,,,,,,descarga,Contenedores,180.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MARTI CARIBS,Liberia,programado,2026-12-11T07:00,,,,,,,carga,Contenedores,160.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,RCC AMERICA,Bahamas,programado,2026-12-11T07:00,,,,,,,carga,Automoviles,2816.0,vehículos,por confirmar,64486000.0,,2026-12-09T13:30,2026-12-09T13:30
+TAMPICO,TIAN SHU XING,Hong Kong,salió,2026-12-11T07:12,,2026-12-11T07:12,,,,,,,,,,,,2026-12-11T07:51,2026-12-11T07:51
+ALTAMIRA,STOLT SPAN,Liberia,programado,2026-12-11T08:00,,,,,,,descarga,Metanol,4100.0,t,por confirmar,1771000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STOLT SPAN,Liberia,programado,2026-12-11T08:00,,,,,,,descarga,Monomero de estireno,7000.0,t,por confirmar,7518000.0,,2026-12-09T13:30,2026-12-09T13:30
+TUXPAN,MIGUEL HIDALGO II,México,fondeado,2026-12-11T08:00,,,Coatzacoalcos,MX,Coatzacoalcos,MX,,Co.pe. (cabotaje),39003.0,t,nacional,,,2026-12-11T12:00,2026-12-11T12:00
+TAMPICO,SEACOR VIKING,,en puerto,2026-12-11T08:48,2026-12-11T08:48,,,MX,,MX,carga,Diesel,2500.0,t,por confirmar,,,2026-12-11T07:51,2026-12-14T14:19
+ALTAMIRA,ENAV PEREGRINA,Mexico,programado,2026-12-11T12:00,,,,,,,carga,Tuberias de acero,789.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,CLEMENS SCHULTE,Singapur,programado,2026-12-11T12:30,,,,,,,descarga,Contenedores,763.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,CLEMENS SCHULTE,Singapur,programado,2026-12-11T12:30,,,,,,,carga,Contenedores,625.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,STADIONGRACHT,Holanda,programado,2026-12-11T13:00,,,,,,,carga,Fluorita,18500.0,t,por confirmar,9194000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,GRANDE ABIDJAN,Italia,programado,2026-12-11T16:00,,,,,,,carga,Automoviles,1200.0,vehículos,por confirmar,27480000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,HAPPY DRAGON,Holanda,programado,2026-12-11T18:00,,,,,,,descarga,Productos de acero y derivados,5822.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+TUXPAN,GEM TURQUOISE,Islas Marshall,programado,2026-12-11T20:00,,,Houston,US,,,,Gasolina regular,34233.0,t,por confirmar,,,2026-12-11T12:00,2026-12-11T12:00
+ALTAMIRA,HUNTEGAS,Liberia,programado,2026-12-11T22:00,,,,,,,descarga,Cloruro de vinilo (vcm),5100.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+TUXPAN,PICO BASILE,Singapur,programado,2026-12-12T01:00,,,Houston,US,,,,Gasolina premium y m.t.b.e.,34241.0,t,por confirmar,,,2026-12-11T12:00,2026-12-11T12:00
+TAMPICO,GERAKAS,,fondeado,2026-12-12T09:00,,,,,,,descarga,Turbosina,23919.0,t,por confirmar,15476000.0,,2026-12-14T14:19,2026-12-14T14:19
+ALTAMIRA,STOLT CONDOR,Liberia,programado,2026-12-12T10:00,,,,,,,descarga,Monomero de estireno,5000.0,t,por confirmar,5370000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,BALKAN DERIN FEYZA,Barbados,programado,2026-12-12T12:00,,,,,,,descarga,Productos de acero y derivados,46694.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,CONTSHIP REX II,Chipre,programado,2026-12-12T12:00,,,,,,,descarga,Contenedores,250.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,CONTSHIP REX II,Chipre,programado,2026-12-12T12:00,,,,,,,carga,Contenedores,250.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,GLOVIS SILVER,Panama,programado,2026-12-12T12:00,,,,,,,carga,Automoviles,1500.0,vehículos,por confirmar,34350000.0,,2026-12-09T13:30,2026-12-09T13:30
+TAMPICO,AMBER,,en puerto,2026-12-12T17:50,2026-12-12T17:50,,,MX,,MX,descarga,Carga proyecto,49.0,t,por confirmar,,,2026-12-14T14:19,2026-12-14T14:19
+TAMPICO,HOS SILVER ARROW,,en puerto,2026-12-12T18:25,2026-12-12T18:25,,,MX,,MX,descarga,Carga proyecto,245.0,t,por confirmar,,,2026-12-14T14:19,2026-12-14T14:19
+TAMPICO,UP AGATE,,en puerto,2026-12-13T08:30,2026-12-13T08:30,,,MX,,MX,carga,Diesel,2500.0,t,por confirmar,,,2026-12-11T07:51,2026-12-14T14:19
+TAMPICO,RADIANT SEA,,en puerto,2026-12-13T08:46,2026-12-13T08:46,,,US,,US,carga,Combustoleo pesado,25000.0,t,exportación,10925000.0,,2026-12-14T14:19,2026-12-14T14:19
+TAMPICO,LIGNUM MATRIX,,fondeado,2026-12-13T10:06,,,,,,,descarga,Rollos de acero,25000.0,t,por confirmar,,,2026-12-11T07:51,2026-12-14T14:19
+TUXPAN,STI ST CHARLES,Islas Marshall,programado,2026-12-13T12:00,,,Beaumont,US,,,,Gasolina premium,11765.0,t,por confirmar,,,2026-12-09T12:00,2026-12-11T12:00
+TAMPICO,WHITE HORSE,Islas Marshall,salió,2026-12-13T16:41,,2026-12-13T16:41,,,,,descarga,Asfalto,4868.0,t,por confirmar,2230000.0,,2026-12-11T07:51,2026-12-14T14:19
+TAMPICO,ASIS V,,en puerto,2026-12-13T17:29,2026-12-13T17:29,,,BS,,BS,carga,Cemento gris,4050.0,t,exportación,312000.0,,2026-12-14T14:19,2026-12-14T14:19
+ALTAMIRA,MAERSK CHAMBAL,Hong Kong,programado,2026-12-13T21:30,,,,,,,descarga,Contenedores,552.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK CHAMBAL,Hong Kong,programado,2026-12-13T21:30,,,,,,,carga,Contenedores,116.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,NORSE LOLLAND,Panama,programado,2026-12-13T23:30,,,,,,,descarga,Rollos de acero,14932.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,BAGHEERA,Islas Marshall,programado,2026-12-14T09:00,,,,,,,descarga,Carbon black feedstock,14000.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,GRANDE PORTOGALLO,Italia,programado,2026-12-14T10:00,,,,,,,carga,Automoviles,1250.0,vehículos,por confirmar,28625000.0,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,OTHONI,Grecia,programado,2026-12-14T10:00,,,,,,,descarga,Butadieno,3000.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+TUXPAN,STOLT SPAN,Liberia,programado,2026-12-14T18:00,,,Altamira,MX,Houston,US,,Sosa cáustica y methyl alcohol metanol,7850.0,t,por confirmar,,,2026-12-11T12:00,2026-12-11T12:00
+ALTAMIRA,WAN XIANG,Islas Marshall,programado,2026-12-15T09:00,,,,,,,descarga,Productos de acero y derivados,42600.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+TUXPAN,STOLT CONDOR,Liberia,programado,2026-12-15T13:00,,,Altamira,MX,Point Comfort,US,,Ethanol,3833.0,t,por confirmar,,,2026-12-11T12:00,2026-12-11T12:00
+ALTAMIRA,CMA CGM LAMARTINE,Malta,programado,2026-12-16T22:00,,,,,,,descarga,Contenedores,400.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,CMA CGM LAMARTINE,Malta,programado,2026-12-16T22:00,,,,,,,carga,Contenedores,500.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK CHICAGO,Hong Kong,programado,2026-12-18T12:30,,,,,,,descarga,Contenedores,930.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,MAERSK CHICAGO,Hong Kong,programado,2026-12-18T12:30,,,,,,,carga,Contenedores,965.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+ALTAMIRA,DANZIGERGRACHT,Holanda,programado,2026-12-19T07:00,,,,,,,descarga,Productos de acero y derivados,6596.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
