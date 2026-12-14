@@ -3,7 +3,7 @@
 Live page: https://turris2121.github.io/IE.T./
 
 - Map of the 61 crossings, with camera links for trucks going to the US and to Mexico. Cameras marked "por confirmar" or "?" have not been checked yet.
-- "Aviones de carga": cargo planes leaving Mexico. This is a fixed copy; the page shows its date.
+- "Aviones de carga": cargo planes leaving Mexico, checked about every 20 minutes by [aviones/](aviones/). The flight list is in the branch [`aviones-datos`](../../tree/aviones-datos).
 - [LISTA.md](LISTA.md): the list of crossings with links. [cruces.pdf](cruces.pdf): printable map (trucks to the US only).
 
 This is a copy of the pages. It is not an official CILA, CBP or government map.
@@ -15,4 +15,4 @@ This is a copy of the pages. It is not an official CILA, CBP or government map.
 - Crossing notes: [Wikipedia](https://en.wikipedia.org/wiki/List_of_Mexico%E2%80%93United_States_border_crossings) (CC BY-SA 4.0).
 - Crossing locations and border line: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL).
 - Aerial photos: USGS The National Map. Coast, states and rivers: Natural Earth. Both public domain.
-- Flights: [adsb.lol](https://www.adsb.lol) ([ODbL](https://opendatacommons.org/licenses/odbl/1-0/)). Airports: OurAirports.
+- Flights: [adsb.lol](https://www.adsb.lol) ([ODbL](https://opendatacommons.org/licenses/odbl/1-0/)), compared with [adsb.fi](https://adsb.fi) (personal, non-commercial use). Airports: OurAirports.

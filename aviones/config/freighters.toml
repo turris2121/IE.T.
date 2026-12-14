@@ -1,0 +1,31 @@
+# The most cargo each freighter model can hold: total volume (m3) and payload (metric tonnes).
+# ICAO codes are shared by versions, so each line is for the usual freighter version.
+# quality: fabricante (maker or conversion company), aerolinea, indicativa (broker guide: rounded, less exact).
+# Leave a number out when there is no source; the page shows "sin dato".
+# Sources read 2026-12-13. CF = https://chapmanfreeborn.aero/cargo-aircraft-specifications/
+# MD-80: 125 m3 is the main deck only, so the total is a little higher.
+[models]
+B77L = {name = "Boeing 777F", m3 = 652.7, tonnes = 107, quality = "fabricante", source = "m3: https://airbridgecargo.com/en/page/84/our-fleet ; t: https://www.boeing.com/commercial/freighters"}
+B748 = {name = "Boeing 747-8F", m3 = 850, tonnes = 140, quality = "indicativa", source = "CF"}
+B744 = {name = "Boeing 747-400F", m3 = 675, tonnes = 110, quality = "indicativa", source = "CF"}
+MD11 = {name = "MD-11F", m3 = 500, tonnes = 85, quality = "indicativa", source = "CF"}
+B763 = {name = "Boeing 767-300F", m3 = 445.2, tonnes = 57, quality = "fabricante", source = "m3: Boeing 767-300BCF brochure (converted version, with bulk hold) ; t: https://www.boeing.com/commercial/freighters"}
+B762 = {name = "Boeing 767-200F"}
+B752 = {name = "Boeing 757-200F", m3 = 187, tonnes = 39, quality = "indicativa", source = "CF"}
+A306 = {name = "Airbus A300-600F", m3 = 410, tonnes = 47, quality = "indicativa", source = "CF"}
+A332 = {name = "Airbus A330-200 carguero", m3 = 453, tonnes = 60, quality = "fabricante", source = "converted version (P2F); the factory-built A330-200F carries 61 t: https://www.elbeflugzeugwerke.com/en/solutions/freighter-conversion/a330p2f/"}
+A333 = {name = "Airbus A330-300P2F", m3 = 526, tonnes = 62, quality = "fabricante", source = "https://www.elbeflugzeugwerke.com/en/solutions/freighter-conversion/a330p2f/"}
+A321 = {name = "Airbus A321P2F", m3 = 208, tonnes = 28, quality = "fabricante", source = "https://www.elbeflugzeugwerke.com/en/solutions/freighter-conversion/a320-a321p2f/"}
+B738 = {name = "Boeing 737-800 carguero", tonnes = 24, quality = "fabricante", source = "https://www.boeing.com/commercial/freighters"}
+B734 = {name = "Boeing 737-400F", m3 = 142.2, tonnes = 21, quality = "indicativa", source = "https://cargoguideinternational.freshdesk.com/support/solutions/articles/76000022771-boeing-737-freighter-models"}
+B733 = {name = "Boeing 737-300F", m3 = 112, tonnes = 19, quality = "indicativa", source = "https://cargoguideinternational.freshdesk.com/support/solutions/articles/76000022771-boeing-737-freighter-models"}
+AT72 = {name = "ATR 72 carguero", m3 = 75, tonnes = 8, quality = "indicativa", source = "CF"}
+AT76 = {name = "ATR 72-600F", m3 = 75, tonnes = 8, quality = "indicativa", source = "CF (any ATR 72)"}
+AT43 = {name = "ATR 42 carguero", m3 = 40, tonnes = 4.6, quality = "indicativa", source = "CF (any ATR 42)"}
+C208 = {name = "Cessna 208 Caravan"}
+MD82 = {name = "MD-82 carguero", m3 = 125, tonnes = 21.1, quality = "indicativa", source = "AEI MD-80SF data sheet (m3) ; https://cargofacts.com/allposts/news/a-new-freighter-type-joins-the-fleet (t)"}
+MD83 = {name = "MD-83 carguero", m3 = 125, tonnes = 21.1, quality = "indicativa", source = "as MD82"}
+MD88 = {name = "MD-88 carguero", m3 = 125, tonnes = 21.1, quality = "indicativa", source = "as MD82"}
+DC93 = {name = "DC-9-30 carguero"}
+SW3 = {name = "Swearingen Metro"}
+SW4 = {name = "Swearingen Metro"}

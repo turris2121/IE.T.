@@ -1,0 +1,26 @@
+# Looks for cargo planes leaving Mexico and saves the list in the "aviones-datos" branch.
+name: Aviones en vivo
+on:
+  schedule:
+    - cron: "4,24,44 * * * *"   # GitHub may start late or skip a run when it is busy
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["aviones/flights.py", "aviones/config/**", ".github/workflows/aviones-en-vivo.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: aviones
+  cancel-in-progress: false
+jobs:
+  revisar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ADSB_LOL_KEY: ${{ secrets.ADSB_LOL_KEY }}
+    steps:
+      - name: Get the code
+        run: git clone --quiet --depth 1 "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" .
+      - name: Look for planes and save
+        run: aviones/ops/run.sh

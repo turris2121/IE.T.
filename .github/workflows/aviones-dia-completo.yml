@@ -1,0 +1,43 @@
+# Full-day check with adsb.lol's daily archive. Runs every hour of the day but does nothing once all past days are checked.
+name: Aviones, día completo
+on:
+  schedule:
+    - cron: "13 4-23 * * *"   # the archive of a day appears around 03:30 UTC of the next one
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["aviones/archive.py", ".github/workflows/aviones-dia-completo.yml"]
+permissions:
+  contents: read
+jobs:
+  leer:                        # reads the archive; cannot write to the repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    concurrency:
+      group: aviones-leer-dia
+    outputs:
+      datos: ${{ steps.leer.outputs.datos }}
+    steps:
+      - run: git clone --quiet --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" .
+      - id: leer
+        env:
+          GH_TOKEN: ${{ github.token }}   # read only: to ask which files that day has
+        run: |
+          python3 aviones/archive.py scan /tmp/dia
+          if [ -f /tmp/dia ]; then echo "datos=$(cat /tmp/dia)" >> "$GITHUB_OUTPUT"; fi
+  guardar:                     # adds the flights; takes turns with the live runs
+    needs: leer
+    if: needs.leer.outputs.datos != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: aviones
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DIA: ${{ needs.leer.outputs.datos }}
+    steps:
+      - run: git clone --quiet --depth 1 "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" .
+      - run: aviones/ops/run.sh archive
