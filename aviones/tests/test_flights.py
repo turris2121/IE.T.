@@ -221,6 +221,27 @@ class UnseenTakeoff(unittest.TestCase):
         self.assertEqual(len(c.used), 2)
 
 
+class Live(unittest.TestCase):
+    def test_live_list(self):
+        now = T0 + 3600
+        pos = lambda p, alt, name: [now - 60, F.FI, name, p[0], p[1], alt]
+        planes = {"a3b4f7": {"pos": pos((29, -108), 30000, "TNO7084"), "model": "B763", "reg": "XA-1"},            # left, still over Mexico
+                  "a00001": {"pos": pos(GDL, "ground", "FDX9"), "model": "B763", "ruta": ["FDX9", "MMGL-KMEM"]},   # parked
+                  "a00002": {"pos": pos((36, -97), 30000, "FDX8"), "model": "B763"},                               # abroad, not our flight
+                  "a00003": {"pos": [now - 3000, F.FI, "FDX7", *GDL, 9000], "model": "B763"}}                      # heard too long ago
+        rows = [flight(salida_utc=F.iso(T0), destino_estado="ruta", llegada_utc="")]
+        got = {a["hex"]: a for a in F.live_data(planes, rows, S, now)["aviones"]}
+        self.assertEqual({h: a["estado"] for h, a in got.items()}, {"a3b4f7": "salio", "a00001": "tierra"})
+        self.assertEqual((got["a00001"]["aeropuerto"], got["a00001"]["ruta"]), ("MMGL", ["MMGL", "KMEM"]))
+
+    def test_only_useful_sightings_are_kept(self):
+        base = [T0, F.FI, "FDX9", 20.5, -103.3, "ground"]
+        self.assertTrue(F.repeated([base], [T0 + 300, *base[1:]]))
+        self.assertFalse(F.repeated([base], [T0 + 300, *base[1:5], 2000]))      # took off
+        self.assertFalse(F.repeated([base], [T0 + 900, *base[1:]]))
+        self.assertFalse(F.repeated([base], [T0 + 300, F.FI, "FDX10", 20.5, -103.3, "ground"]))
+
+
 class FullDay(unittest.TestCase):
     """archive.py: the whole day of all aircraft, compared with the live list."""
 

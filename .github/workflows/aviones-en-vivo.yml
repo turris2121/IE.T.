@@ -1,26 +1,37 @@
-# Looks for cargo planes leaving Mexico and saves the list in the "aviones-datos" branch.
+# Looks for cargo planes leaving Mexico without stopping: each run lasts about 5 and a half hours and starts the next one.
+# To stop it: Actions > Aviones en vivo > ... > Disable workflow, and cancel the run.
 name: Aviones en vivo
 on:
-  schedule:
-    - cron: "4,24,44 * * * *"   # GitHub may start late or skip a run when it is busy
   workflow_dispatch:
+  schedule:
+    - cron: "7 */3 * * *"   # only in case the chain breaks; while a run is active this one waits its turn
   push:
     branches: [main]
-    paths: ["aviones/flights.py", "aviones/config/**", ".github/workflows/aviones-en-vivo.yml"]
+    paths: ["aviones/flights.py", "aviones/config/**", "aviones/ops/**", ".github/workflows/aviones-en-vivo.yml"]
 permissions:
   contents: write
+  actions: write             # to start the next run
 concurrency:
-  group: aviones
+  group: aviones-en-vivo
   cancel-in-progress: false
 jobs:
   revisar:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 355
     env:
       GH_TOKEN: ${{ github.token }}
-      ADSB_LOL_KEY: ${{ secrets.ADSB_LOL_KEY }}
     steps:
       - name: Get the code
-        run: git clone --quiet --depth 1 "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" .
-      - name: Look for planes and save
-        run: aviones/ops/run.sh
+        run: |
+          git clone --quiet --depth 1 "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" .
+          date +%s > /tmp/inicio
+      - name: Look for planes every 5 minutes and save
+        env:
+          ADSB_LOL_KEY: ${{ secrets.ADSB_LOL_KEY }}
+        run: aviones/ops/vivo.sh
+      - name: Start the next run
+        if: ${{ !cancelled() }}
+        run: |
+          # A run that failed at once must not restart itself forever; the schedule tries again later
+          if [ $(( $(date +%s) - $(cat /tmp/inicio) )) -lt 600 ]; then echo "Too short; waiting for the schedule"; exit 0; fi
+          gh workflow run aviones-en-vivo.yml --repo "$GITHUB_REPOSITORY" --ref main

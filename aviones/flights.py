@@ -1,11 +1,12 @@
-"""Cargo planes leaving Mexico for another country. One pass per run; GitHub runs it every 20 minutes.
+"""Cargo planes leaving Mexico for another country. One pass per run; ops/vivo.sh runs it every 5 minutes.
 
 1. Ask two independent live sources, adsb.lol and adsb.fi, which aircraft are over Mexico (circles in config/flights.toml).
 2. Keep the cargo ones, using the airline code in the callsign.
 3. Read each cargo plane's adsb.lol track for the last day. It shows where the plane took off and landed, so a late or
    skipped run loses little.
 4. Compare both sources and give every flight a status (assess).
-5. Write departures.csv (one row per flight), aviones.json (for the page) and state.json in the data folder.
+5. Write departures.csv (one row per flight), aviones.json and vivo.json (for the page; vivo.json has the planes heard right now)
+   and state.json in the data folder.
 
 Capacity is the model's maximum (config/freighters.toml), not what is on board.
 Data: adsb.lol (ODbL) and adsb.fi (personal, non-commercial use). Airports: OurAirports (public domain).
@@ -601,7 +602,46 @@ def note_sightings(found: list, source: str, sightings: dict, planes: dict, unli
         if h in planes:
             age = a.get("seen_pos") or 0
             alt = a.get("alt_baro")
-            sightings.setdefault(h, []).append([round(now - age), source, callsign, round(a["lat"], 3), round(a["lon"], 3), alt])
+            new = [round(now - age), source, callsign, round(a["lat"], 3), round(a["lon"], 3), alt]
+            if new[0] >= planes[h].get("pos", [0])[0]:
+                planes[h].update(pos=new, rumbo=a.get("track"), nudos=a.get("gs"))
+            if not repeated(sightings.setdefault(h, []), new):
+                sightings[h].append(new)
+
+
+def repeated(seen: list, new: list) -> bool:
+    """Nothing to learn: same source and flight less than 14 minutes ago, still parked or still cruising."""
+    last = next((v for v in reversed(seen) if v[1] == new[1]), None)
+    phase = lambda v: "ground" if v[5] == "ground" else "high" if (v[5] or 0) > 10000 else "low"
+    return bool(last and last[2] == new[2] and 0 <= new[0] - last[0] < 840 and phase(last) == phase(new) != "low"
+                and in_mexico(last[3], last[4]) == in_mexico(new[3], new[4]))
+
+
+def live_data(planes: dict, rows: list[dict], s: dict, now: float) -> dict:
+    """Cargo planes heard in the last 20 minutes: in Mexico, or on their way out of it."""
+    out = []
+    for h, p in planes.items():
+        if "pos" not in p or p["pos"][0] < now - 1200:
+            continue
+        t, _, callsign, lat, lon, alt = p["pos"]
+        trip = next((r for r in reversed(rows) if r["hex"] == h and counted(r) and now - stamp(r["salida_utc"]) < TRIP
+                     and (not callsign or r["vuelo"] == callsign)), None)
+        if trip and trip["destino_estado"] == "confirmado":
+            trip = None  # already landed abroad
+        inside, model = in_mexico(lat, lon), p.get("model") or (trip or {}).get("modelo_icao", "")
+        if not trip and not inside:
+            continue
+        info = s["models"].get(model, {})
+        stops = [c for c in (p.get("ruta") or ["", ""])[1].split("-") if c] if (p.get("ruta") or [""])[0] == callsign else []
+        out.append({"hex": h, "vuelo": callsign or p.get("callsign", ""), "aerolinea": airline_name(callsign or p.get("callsign", ""), s),
+                    "matricula": p.get("reg", ""), "modelo": info.get("name", model), "m3": info.get("m3") or "", "toneladas": info.get("tonnes") or "",
+                    "estado": "salio" if trip else "tierra" if alt == "ground" else "vuelo",
+                    "origen": trip["origen"] if trip else "", "destino": trip["destino"] if trip else "", "salida_utc": trip["salida_utc"] if trip else "",
+                    "aeropuerto": (low_airport([t, lat, lon, "ground"]) or "") if alt == "ground" else "", "ruta": stops,
+                    "lat": lat, "lon": lon, "pies": alt if isinstance(alt, (int, float)) else None, "rumbo": p.get("rumbo"), "nudos": p.get("nudos"), "visto": t})
+    codes = {c for a in out for c in [a["origen"], a["destino"], a["aeropuerto"], *a["ruta"]] if c in airports()}
+    return {"actualizado": iso(now), "aviones": sorted(out, key=lambda a: (["salio", "vuelo", "tierra"].index(a["estado"]), a["aerolinea"])),
+            "aeropuertos": {c: {k: airports()[c][k] for k in ("iata", "nombre", "ciudad", "pais", "lat", "lon")} for c in sorted(codes)}}
 
 
 def load(out: Path) -> tuple[list[dict], dict]:
@@ -638,8 +678,10 @@ def run(out: Path) -> None:
     fi = Client(FI, used.get(FI, []), 5000, blocked.get(FI, 0))
     errors, counts, traced = [], {}, 0
     for client, path in ((fi, "/v3/lat/{lat}/lon/{lon}/dist/250"), (lol, "/v2/point/{lat}/{lon}/250")):
-        if client is lol and not key and passes % 2:
-            continue  # half the questions without a key, to stay under its limit; tracks are still read
+        if client is lol:  # fewer questions, to stay under its daily limit; tracks are still read
+            if now - state.get("lol_asked", 0) < 60 * s["lol_every_key" if key else "lol_every"] - 60:
+                continue
+            state["lol_asked"] = now
         for c in s["circles"]:
             try:
                 answer = client.get(path.format(**c)) or {}
@@ -686,10 +728,17 @@ def run(out: Path) -> None:
     for h, seen in sightings.items():  # the same position can come twice
         sightings[h] = [list(v) for v in sorted({tuple(v) for v in seen}, key=lambda v: (v[0], v[1]))]
     rows = merge(rows, second_source_takeoffs(sightings, planes, rows, s))
-    runs = [round(t) for t in state.get("runs", []) if t > now - 31 * DAY] + ([round(now)] if counts else [])
+    runs = [round(t) for t in state.get("runs", []) if t > now - 31 * DAY]
+    if counts and now - max(runs, default=0) > 840:  # one mark every 15 minutes is enough to show gaps
+        runs.append(round(now))
+    for p in planes.values():  # usual route of the flights on screen, asked once for each flight number
+        name = p.get("pos", [0, "", ""])[2]
+        if name and p["pos"][0] > now - 1200 and (p.get("ruta") or [""])[0] != name:
+            p["ruta"] = [name, lol.route(name)]
     state.update(planes=planes, sightings=sightings, passes=passes + 1, since=since, runs=runs, unlisted=unlisted,
                  used={c.name: [round(t) for t in c.used] for c in (lol, fi)}, blocked={c.name: c.blocked_until for c in (lol, fi)})
     save(out, rows, state, s, now)
+    write_atomic(out / "vivo.json", json.dumps(live_data(planes, rows, s, now), ensure_ascii=False))
     status = [r["revision"] for r in rows if counted(r)]
     print(f"{iso(now)} aircraft {counts} | cargo planes followed {len(planes)} | tracks read {traced} | flights {len(status)} "
           f"{ {k: status.count(k) for k in sorted(set(status))} } | not counted {len(rows) - len(status)} | adsb.lol requests 24 h {len(lol.used)}/{lol.limit}"

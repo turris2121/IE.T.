@@ -4,6 +4,10 @@
 daily_limit = 470       # adsb.lol without a key: 500 requests a day
 daily_limit_key = 950   # with a free key (secret ADSB_LOL_KEY): 1,000 a day
 
+# Minutes between two questions to adsb.lol about the areas; adsb.fi is asked on every pass (5 minutes).
+lol_every = 45
+lol_every_key = 15
+
 # Areas asked on every run: radius 250 nautical miles.
 circles = [
   {name = "Centro", lat = 19.75, lon = -99.01},

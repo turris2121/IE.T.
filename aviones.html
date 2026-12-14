@@ -59,6 +59,11 @@ dialog h2{margin:0 36px 2px 0;font-size:18px}dialog h3{margin:14px 0 4px;font-si
   <h1>Aviones de carga que salen de México</h1>
   <p class="by" id="when">Cargando…</p>
   <p class="warn" id="warn" hidden></p>
+  <section class="routes" id="vivo" hidden aria-labelledby="vt">
+    <h2 id="vt">En vivo: aviones de carga detectados ahora</h2>
+    <p id="vsum" aria-live="polite"></p>
+    <div class="scroll" id="vlist"></div>
+  </section>
   <div class="totals" id="totals"></div>
   <section class="routes" id="routes" hidden aria-labelledby="rt">
     <h2 id="rt">Rutas más frecuentes al extranjero</h2>
@@ -151,6 +156,27 @@ function status(){
   else if(age>1.5)w.push(`No hay consultas desde hace ${num(age)} horas.`);
   if(off)w.push(`En las últimas 24 horas hubo ${num(off/HOUR)} horas sin consultas.`);
   $("warn").textContent=w.join(" ");$("warn").hidden=false;
+}
+// Cargo planes heard in the last 20 minutes (vivo.json, saved every 5 minutes)
+const PHASE={salio:["Salió de México","ok"],vuelo:["En vuelo sobre México","usual"],tierra:["En tierra en México","unk"]};
+async function live_now(){
+  let v;try{const q=await fetch(LIVE+"vivo.json",{cache:"no-store"});if(!q.ok)throw 0;v=await q.json()}catch{return}
+  const spot=c=>{const a=v.aeropuertos[c];return a?`${a.ciudad||a.nombre} (${a.iata||c})`:c},age=Math.round((Date.now()-Date.parse(v.actualizado))/60e3),n=k=>v.aviones.filter(a=>a.estado===k).length;
+  $("vivo").hidden=false;
+  $("vsum").textContent=age>30?`Sin datos en vivo desde hace ${age>120?num(age/60,0)+" horas":age+" minutos"}.`
+    :`Hace ${age<1?"menos de 1 minuto":age===1?"1 minuto":age+" minutos"}: ya en camino al extranjero, ${n("salio")}; en vuelo sobre México, ${n("vuelo")}; en tierra, ${n("tierra")}. Los que vuelan sobre México pueden ir al extranjero, venir de fuera o hacer un vuelo nacional.`;
+  if(age>30||!v.aviones.length)return $("vlist").replaceChildren();
+  const t=h("table"),hd=h("tr");hd.append(...["Estado","Aerolínea y vuelo","Avión","Sale de","Va a","Posición"].map(x=>h("th",x)),h("th","Máx. t","n"));t.append(hd);
+  for(const a of v.aviones){
+    const tr=h("tr"),[name,c]=PHASE[a.estado],st=h("td"),al=h("td",a.aerolinea),sm=h("small"),l=h("a",a.vuelo||a.hex),pl=h("td",a.modelo||"Sin dato"),pos=h("td");
+    st.append(h("span",name,c));if(a.salida_utc)st.append(h("small",`Despegó ${when(a.salida_utc)}`));
+    l.href=`https://globe.adsb.lol/?icao=${encodeURIComponent(a.hex)}`;l.target="_blank";l.rel="noopener";l.title="Ver el avión en adsb.lol";sm.append(l);al.append(sm);if(a.matricula)pl.append(h("small",a.matricula));
+    const way=a.ruta.map(spot).join(" → "),from=h("td",a.origen?spot(a.origen):a.aeropuerto?spot(a.aeropuerto):"—"),to=h("td",a.destino?spot(a.destino):"—");
+    if(way)to.append(h("small",`Ruta habitual: ${way}`));
+    pos.append(a.estado==="tierra"?"En tierra":`${a.pies==null?"Altitud sin dato":num(a.pies*.3048,0)+" m"}${a.nudos?` · ${num(a.nudos*1.852,0)} km/h`:""}`,h("small",`Visto ${when(a.visto*1e3)}`));
+    tr.append(st,al,pl,from,to,pos,h("td",a.toneladas?num(a.toneladas,0):"sin dato",a.toneladas?"n":"n unk"));t.append(tr);
+  }
+  $("vlist").replaceChildren(t);
 }
 // Routes out of Mexico on days checked in full: cargo planes and passenger planes side by side, never as one figure
 let P;
@@ -349,7 +375,7 @@ async function load(){
     totals();status();routes();table();
   }catch{if(!D)$("when").textContent="No se pudieron leer los datos. Revisa la conexión a internet."}
 }
-change("globo");load();setInterval(load,5*60e3);
+change("globo");load();setInterval(load,5*60e3);live_now();setInterval(live_now,60e3);
 </script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 # Aviones de carga
 
 Cargo planes that leave Mexico for another country: how much each aircraft model can hold and where it lands.
-GitHub runs the checker about every 20 minutes. The map is at https://turris2121.github.io/IE.T./aviones.html
+GitHub runs the checker every 5 minutes, without stopping: each run lasts about 5 and a half hours and starts the next one. The map is at https://turris2121.github.io/IE.T./aviones.html
 
 This is a personal, non-commercial project. It is not an official count.
 
@@ -37,7 +37,8 @@ This finds flights missed because of timing. It cannot find planes that no adsb.
 - `flights.py`: the checker. Python 3.11 or newer, no other packages. Run: `python3 flights.py data`
 - `archive.py`: the full-day check
 - `config/`: airlines, freighter capacities (with sources) and airports
-- `ops/run.sh`, `../.github/workflows/aviones-*.yml`: the automatic run
+- `ops/vivo.sh`: the live loop; `ops/run.sh`: adds a full day; `ops/guardar.sh`: saves in the `aviones-datos` branch; `../.github/workflows/aviones-*.yml`
+- To stop it: Actions > Aviones en vivo > Disable workflow, and cancel the run in progress
 - Branch [`aviones-datos`](../../tree/aviones-datos): `departures.csv` (one row per flight), `aviones.json` (for the map), `sin_clasificar.csv`
   (airlines to review) and `state.json`. One commit per day.
 - Tests: `python3 -m unittest discover tests`

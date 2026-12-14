@@ -5,7 +5,7 @@ Live page: https://turris2121.github.io/IE.T./
 - Map of the 61 crossings, with camera links for trucks going to the US and to Mexico. Cameras marked "por confirmar" or "?" have not been checked yet.
 - The same map has the 10 crossings with Guatemala and Belize (S1 to S10). Only a strip along each border is drawn. The trade values there are for 2025 and all transport; no monthly truck count was found for that border.
 - "Trenes": trains entering the US at the 8 rail crossings, per month. The page reads them from BTS when it opens; `trenes.json` is a saved copy in case BTS does not answer.
-- "Aviones de carga": cargo planes leaving Mexico, checked about every 20 minutes by [aviones/](aviones/). The flight list is in the branch [`aviones-datos`](../../tree/aviones-datos).
+- "Aviones de carga": cargo planes leaving Mexico, checked every 5 minutes by [aviones/](aviones/). The flight list is in the branch [`aviones-datos`](../../tree/aviones-datos).
 - "Barcos de carga": what leaves and enters Mexico by sea, updated once a day by [barcos/](barcos/). The data is in the branch [`barcos-datos`](../../tree/barcos-datos).
 - [LISTA.md](LISTA.md): the list of crossings with links. [cruces.pdf](cruces.pdf): printable map (older, full map; trucks to the US only).
 
