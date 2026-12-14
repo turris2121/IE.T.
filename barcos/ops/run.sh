@@ -12,6 +12,7 @@ if [[ -n "$(git -c "$auth" ls-remote --heads "$url" barcos-datos)" ]]; then
   git -c "$auth" clone --quiet --depth 2 --branch barcos-datos "$url" "$out"
 else
   git init --quiet --initial-branch barcos-datos "$out"
+  git -C "$out" remote add origin "$url"
 fi
 status=0
 for source in oficial portwatch boats; do
@@ -28,5 +29,5 @@ if [[ "$(git log -1 --format=%s 2>/dev/null)" == "$today" ]]; then
 else
   git commit --quiet -m "$today"
 fi
-git -c "$auth" push --quiet --force-with-lease "$url" barcos-datos
+git -c "$auth" push --quiet --force-with-lease origin barcos-datos
 exit $status   # the run is marked as failed if any source failed
