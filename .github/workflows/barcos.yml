@@ -1,0 +1,29 @@
+# Sea trade of Mexican ports: official figures, IMF PortWatch and port schedules, saved in the "barcos-datos" branch.
+name: Barcos
+on:
+  schedule:
+    - cron: "40 22 * * *"   # 16:40 in central Mexico; GitHub may start late
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["barcos/*.py", "barcos/config/**", "barcos/ops/run.sh", ".github/workflows/barcos.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: barcos
+  cancel-in-progress: false
+jobs:
+  revisar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Get the code
+        run: git clone --quiet --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" .
+      - name: Install the PDF reader (pinned by hash)
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet --require-hashes --only-binary :all: --no-deps -r barcos/config/boats-requirements.txt
+      - name: Read the sources and save
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: barcos/ops/run.sh "$RUNNER_TEMP/venv/bin/python"

@@ -1,0 +1,24 @@
+productos,operacion,usd,por,anio,codigos_hs,nota
+Fluorita,carga,497.0,t,2025,252921 252922,
+Combustoleo pesado,carga,437.0,t,2025,271019,código que mezcla combustóleo y otros petrolíferos no ligeros
+Cemento gris,carga,77.0,t,2025,252329,
+Silicomanganeso,carga,987.0,t,2025,720230,
+Automoviles,carga,22900.0,vehículo,2025,8703,por vehículo
+Automoviles,descarga,15200.0,vehículo,2025,8703,por vehículo
+Maiz amarillo,descarga,229.0,t,2025,100590,
+Monomero de estireno,descarga,1074.0,t,2025,290250,
+M.t.b.e.,descarga,810.0,t,2025,290919,"código de éteres, en su mayoría MTBE"
+Propileno,descarga,933.0,t,2025,290122,
+Mono etil glicol|Meg|Ethylene glycol,descarga,477.0,t,2025,290531,
+Petcoke,descarga,95.0,t,2025,271311,sin calcinar
+Chatarra,descarga,349.0,t,2025,720449,
+Metanol,descarga,432.0,t,2025,290511,
+Acetona,descarga,916.0,t,2025,291411,
+Xileno,descarga,829.0,t,2025,290244,mezcla de xilenos
+Tolueno,descarga,872.0,t,2025,290230,
+Acrilonitrilo,descarga,1306.0,t,2025,292610,
+Etileno,descarga,844.0,t,2025,290121,
+Acido acetico,descarga,506.0,t,2025,291521,
+Asfalto,descarga,458.0,t,2025,271320,
+Alcohol isopropilico|Alcohol isopropilico (ipa),descarga,1162.0,t,2025,290512,incluye alcohol propílico
+Turbosina|Diesel,descarga,647.0,t,2025,271019,"código que mezcla diésel, turbosina y otros"

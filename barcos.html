@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carga que sale y entra de México por mar</title>
+<style>
+:root{--ok:#0a8a2a;--new:#0a66d8;--ink:#111;--soft:#555}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:14px/1.4 "Helvetica Neue",Arial,sans-serif}
+.menu{display:flex;gap:6px;margin:14px 14px -4px}.menu a{padding:6px 14px;border:2px solid #111;color:#111;text-decoration:none;font-weight:600;font-size:13px}.menu a[aria-current]{background:#111;color:#fff}
+.sheet{margin:14px;border:2px solid #111;padding:16px}
+h1{font-size:22px;font-weight:500;margin:0 0 2px}
+.by{margin:0 0 12px;color:var(--soft);font-size:13px}
+.warn{margin:0 0 14px;padding:9px 11px;background:#fff6d6;border:1px solid #b88a00}
+.totals{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 14px}
+.box{border:1px solid #333;padding:10px 12px}.box h2{font-size:13px;margin:0 0 4px}.box b{font-size:24px;font-variant-numeric:tabular-nums}.box p{margin:0}
+.box small{color:var(--soft)}
+.tools{display:flex;gap:8px 16px;flex-wrap:wrap;padding:8px 10px;background:#eef6ef;margin:0 0 10px}
+.tools label{display:flex;gap:6px;align-items:center}select{font:inherit;max-width:230px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.3}
+th{background:#f0f0f0;text-align:left;white-space:nowrap}th,td{border:1px solid #333;padding:5px 7px;vertical-align:top}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.w{white-space:nowrap}
+td small{display:block;color:var(--soft)}
+.ok{color:var(--ok);font-weight:600}.usual{color:var(--new);font-weight:600}.unk{color:var(--soft)}.rev{color:#9a5b00;font-weight:600}.check{margin:6px 0 0;padding:0;list-style:none;font-size:13px}
+.notes{margin:14px 0 0;padding:0 0 0 18px;color:var(--soft);font-size:13px}.notes li{margin:3px 0}
+a{color:#0a4fb8}:focus-visible{outline:2px solid var(--new);outline-offset:1px}
+.mapbox{display:grid;grid-template-columns:minmax(0,1fr) 400px;border:1px solid #333;margin:0 0 14px}
+.map{min-width:0;border-right:1px solid #333}
+.maphead{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;padding:8px 10px;border-bottom:1px solid #333}
+.maphead button{font:inherit;font-weight:600;padding:4px 12px;border:1px solid #111;background:#fff;color:#111;cursor:pointer}.maphead button[aria-pressed=true]{background:#111;color:#fff}
+.maphead p{margin:0;color:var(--soft);font-size:13px}
+[hidden]{display:none!important}.globe{position:relative}.globe canvas{display:block;width:100%;height:clamp(340px,52vw,640px);touch-action:none;cursor:grab}
+.globe button{font:inherit;font-weight:600;padding:4px 11px;border:1px solid #111;background:#fff;color:#111;cursor:pointer}.turn{position:absolute;right:10px;top:10px;display:flex;gap:5px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:9px 10px;border-top:1px solid #333;font-size:13px;min-height:40px}.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:50%;background:#666}.legend .sale{background:var(--ok)}.legend .llega{background:var(--new)}.legend b{width:30px;border-top:2px solid #333}.legend .ruta{border-top-style:dashed}
+.side{padding:10px;min-width:0;max-height:640px;overflow:auto}.side table{margin:0 0 12px}.side th{white-space:normal}
+tr.hot td{background:#fff3b0}td button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}td button:hover{text-decoration:underline}
+@media(max-width:1200px){.mapbox{grid-template-columns:1fr}.map{border-right:0;border-bottom:1px solid #333}.side{max-height:none}}
+@media(max-width:800px){.sheet{margin:14px 0 0;border-width:2px 0}.totals{grid-template-columns:1fr}}
+@media print{.menu,.tools,.maphead button,.turn,.sel{display:none}}
+.views{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.views button{font:inherit;font-weight:600;padding:6px 14px;border:1px solid #111;background:#fff;color:#111;cursor:pointer}.views button[aria-pressed=true]{background:#111;color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:0 0 14px}.two h2{font-size:15px;margin:0 0 6px}.two section{border:1px solid #333;padding:10px 12px;min-width:0}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+
+.up{color:#0a7a26}.down{color:#b3261e}.up,.down{font-weight:600;white-space:nowrap}
+h2.part{font-size:18px;font-weight:500;margin:22px 0 4px}.lead{margin:0 0 10px;color:var(--soft);font-size:13px;max-width:900px}
+.est{border-style:dashed}.tag{display:inline-block;font-size:12px;font-weight:600;border:1px solid #b88a00;background:#fff6d6;padding:0 6px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.share{position:relative}.share i{position:absolute;left:0;bottom:0;height:3px;background:#0a66d8}
+.hist{display:flex;align-items:flex-end;gap:1px;height:170px;border-bottom:1px solid #333;margin-top:20px;position:relative}
+.hist div{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;cursor:default}.hist div::before{content:"";display:block;width:100%;height:var(--v);background:#0a66d8;border-radius:2px 2px 0 0}.hist div:hover::before,.hist div:focus-visible::before{background:#083f86}
+.yrs{display:flex;font-size:12px;color:var(--soft)}.yrs span{min-width:0;border-left:1px solid #999;padding-left:3px;overflow:hidden}
+.tip{margin:6px 0 0;min-height:20px;font-variant-numeric:tabular-nums}details{margin:0 0 14px;border:1px solid #333;padding:8px 12px}summary{cursor:pointer;font-weight:600}details p{margin:8px 0}
+@media(max-width:1000px){.totals{grid-template-columns:1fr 1fr}}@media(max-width:560px){.totals{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="menu" aria-label="Secciones"><a href="index.html">Cruces</a><a href="aviones.html">Aviones de carga</a><a href="barcos.html" aria-current="page">Barcos de carga</a></nav>
+<main class="sheet">
+  <h1>Carga que sale y entra de México por mar</h1>
+  <p class="by" id="when">Cargando…</p>
+  <p class="warn" id="warn" hidden></p>
+  <div class="views" id="views" role="group" aria-label="Sentido de la carga"><button type="button" data-v="exportacion">Salen: exportación</button><button type="button" data-v="importacion">Entran: importación</button></div>
+  <div class="totals" id="totals"></div>
+  <div class="two">
+    <section><h2><span id="desth"></span><span class="tag">Estimación</span></h2><div class="scroll" id="dest"></div><p class="lead" id="destnote"></p></section>
+    <section><h2 id="kindh">Tipo de carga, cifras oficiales</h2><div class="scroll" id="kinds"></div>
+      <h2 style="margin-top:16px">Toneladas por mes <select id="serie" aria-label="Qué contar"><option value="all">todos los barcos</option><option value="dry">sin buques tanque</option></select><span class="tag">Señal, no nivel</span></h2><div id="hist"></div></section>
+  </div>
+  <div class="mapbox">
+    <div class="map">
+      <div class="maphead"><p id="mapnote"></p></div>
+      <div class="globe"><canvas id="ball" tabindex="0" role="img" aria-label="Globo con los puertos mexicanos y sus puertos habituales en otros países. Flechas para girar, más y menos para acercar. Las listas tienen los mismos datos."></canvas>
+        <div class="turn"><button type="button" id="in" aria-label="Acercar">+</button><button type="button" id="out" aria-label="Alejar">−</button><button type="button" id="home">Centrar en México</button></div></div>
+      <p class="legend"><span><i class="sale"></i>Puerto mexicano</span><span><i class="llega"></i>Puerto extranjero</span><span><b></b>Ruta habitual (2019-2024)</span></p>
+    </div>
+    <div class="side" id="side"></div>
+  </div>
+  <details><summary>¿Qué tan confiable es la señal de satélite en cada puerto?</summary><p id="relnote"></p><div class="scroll" id="rel"></div></details>
+
+  <h2 class="part">Barcos en Altamira, Tuxpan y Tampico</h2>
+  <p class="lead" id="shipnote"></p>
+  <div class="tools">
+    <label>Periodo <select id="days"><option value="30">Últimos 30 días y próximos</option><option value="90">Últimos 90 días y próximos</option><option value="9999">Todo el registro</option></select></label>
+    <label>Puerto <select id="puerto"></select></label>
+    <label>Producto <select id="producto"></select></label>
+  </div>
+  <p id="count" aria-live="polite"></p>
+  <div class="scroll"><table>
+    <thead><tr><th>Fecha</th><th>Puerto</th><th>Barco</th><th>Carga</th><th class="n">Cantidad</th><th class="n">Valor estimado (US$)</th><th id="otherh"></th><th>Estado</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <ul class="notes">
+    <li><b>No es en vivo.</b> Las cifras oficiales salen unas seis semanas después, la señal de satélite va unos diez días atrás y los puertos publican su programa cada varios días. La página busca datos nuevos cada día.</li>
+    <li><b>El volumen no es dinero.</b> Una tonelada de sal y una de autos valen muy distinto. Además, por mar va solo una parte de las exportaciones: cerca de 14 % del valor en 2025, contra 68 % por carretera, según la OACI.</li>
+    <li><b>Moneda:</b> es la del país de destino. Gran parte del comercio de México se cobra en dólares aunque vaya a otro país, así que esta tabla no muestra en qué moneda se pagó ni predice el tipo de cambio.</li>
+    <li><b>Destino:</b> las rutas habituales llegan al siguiente puerto, no al destino final. Muchos contenedores cambian de barco en el camino, por ejemplo en Panamá.</li>
+    <li><b>Valor estimado:</b> cantidad × precio medio de ese producto en el comercio de México en 2025. El petróleo y sus derivados cambian mucho de precio. «Sin estimar» significa que el producto no tiene un precio claro; nunca es cero. Los contenedores no tienen valor porque su contenido no se publica.</li>
+    <li><b>Programas de los puertos:</b> son planes, no cifras de aduana. Tuxpan no dice si la carga entra o sale. «Sin confirmar» es un plan que el puerto no volvió a mostrar.</li>
+    <li>Fuentes: <a href="https://www.gob.mx/asuntosmaritimosyportuarios/es/acciones-y-programas/direccion-general-de-puertos-345903" target="_blank" rel="noopener">SEMAR, Dirección General de Puertos</a> (cifras oficiales). Source: International Monetary Fund, PortWatch, <a href="https://portwatch.imf.org/" target="_blank" rel="noopener">portwatch.imf.org</a> (señal mensual y rutas; sumas y porcentajes calculados aquí). Source: UN Comtrade (precios medios calculados aquí). Programas de <a href="https://www.puertoaltamira.com.mx/programacion-de-buques/" target="_blank" rel="noopener">Altamira</a>, <a href="https://puertotuxpan.com.mx/programacion-de-buques/" target="_blank" rel="noopener">Tuxpan</a> y <a href="https://puertodetampico.com.mx/hoja-de-programacion/" target="_blank" rel="noopener">Tampico</a>. Esta página no es oficial ni de esas instituciones.</li>
+  </ul>
+</main>
+<script src="mundo.js"></script>
+<script src="globo.js"></script>
+<script>
+const DATA="https://raw.githubusercontent.com/turris2121/IE.T./barcos-datos/";
+const $=id=>document.getElementById(id),DAY=864e5,TZ="America/Mexico_City";
+const h=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const num=(v,d=0)=>Number(v).toLocaleString("es-MX",{maximumFractionDigits:d});
+const mill=v=>(v/1e6).toLocaleString("es-MX",{minimumFractionDigits:1,maximumFractionDigits:1})+" millones de t";
+const ton=v=>v>=1e6?(v/1e6).toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2})+" M":v>=1e3?num(v/1e3)+" mil":num(v);
+const time=s=>Date.parse(s+"-06:00");
+const fmt=(s,o)=>new Date(s).toLocaleString("es-MX",{timeZone:TZ,...o});
+const day=s=>fmt(time(s),{day:"numeric",month:"short",year:"numeric"}),full=s=>fmt(time(s),{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false});
+const plain=s=>fmt(s+"T18:00:00Z",{day:"numeric",month:"short",year:"numeric"}),monthName=(s,o={month:"long",year:"numeric"})=>fmt(s+"-15T18:00:00Z",o);
+const regions=new Intl.DisplayNames("es",{type:"region"}),money=new Intl.DisplayNames("es",{type:"currency"});
+const title=s=>s.toLowerCase().replace(/(^|[ -])\p{L}/gu,m=>m.toUpperCase());
+const KINDS={contenedores:"Contenedores",mineral:"Minerales a granel",petroleo:"Petróleo y derivados",general:"Carga general",otros_fluidos:"Otros fluidos",agricola:"Granos y agrícola"};
+const STATE={"salió":["Salió","ok"],"en puerto":["En puerto","ok"],"fondeado":["Fondeado, espera muelle","usual"],"programado":["Programado","usual"],"sin confirmar":["Sin confirmar","rev"]};
+let O,P,S,view="exportacion";
+const exp=()=>view==="exportacion",idx=()=>exp()?0:1;
+// Change in percent, with an arrow so it does not depend on colour
+function change(a,b,none="sin comparación"){if(!b)return h("span",none,"unk");const c=100*(a/b-1);return h("span",`${c>=0?"▲ +":"▼ −"}${num(Math.abs(c),1)} %`,c>=0?"up":"down")}
+const table=(heads,cls)=>{const t=h("table"),r=h("tr");heads.forEach(([x,c])=>r.append(h("th",x,c)));t.append(r);return t};
+const tr=(t,...cells)=>{const r=h("tr");for(const c of cells)r.append(c instanceof Node?c:h("td",...[].concat(c)));t.append(r);return r};
+const td=(node,c)=>{const d=h("td",null,c);d.append(node);return d};
+const portName=p=>P?.puertos?.[p]?.[0]||title(p.split(",")[0]);
+
+function official(){ // {port: [this year, last year]} and totals by kind
+  const y=+O.hasta.slice(0,4),ports={},kinds={};let a=0,b=0;
+  for(const r of O.filas)if(r.flujo===view){const i=r.anio===y?0:1;(ports[r.puerto]??=[0,0])[i]+=r.total;i?b+=r.total:a+=r.total;for(const k in KINDS)(kinds[k]??=[0,0])[i]+=r[k]}
+  return{y,ports,kinds,a,b};
+}
+function status(){
+  const t=[],w=[];
+  if(O?.hasta)t.push(`cifras oficiales hasta ${monthName(O.hasta)}`);
+  if(P?.ventana?.hasta)t.push(`señal de satélite hasta el ${plain(P.ventana.hasta)}`);
+  if(S)t.push(`programas de puertos revisados el ${full(S.actualizado)}`);
+  $("when").textContent=t.length?(t.join(" · ")+".").replace(/^./,c=>c.toUpperCase()):"No se pudieron leer los datos. Revisa la conexión a internet.";
+  if(!O)w.push("No se pudieron leer las cifras oficiales.");else if(O.problema)w.push("La última búsqueda de cifras oficiales falló; se muestran las anteriores.");
+  if(!P)w.push("No se pudo leer la señal de satélite.");else if(P.problema)w.push("La última lectura de la señal de satélite falló; se muestra la anterior.");
+  if(!S)w.push("No se pudieron leer los programas de los puertos.");else{
+    for(const [p,f] of Object.entries(S.fuentes))if(f.problema)w.push(`No se pudo leer el programa de ${title(p)}; se muestran sus datos anteriores.`);
+    const off=Math.floor((Date.now()-time(S.actualizado))/DAY);if(off>2)w.push(`La página no recibe datos nuevos desde hace ${off} días.`)}
+  $("warn").textContent=w.join(" ");$("warn").hidden=!w.length;
+}
+function box(name,big,diff,small,est){const b=h("div",null,"box"+(est?" est":""));const p=h("p");p.append(h("b",big));b.append(h("h2",name),p);if(diff){const q=h("p");q.append(diff," contra un año antes");b.append(q)}b.append(h("small",small));return b}
+function totals(o){
+  const out=[];
+  if(o){const oil=o.kinds.petroleo,per=`Oficial, enero a ${monthName(O.hasta)}`;
+    out.push(box(exp()?"Sale hacia otros países":"Entra de otros países",mill(o.a),change(o.a,o.b),per),box("Sin petróleo ni derivados",mill(o.a-oil[0]),change(o.a-oil[0],o.b-oil[1]),per),box("Petróleo y derivados",mill(oil[0]),change(...oil),per))}
+  if(P?.ventana?.puertos){let a=0,b=0;for(const v of Object.values(P.ventana.puertos)){a+=v.ahora?.[idx()]||0;b+=v.antes?.[idx()]||0}
+    const d=h("span");d.append(change(a,b));out.push(box("Señal de los últimos 30 días",mill(a),d,`Estimación por satélite, ${plain(P.ventana.desde)} a ${plain(P.ventana.hasta)}. Incluye carga entre puertos mexicanos y le falta parte del petróleo: sirve para ver el cambio, no el nivel.`,true))}
+  $("totals").replaceChildren(...out);
+}
+// Official tonnes of each port, shared out by its usual foreign ports
+function routes(o){
+  const R=P?.rutas?.[view],land={},place={},lines=[];let unknown=0;
+  if(!R||!o)return null;
+  for(const [p,[t]] of Object.entries(o.ports)){if(!t)continue;const r=R[P.puertos[p]?.[1]];if(!r||!r.a.length){unknown+=t;continue}
+    for(const [id,s] of r.a){const c=P.rutas.lugares[id][1];land[c]=(land[c]||0)+s*t;place[id]=(place[id]||0)+s*t;lines.push([p,id,s*t])}}
+  return{land,place,lines,unknown};
+}
+function destinations(o,r){
+  $("desth").textContent=exp()?"¿A qué países va?":"¿De qué países viene?";
+  if(!r)return $("dest").replaceChildren(h("p","Faltan datos para esta estimación."));
+  const t=table([["País"],["Su moneda"],["Toneladas","n"],["Parte","n"]]),list=Object.entries(r.land).sort((a,b)=>b[1]-a[1]),top=list.slice(0,12),rest=list.slice(12).reduce((s,x)=>s+x[1],0);
+  const line=(a,b,v,c)=>{const part=h("td",num(100*v/o.a,1)+" %","n share"),i=h("i");i.style.width=100*v/o.a+"%";part.append(i);tr(t,[a,c],[b,c],[ton(v),"n"],part)};
+  for(const [c,v] of top){const [iso,cur]=P.paises[c]||[];const m=cur?`${money.of(cur)} (${cur})`:"Sin dato";line(iso?regions.of(iso):c,m.replace(/^./,x=>x.toUpperCase()),v)}
+  if(rest)line(`Otros ${list.length-12} países`,"Varias",rest,"unk");
+  if(r.unknown)line("Por conocer","Sin dato",r.unknown,"unk");
+  $("dest").replaceChildren(t);
+  $("destnote").textContent=`Toneladas oficiales de cada puerto (enero a ${monthName(O.hasta)}) repartidas según las rutas habituales de sus barcos entre 2019 y 2024. No es un registro de a dónde fue la carga este año. «Por conocer»: puertos sin rutas en esa fuente${exp()?", sobre todo el petróleo de Cayo Arcas y la sal de Isla de Cedros":""}.`;
+}
+function kinds(o){
+  if(!o)return $("kinds").replaceChildren(h("p","Sin cifras oficiales."));
+  $("kindh").textContent=`Tipo de carga, cifras oficiales, enero a ${monthName(O.hasta,{month:"long"})}`;
+  const t=table([["Carga"],[String(o.y-1),"n"],[String(o.y),"n"],["Cambio","n"]]);
+  for(const [k,[a,b]] of Object.entries(o.kinds).sort((x,y)=>y[1][0]-x[1][0]))tr(t,[KINDS[k]],[ton(b),"n"],[ton(a),"n"],td(change(a,b),"n"));
+  $("kinds").replaceChildren(t);
+}
+function history(){
+  const m=Object.entries(P?.meses||{});if(!m.length)return $("hist").replaceChildren(h("p","Sin datos."));
+  const dry=$("serie").value==="dry",val=v=>v[idx()]-(dry?v[idx()+2]:0),max=Math.max(...m.map(([,v])=>val(v))),by=Object.fromEntries(m);
+  const bars=h("div",null,"hist"),tip=h("p",null,"tip"),yrs=h("div",null,"yrs"),n={};
+  const tell=k=>{const prev=by[+k.slice(0,4)-1+k.slice(4)];tip.replaceChildren(`${monthName(k).replace(/^./,c=>c.toUpperCase())}: ${mill(val(by[k]))} `);if(prev)tip.append(change(val(by[k]),val(prev))," contra un año antes")};
+  for(const [k,v] of m){const b=h("div");b.style.setProperty("--v",100*val(v)/max+"%");b.tabIndex=k===m.at(-1)[0]?0:-1;b.setAttribute("role","img");b.setAttribute("aria-label",`${monthName(k)}: ${mill(val(v))}`);b.onmouseenter=b.onfocus=b.onclick=()=>tell(k);
+    b.onkeydown=e=>{const s=e.key==="ArrowLeft"?b.previousSibling:e.key==="ArrowRight"?b.nextSibling:null;if(s){e.preventDefault();s.focus()}};bars.append(b);n[k.slice(0,4)]=(n[k.slice(0,4)]||0)+1}
+  for(const [y,c] of Object.entries(n)){const s=h("span",y);s.style.flex=c;yrs.append(s)}
+  tell(m.at(-1)[0]);$("hist").replaceChildren(bars,yrs,tip);
+}
+const slug=s=>s.replace(/[ ,.]+/g,"_");
+function map(o,r){
+  const pts=[],ways={},M={};
+  if(o)for(const [p,[t]] of Object.entries(o.ports)){const q=P?.puertos?.[p];if(t&&q)pts.push(M[p]={c:slug(p),kind:"sale",name:q[0],t,n:t/5e5,a:{lat:q[2],lon:q[3],iata:q[0]}})}
+  if(r){const lines=r.lines.filter(l=>M[l[0]]).sort((a,b)=>b[2]-a[2]).slice(0,30),F={};
+    for(const [p,id,t] of lines){const [name,c,lat,lon]=P.rutas.lugares[id];F[id]??={c:id,kind:"llega",name,land:c,t:0,n:0,a:{lat,lon,iata:name}};F[id].t+=t;F[id].n=F[id].t/5e5;
+      ways[exp()?`${M[p].c} ${id}`:`${id} ${M[p].c}`]={n:t/4e5,seen:true}}
+    pts.push(...Object.values(F))}
+  pts.sort((a,b)=>b.t-a.t).forEach((p,i)=>p.num=i+1);globe.set(pts,ways);
+  $("mapnote").textContent="Arrastra para girar. Las 30 rutas habituales con más toneladas estimadas. Los barquitos y las líneas son un dibujo: no muestran barcos reales ni su camino.";
+  const t=table([["Puerto mexicano"],[`Oficial ${o?.y??""}`,"n"],["Cambio","n"]]);
+  if(o)for(const [p,[a,b]] of Object.entries(o.ports).sort((x,y)=>y[1][0]-x[1][0])){if(!a&&!b)continue;const d=h("td");if(M[p]){const x=h("button",portName(p));x.type="button";x.onclick=()=>globe.go(M[p]);d.append(x)}else d.textContent=portName(p);tr(t,d,[ton(a),"n"],td(change(a,b,"nuevo"),"n"))}
+  $("side").replaceChildren(t);
+}
+function reliability(o){
+  const C=P?.comparacion;if(!o||!C||C.hasta!==O.hasta){$("relnote").textContent="La comparación estará lista con la próxima actualización.";return $("rel").replaceChildren()}
+  $("relnote").textContent=`Toneladas de enero a ${monthName(C.hasta)} según cada fuente. La señal de satélite incluye carga entre puertos mexicanos. Donde la diferencia es grande, no la uses para ese puerto.`;
+  const t=table([["Puerto"],["Oficial, otros países","n"],["Satélite","n"],["Satélite ÷ oficial","n"],["Lectura"]]);
+  for(const [p,[a]] of Object.entries(o.ports).sort((x,y)=>y[1][0]-x[1][0])){if(a<1e5)continue;const v=C.puertos[P.puertos[p]?.[1]]?.[idx()];
+    if(v==null){tr(t,[portName(p)],[ton(a),"n"],["—","n"],["—","n"],["No lo cubre","unk"]);continue}
+    const q=v/a,good=q>=.75&&q<=1.33;tr(t,[portName(p)],[ton(a),"n"],[ton(v),"n"],[num(q,2)+"×","n"],[good?"Se parece":q>1.33?"Muy alta":"Muy baja",good?"ok":"rev"])}
+  $("rel").replaceChildren(t);
+}
+// ---------- ships of the three ports ----------
+const op=()=>exp()?"carga":"descarga",inView=r=>r.cantidad!==""&&(r.operacion===op()||r.operacion==="");
+function options(){
+  const rows=S.filas.filter(inView);
+  for(const [k,name] of [["puerto",title],["producto",x=>x||"Sin dato"]]){
+    const s=$(k),old=s.options.length?s.value:"*",o=h("option","Todos");o.value="*";
+    s.replaceChildren(o,...[...new Set(rows.map(r=>r[k]))].sort((a,b)=>name(a).localeCompare(name(b),"es")).map(v=>{const e=h("option",name(v));e.value=v;return e}));
+    s.value=[...s.options].some(e=>e.value===old)?old:"*"}
+}
+function ships(){
+  if(!S)return;
+  $("otherh").textContent=exp()?"Siguiente puerto":"Viene de";
+  $("shipnote").textContent=`Lo que cada puerto planea ${exp()?"embarcar":"descargar"}. Son solo tres puertos y va aparte de las cifras de arriba, para no contar nada dos veces. Tuxpan aparece en las dos vistas porque no dice si la carga entra o sale. Último programa: ${Object.entries(S.fuentes).map(([p,f])=>`${title(p)} ${f.publicado?full(f.publicado):"sin dato"}`).join(", ")}.`;
+  const list=S.filas.filter(r=>inView(r)&&time(r.fecha)>Date.now()-$("days").value*DAY&&["puerto","producto"].every(k=>$(k).value==="*"||r[k]===$(k).value)).reverse();
+  const good=list.filter(r=>r.operacion&&r.estado!=="sin confirmar"&&!r.nota),sum=f=>good.reduce((s,r)=>s+f(r),0),u=x=>sum(r=>r.unidad===x?r.cantidad:0),n=new Set(good.map(r=>r.puerto+r.buque+r.fecha)).size,v=sum(r=>+r.valor_usd||0),priced=good.filter(r=>r.valor_usd!=="").length;
+  $("count").textContent=`${num(n)} ${n===1?"barco":"barcos"} por ${exp()?"embarcar":"descargar"}: `+([["t","t"],["contenedores","contenedores"],["vehículos","vehículos"]].filter(([x])=>u(x)).map(([x,y])=>`${num(u(x))} ${y}`).join(" · ")||"sin cantidad")+`. Valor estimado de ${priced} de ${good.length} cargas: US$ ${num(v/1e6,1)} millones. No suma los planes sin confirmar ni Tuxpan.`;
+  if(!list.length){const c=h("td","No hay barcos con estos filtros.");c.colSpan=8;const r=h("tr");r.append(c);return $("rows").replaceChildren(r)}
+  $("rows").replaceChildren(...list.map(r=>{
+    const x=h("tr"),cell=(a,small,c)=>{const d=h("td",a,c);if(small)d.append(h("small",small));x.append(d);return d},[w,c]=exp()?[r.destino,r.destino_pais]:[r.procedencia,r.procedencia_pais];
+    cell(day(r.fecha),null,"w");cell(title(r.puerto));cell(r.buque,r.bandera&&title(r.bandera));cell(r.producto||"Sin dato",r.operacion?null:"no dice si entra o sale");
+    cell(`${num(r.cantidad,1)} ${r.unidad}`,r.nota||(r.unidad?null:"unidad sin confirmar"),"n");
+    if(r.valor_usd!==""&&!r.nota)cell(`${num(r.valor_usd/1e6,1)} M`,null,"n");else cell("Sin estimar",null,"n unk");
+    cell(w||(c?regions.of(c):"Sin dato"),w?(c?regions.of(c):"país sin confirmar"):null,w||c?"":"unk");
+    const [t,k]=STATE[r.estado]||[r.estado,"unk"],d=cell("",r.salida?full(r.salida):null);d.prepend(h("span",t,k));return x}));
+}
+function draw(){
+  for(const b of $("views").children)b.setAttribute("aria-pressed",b.dataset.v===view);
+  const o=O?.hasta?official():null,r=routes(o);
+  totals(o);destinations(o,r);kinds(o);history();map(o,r);reliability(o);if(S){options();ships()}
+}
+const globe=Globe($("ball"),{pick:a=>globe.go(a),hover:c=>globe.light(c),name:a=>`${a.name}: ${ton(a.t)} t${a.kind==="llega"?" (estimación)":""}`,icon:[[9,0],[5,-3],[-7,-3],[-8,0],[-7,3],[5,3]]});
+$("in").onclick=()=>globe.zoom(1.5);$("out").onclick=()=>globe.zoom(1/1.5);$("home").onclick=()=>globe.home();
+for(const b of $("views").children)b.onclick=()=>{view=b.dataset.v;draw()};
+for(const k of ["days","puerto","producto"])$(k).onchange=ships;$("serie").onchange=history;
+async function load(){
+  const get=async f=>{try{const r=await fetch(DATA+f,{cache:"no-store"});return r.ok?await r.json():null}catch{return null}};
+  const [o,p,s]=await Promise.all(["oficial.json","portwatch.json","barcos.json"].map(get));
+  O=o||O;P=p||P;S=s||S;status();draw();
+}
+globe.active(true);load();setInterval(load,60*60e3);
+</script>
+</body>
+</html>

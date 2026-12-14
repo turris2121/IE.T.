@@ -1,0 +1,15 @@
+# Runs the tests after every change to the code.
+name: Barcos, pruebas
+on:
+  push:
+    branches: [main]
+    paths: ["barcos/**", ".github/workflows/barcos-pruebas.yml"]
+permissions:
+  contents: read
+jobs:
+  pruebas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - run: git clone --quiet --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" .
+      - run: python3 -m unittest discover barcos/tests
