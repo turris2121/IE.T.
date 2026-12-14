@@ -26,8 +26,30 @@ td small{display:block;color:var(--soft)}
 .ok{color:var(--ok);font-weight:600}.usual{color:var(--new);font-weight:600}.unk{color:var(--soft)}
 .notes{margin:14px 0 0;padding:0 0 0 18px;color:var(--soft);font-size:13px}.notes li{margin:3px 0}
 a{color:#0a4fb8}:focus-visible{outline:2px solid var(--new);outline-offset:1px}
-@media(max-width:800px){.sheet{margin:14px 0 0;border-width:2px 0}.totals{grid-template-columns:1fr}}
-@media print{.menu,.tools{display:none}}
+.mapbox{display:grid;grid-template-columns:minmax(0,1fr) 400px;border:1px solid #333;margin:0 0 14px}
+.map{min-width:0;border-right:1px solid #333}.map svg{display:block;width:100%;height:auto}
+.maphead{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;padding:8px 10px;border-bottom:1px solid #333}
+.maphead button{font:inherit;font-weight:600;padding:4px 12px;border:1px solid #111;background:#fff;color:#111;cursor:pointer}.maphead button[aria-pressed=true]{background:#111;color:#fff}
+.maphead p{margin:0;color:var(--soft);font-size:13px}
+.land{fill:none;stroke:#222;stroke-width:.9;stroke-linejoin:round}.state{fill:none;stroke:#999;stroke-width:.7;stroke-dasharray:7 3 2 3}.mx{fill:#eef6ef;stroke:none}
+.halo{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.way{fill:none;stroke:#333;stroke-opacity:.65}.way.ruta{stroke-dasharray:7 5}.way.hot{stroke:#d00;stroke-opacity:1}
+.pt{cursor:pointer;outline:none}.pt line{stroke:#222;stroke-width:.8}.pt circle{fill:var(--ok);stroke:#fff;stroke-width:1.5}.pt .num{fill:#fff;font-weight:700;text-anchor:middle}.pt .code{font-size:12px;font-weight:700;text-anchor:middle;fill:#111}
+.pt.llega circle{fill:var(--new)}.pt.escala circle{fill:#666}.pt circle.spot{fill:#d00;stroke:none}
+.pt:hover .disc,.pt:focus-visible .disc,.pt.hot .disc{stroke:#111;stroke-width:3}
+.key{font-size:14px}
+[hidden]{display:none!important}.globe{position:relative}.globe canvas{display:block;width:100%;height:clamp(340px,52vw,640px);touch-action:none;cursor:grab}
+.globe button{font:inherit;font-weight:600;padding:4px 11px;border:1px solid #111;background:#fff;color:#111;cursor:pointer}.turn{position:absolute;right:10px;top:10px;display:flex;gap:5px}
+.sel{position:absolute;left:10px;bottom:52px;margin:0;padding:7px 10px;background:#fff;border:1px solid #111}.sel button{margin-left:8px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:9px 10px;border-top:1px solid #333;font-size:13px;min-height:40px}.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:50%;background:#666}.legend .sale{background:var(--ok)}.legend .llega{background:var(--new)}.legend b{width:30px;border-top:2px solid #333}.legend .ruta{border-top-style:dashed}
+.side{padding:10px;min-width:0;max-height:640px;overflow:auto}.side table{margin:0 0 12px}.side th{white-space:normal}
+tr.hot td{background:#fff3b0}td button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}td button:hover{text-decoration:underline}
+dialog{border:2px solid #111;padding:16px;width:min(760px,94vw);color:inherit}dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h2{margin:0 36px 2px 0;font-size:18px}dialog h3{margin:14px 0 4px;font-size:14px}dialog p{margin:4px 0}.x{position:absolute;right:10px;top:10px;font:22px/1 Arial;width:32px;height:32px;border:0;background:none;cursor:pointer}
+@media(max-width:1200px){.mapbox{grid-template-columns:1fr}.map{border-right:0;border-bottom:1px solid #333}.side{max-height:none}}
+@media(max-width:800px){.map .pane{overflow-x:auto}.map svg{width:900px}.sheet{margin:14px 0 0;border-width:2px 0}.totals{grid-template-columns:1fr}}
+@media print{.menu,.tools,.maphead button,.turn,.sel{display:none}}
 </style>
 </head>
 <body>
@@ -43,18 +65,33 @@ a{color:#0a4fb8}:focus-visible{outline:2px solid var(--new);outline-offset:1px}
     <label>Destino <select id="destino"></select></label>
     <label>Aerolínea <select id="aerolinea"></select></label>
   </div>
+  <div class="mapbox">
+    <div class="map">
+      <div class="maphead"><button type="button" data-view="globo" aria-pressed="true">Globo 3D</button><button type="button" data-view="norte" aria-pressed="false">Norteamérica</button><p id="mapnote" aria-live="polite"></p></div>
+      <div class="globe" id="globe"><canvas id="ball" tabindex="0" role="img" aria-label="Globo con los aeropuertos de salida y de llegada. Flechas para girar, más y menos para acercar. La lista de al lado tiene los mismos aeropuertos."></canvas>
+        <div class="turn"><button type="button" id="in" aria-label="Acercar">+</button><button type="button" id="out" aria-label="Alejar">−</button><button type="button" id="home">Centrar en México</button></div>
+        <p class="sel" id="sel" hidden></p>
+        <p class="legend"><span><i class="sale"></i>Sale de México</span><span><i class="llega"></i>Aeropuerto de llegada</span><span><i class="escala"></i>Solo escala</span><span><b></b>Aterrizaje visto</span><span><b class="ruta"></b>Ruta habitual, sin confirmar</span></p></div>
+      <div class="pane" hidden><svg id="map" role="group" aria-label="Mapa de aeropuertos de salida y de llegada"></svg></div>
+    </div>
+    <div class="side" id="side"></div>
+  </div>
   <p id="count" aria-live="polite"></p>
   <div class="scroll"><table>
-    <thead><tr><th>Salida</th><th>Aerolínea y vuelo</th><th>Avión</th><th>Origen</th><th>Siguiente parada</th><th>Destino final</th><th class="n">Máx. m³</th><th class="n">Máx. toneladas</th></tr></thead>
+    <thead><tr><th>Salida</th><th>Aerolínea y vuelo</th><th>Avión</th><th>Origen</th><th>Siguiente parada</th><th>Aeropuerto de llegada (destino final)</th><th class="n">Máx. m³</th><th class="n">Máx. toneladas</th></tr></thead>
     <tbody id="rows"></tbody>
   </table></div>
   <ul class="notes">
     <li>m³ y toneladas: lo máximo que cabe en ese modelo, no lo que lleva a bordo. «≈» = cifra aproximada de una guía de carga.</li>
     <li>Destino final: la última parada conocida del avión, no el destino de la mercancía. «Aterrizó» = se vio el aterrizaje. «Ruta habitual» = la que suele hacer ese vuelo; puede no ser la de hoy.</li>
+    <li>Globo y mapa: las líneas unen los aeropuertos; no son el camino que voló el avión. Los avioncitos del globo solo indican el sentido del vuelo, no dónde va el avión. Los números sirven para encontrar cada aeropuerto del mapa en la lista.</li>
     <li>No incluye la carga en vuelos de pasajeros ni los aviones que ningún receptor detectó. Hay pocos receptores en la península de Yucatán.</li>
-    <li>Horas del centro de México. Datos: <a href="https://www.adsb.lol" target="_blank" rel="noopener">adsb.lol</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>). Aeropuertos: OurAirports.</li>
+    <li>Horas del centro de México. Datos: <a href="https://www.adsb.lol" target="_blank" rel="noopener">adsb.lol</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>). Aeropuertos: OurAirports. Mapa: Natural Earth.</li>
   </ul>
 </main>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<script src="mundo.js"></script>
+<script src="globo.js"></script>
 <script>
 const $=id=>document.getElementById(id),TZ="America/Mexico_City",HOUR=3600e3;
 const h=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
@@ -63,6 +100,8 @@ const day=t=>new Date(t).toLocaleDateString("en-CA",{timeZone:TZ});
 const when=t=>new Date(t).toLocaleString("es-MX",{timeZone:TZ,day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false});
 let D;
 const place=c=>{const a=D.aeropuertos[c];return a?`${a.ciudad||a.nombre} (${a.iata||c})`:c};
+const country=c=>{try{return new Intl.DisplayNames("es",{type:"region"}).of(D.aeropuertos[c].pais)}catch{return ""}};
+const full=c=>D.aeropuertos[c]?`${D.aeropuertos[c].nombre}, ${country(c)}`:null;
 const within=(r,n)=>day(r.salida_utc)>=day(Date.now()-(n-1)*24*HOUR);
 
 function totals(){
@@ -80,7 +119,10 @@ function status(){
   let off=0;for(let i=1;i<t.length;i++)if(t[i]-t[i-1]>HOUR)off+=t[i]-t[i-1];
   $("when").textContent=`Última consulta: ${when(last)}. Registro desde ${when(seen[0]||last)}.`;
   const w=["Datos incompletos: todavía no se ha comparado un día entero con otra fuente, así que pueden faltar vuelos."];
-  if(age>1)w.push(`No hay consultas desde hace ${num(age)} horas; revisa que la Mac esté encendida.`);
+  // The online page is a copy that does not update by itself
+  const local=["127.0.0.1","localhost"].includes(location.hostname);
+  if(!local)w.unshift(`Copia pública: datos hasta ${when(last)}.`);
+  else if(age>1)w.push(`No hay consultas desde hace ${num(age)} horas; revisa que la Mac esté encendida.`);
   else if(off)w.push(`En las últimas 24 horas hubo ${num(off/HOUR)} horas sin consultas.`);
   $("warn").textContent=w.join(" ");$("warn").hidden=false;
 }
@@ -96,6 +138,7 @@ function table(){
   const f=["origen","destino","aerolinea"].map(k=>[k,$(k).value]);
   const list=D.salidas.filter(r=>within(r,+$("days").value)&&f.every(([k,v])=>v==="*"||r[k]===v)).reverse();
   const maybe=list.filter(r=>r.destino_estado==="por ver").length,n=list.length-maybe;
+  draw(list);
   $("count").textContent=`${n} ${n===1?"salida":"salidas"}`+(maybe?` y ${maybe} por ver (${maybe===1?"puede ser un vuelo nacional; no se cuenta":"pueden ser vuelos nacionales; no se cuentan"})`:"");
   if(!list.length){const c=h("td","No hay salidas registradas con estos filtros.");c.colSpan=8;const r=h("tr");r.append(c);return $("rows").replaceChildren(r)}
   $("rows").replaceChildren(...list.map(r=>{
@@ -104,15 +147,137 @@ function table(){
     const a=cell(r.aerolinea),s=h("small"),l=h("a",r.vuelo);
     l.href=`https://globe.adsb.lol/?icao=${encodeURIComponent(r.hex)}`;l.target="_blank";l.rel="noopener";l.title="Ver el avión en adsb.lol";
     s.append(l);if(r.carga!=="sí")s.append(" · carga por confirmar");a.append(s);
-    cell(r.modelo,r.matricula);cell(place(r.origen));
-    cell(r.siguiente?place(r.siguiente):"—");
-    const d=cell(r.destino?place(r.destino):r.destino_estado==="por ver"?"Por ver: quizá vuelo nacional":"Desconocido",null,r.destino?"":"unk");
+    cell(r.modelo,r.matricula);cell(place(r.origen),full(r.origen));
+    cell(r.siguiente?place(r.siguiente):"—",full(r.siguiente));
+    const d=cell(r.destino?place(r.destino):r.destino_estado==="por ver"?"Por ver: quizá vuelo nacional":"Desconocido",full(r.destino),r.destino?"":"unk");
     if(r.destino_estado==="confirmado"){const x=h("small");x.append(h("span","Aterrizó","ok"),` ${when(r.llegada_utc)}`);d.append(x)}
     else if(r.destino_estado==="ruta"){const x=h("small");x.append(h("span","Ruta habitual","usual"));d.append(x)}
     const q=D.calidad[r.modelo_icao]==="indicativa"?"≈ ":"";
     for(const k of ["m3","toneladas"])cell(r[k]?q+num(r[k]):"sin dato",null,r[k]?"n":"n unk");
     return tr}));
 }
+// Two views of the same airports: the globe (globo.js) and a flat Mercator map of North America
+const NS="http://www.w3.org/2000/svg",svg=$("map");
+const s=(t,a={},x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e};
+const W=-128,K=1240/66,merc=la=>Math.log(Math.tan(Math.PI/4+la*Math.PI/360));
+const X=lo=>((lo>80?lo-360:lo)-W)*K,Y=la=>(merc(49.5)-merc(la))*K*180/Math.PI,H=Math.round(Y(13.5));
+const base=s("g");for(const [k,c,z] of [["mexico","mx","Z"],["estados","state",""],["norte","land",""]])base.append(s("path",{class:c,d:MUNDO[k].map(l=>"M"+l.map(p=>X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join("L")+z).join("")}));
+let view="globo",shown=[];
+const sum=(f,k)=>f.reduce((a,r)=>a+(+r[k]||0),0);
+const capacity=f=>{const gap=f.filter(r=>!r.m3||!r.toneladas).length;return `${num(sum(f,"m3"),0)} m³ · ${num(sum(f,"toneladas"),0)} t`+(gap?` (${gap} sin dato completo, no sumado)`:"")};
+// One entry per airport: flights that leave it, end there or only stop there
+function ports(list){
+  const all={},at=c=>all[c]??={c,sale:[],llega:[],escala:[]};
+  for(const r of list){
+    at(r.origen).sale.push(r);
+    if(r.destino)at(r.destino).llega.push(r);
+    if(r.siguiente&&r.siguiente!==r.destino)at(r.siguiente).escala.push(r);
+  }
+  const p=Object.values(all).filter(a=>D.aeropuertos[a.c]);
+  for(const a of p){a.kind=a.sale.length?"sale":a.llega.length?"llega":"escala";a.n=new Set([...a.sale,...a.llega,...a.escala]).size;a.a=D.aeropuertos[a.c]}
+  const rank={sale:0,llega:1,escala:2};
+  p.sort((a,b)=>rank[a.kind]-rank[b.kind]||b.n-a.n||a.c.localeCompare(b.c)).forEach((a,i)=>a.num=i+1);
+  return p;
+}
+// Move circles apart until none overlap; a thin line joins each one to its real place
+function spread(p){
+  for(const a of p){a.x=a.bx=X(a.a.lon);a.y=a.by=Y(a.a.lat);a.r=Math.min(19,9+2.2*Math.sqrt(a.n))}
+  for(let t=0;t<400;t++){
+    let moved=false;
+    p.forEach((a,i)=>{for(const b of p.slice(i+1)){
+      let dx=b.bx-a.bx,dy=(b.by-a.by)/1.35,d=Math.hypot(dx,dy);const need=a.r+b.r+6;
+      if(d>=need)continue;
+      if(d<.01){dx=Math.cos(i);dy=Math.sin(i);d=1}
+      const m=(need-d)/2+.1;a.bx-=dx/d*m;a.by-=dy/d*m;b.bx+=dx/d*m;b.by+=dy/d*m;moved=true}});
+    for(const a of p){a.bx=Math.max(a.r+4,Math.min(1236-a.r,a.bx));a.by=Math.max(a.r+4,Math.min(H-a.r-18,a.by))}
+    if(!moved)break;
+  }
+}
+const hot=(c,on)=>document.querySelectorAll(`[data-c~="${c}"]`).forEach(e=>e.classList.toggle("hot",on));
+const mark=(c,on)=>{hot(c,on);globe.light(on?c:null)};
+const live=(e,c)=>{e.onmouseenter=()=>mark(c,true);e.onmouseleave=()=>mark(c,false)};
+function draw(list){
+  shown=list??shown;
+  const f=shown.filter(r=>r.destino_estado!=="por ver"),all=ports(f),drawn=all.filter(a=>a.a.lat!=null);
+  const fits=a=>{const x=X(a.a.lon),y=Y(a.a.lat);return x>=0&&x<=1240&&y>=0&&y<=H},inside=drawn.filter(fits),out=drawn.filter(a=>!fits(a));
+  const has=new Set(drawn.map(a=>a.c)),ways={};
+  for(const r of f){
+    const stops=[r.origen,r.siguiente,r.destino].filter((c,i,l)=>c&&c!==l[i-1]&&has.has(c));
+    for(let i=1;i<stops.length;i++){
+      const k=stops[i-1]+" "+stops[i],w=ways[k]??={n:0,seen:false};w.n++;
+      if(r.destino_estado==="confirmado")w.seen=true;
+    }
+  }
+  globe.set(drawn,ways);choose(drawn.find(a=>a.c===globe.chosen()));
+  svg.setAttribute("viewBox",`0 0 1240 ${H+50}`);
+  const clip=s("clipPath",{id:"c"}),body=s("g",{"clip-path":"url(#c)"});clip.append(s("rect",{width:1240,height:H}));body.append(base);
+  spread(inside);
+  const spot=Object.fromEntries(drawn.map(a=>[a.c,fits(a)?[a.bx,a.by]:[X(a.a.lon),Y(a.a.lat)]]));
+  for(const [k,w] of Object.entries(ways)){
+    const [[x0,y0],[x1,y1]]=k.split(" ").map(c=>spot[c]);
+    body.append(s("path",{class:"way"+(w.seen?"":" ruta"),"data-c":k,"stroke-width":Math.min(6,1+w.n*.6),d:`M${x0} ${y0}L${x1} ${y1}`}));
+  }
+  const dots=inside.map(a=>{
+    const name=`${a.num}. ${place(a.c)}: ${a.n} ${a.n===1?"vuelo":"vuelos"}`,g=s("g",{class:"pt "+a.kind,tabindex:0,role:"button","aria-label":name,"data-c":a.c});
+    g.append(s("title",{},name));
+    if(Math.hypot(a.bx-a.x,a.by-a.y)>3)g.append(s("line",{x1:a.x,y1:a.y,x2:a.bx,y2:a.by}),s("circle",{class:"spot",cx:a.x,cy:a.y,r:2}));
+    g.append(s("circle",{class:"disc",cx:a.bx,cy:a.by,r:a.r}),s("text",{class:"num",x:a.bx,y:a.by+4,"font-size":12},a.num),s("text",{class:"code halo",x:a.bx,y:a.by+a.r+12},a.a.iata||a.c));
+    g.onclick=()=>show(a);g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show(a)}};live(g,a.c);return g});
+  const key=s("g",{class:"key",transform:`translate(0,${H})`});key.append(s("line",{x2:1240,stroke:"#333"}));
+  [["sale","Sale de México",20],["llega","Aeropuerto de llegada",170],["escala","Solo escala",365]].forEach(([c,t,x])=>{const g=s("g",{class:"pt "+c,style:"cursor:default"});g.append(s("circle",{cx:x,cy:25,r:9}));key.append(g,s("text",{x:x+15,y:30},t))});
+  key.append(s("path",{class:"way","stroke-width":2,d:"M490 25H530"}),s("text",{x:538,y:30},"Aterrizaje visto"),s("path",{class:"way ruta","stroke-width":2,d:"M670 25H710"}),s("text",{x:718,y:30},"Ruta habitual, sin confirmar"),s("text",{x:940,y:30},"Círculo más grande = más vuelos"));
+  svg.replaceChildren(clip,body,...dots,key);
+  const lost=f.filter(r=>!r.destino).length,note=[];
+  if(view==="globo")note.push("Arrastra para girar; haz clic en un aeropuerto para ver sus vuelos.");
+  else if(out.length)note.push(`Fuera de esta vista: ${out.map(a=>place(a.c)).join(", ")}. Elige «Globo 3D» para verlos.`);
+  if(lost)note.push(`${lost} ${lost===1?"salida sin destino conocido no tiene":"salidas sin destino conocido no tienen"} línea.`);
+  if(all.length>drawn.length)note.push("Faltan las coordenadas de algunos aeropuertos; se agregan en la próxima consulta.");
+  $("mapnote").textContent=note.join(" ");
+  const tables=[["sale","Salen de"],["llega","Llegan a"],["escala","Solo escala en"]].map(([k,t])=>{
+    const rows=all.filter(a=>a.kind===k);if(!rows.length)return "";
+    const tb=h("table"),hd=h("tr");hd.append(h("th","No."),h("th",t),h("th","Vuelos","n"),h("th","Máx. t","n"));tb.append(hd);
+    for(const a of rows){
+      const tr=h("tr"),td=h("td"),b=h("button",place(a.c)),w=sum(a[k],"toneladas");b.type="button";b.onclick=()=>{if(view==="norte"||a.a.lat==null)return show(a);globe.go(a);choose(a)};td.append(b,h("small",full(a.c)));
+      tr.append(h("td",a.num,"n"),td,h("td",a[k].length,"n"),h("td",w?num(w,0):"sin dato",w?"n":"n unk"));tr.dataset.c=a.c;live(tr,a.c);tb.append(tr);
+    }
+    return tb});
+  $("side").replaceChildren(...tables.filter(Boolean));
+  if(!all.length)$("side").append(h("p","No hay salidas con estos filtros."));
+}
+// Airport chosen in the list: the globe turns to it and offers its flights
+function choose(a){
+  $("sel").hidden=!a;if(!a)return;
+  const b=h("button","Ver vuelos");b.type="button";b.onclick=()=>show(a);$("sel").replaceChildren(h("b",place(a.c)),b);
+}
+const globe=Globe($("ball"),{pick:a=>show(a),name:a=>`${place(a.c)}: ${a.n} ${a.n===1?"vuelo":"vuelos"}`,
+  hover(c){document.querySelectorAll("[data-c].hot").forEach(e=>e.classList.remove("hot"));if(c)hot(c,true);globe.light(c)}});
+$("in").onclick=()=>globe.zoom(1.5);$("out").onclick=()=>globe.zoom(1/1.5);$("home").onclick=()=>{globe.home();choose()};
+function change(v){
+  view=v;for(const o of document.querySelectorAll("[data-view]"))o.setAttribute("aria-pressed",o.dataset.view===v);
+  $("globe").hidden=v!=="globo";document.querySelector(".pane").hidden=v!=="norte";globe.active(v==="globo");if(D)draw();
+}
+for(const b of document.querySelectorAll("[data-view]"))b.onclick=()=>change(b.dataset.view);
+const dlg=$("dlg");
+function show(a){
+  const x=h("button","×","x"),t=h("h2",`${a.num}. ${a.a.nombre} (${a.a.iata||a.c})`);t.id="dt";
+  x.type="button";x.setAttribute("aria-label","Cerrar");x.onclick=()=>dlg.close();
+  dlg.replaceChildren(x,t,h("p",[a.a.ciudad,country(a.c)].filter(Boolean).join(", ")));
+  for(const [k,name] of [["llega","Llegan aquí"],["escala","Hacen escala aquí"],["sale","Salen de aquí"]]){
+    const f=a[k];if(!f.length)continue;
+    const box=h("div",null,"scroll"),tb=h("table"),hd=h("tr");
+    for(const c of ["Salida","Aerolínea y vuelo","Avión",k==="sale"?"Destino final":"Origen","Estado"])hd.append(h("th",c));tb.append(hd);
+    for(const r of f){
+      const tr=h("tr"),al=h("td",r.aerolinea),st=h("td");al.append(h("small",r.vuelo));
+      if(r.destino_estado==="confirmado")st.append(h("span",k==="escala"?"Vuelo confirmado":"Aterrizó","ok"),h("small",when(r.llegada_utc)));
+      else st.append(h("span",r.destino?"Ruta habitual":"Desconocido",r.destino?"usual":"unk"));
+      tr.append(h("td",when(r.salida_utc),"w"),al,h("td",r.modelo),h("td",k==="sale"?(r.destino?place(r.destino):"Desconocido"):place(r.origen)),st);tb.append(tr);
+    }
+    box.append(tb);
+    dlg.append(h("h3",`${name}: ${f.length} ${f.length===1?"vuelo":"vuelos"}`),h("p",`Aerolíneas: ${[...new Set(f.map(r=>r.aerolinea))].join(", ")}`),h("p",`Capacidad máxima: ${capacity(f)}`),box);
+  }
+  dlg.showModal();
+}
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 async function load(){
   try{
     const r=await fetch("data/aviones.json",{cache:"no-store"});if(!r.ok)throw 0;
@@ -121,7 +286,7 @@ async function load(){
     totals();status();table();
   }catch{if(!D)$("when").textContent="No se pudieron leer los datos. Abre esta página con open-map.command y revisa que ya se haya corrido: uv run btm flights"}
 }
-load();setInterval(load,5*60e3);
+change("globo");load();setInterval(load,5*60e3);
 </script>
 </body>
 </html>
