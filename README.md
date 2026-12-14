@@ -1,0 +1,18 @@
+# Puertos fronterizos México-Estados Unidos
+
+Live page: https://turris2121.github.io/IE.T./
+
+- Map of the 61 crossings, with camera links for trucks going to the US and to Mexico. Cameras marked "por confirmar" or "?" have not been checked yet.
+- "Aviones de carga": cargo planes leaving Mexico. This is a fixed copy; the page shows its date.
+- [LISTA.md](LISTA.md): the list of crossings with links. [cruces.pdf](cruces.pdf): printable map (trucks to the US only).
+
+This is a copy of the pages. It is not an official CILA, CBP or government map.
+
+## Sources
+- Numbers, names and status: CILA/IBWC, "Puertos Fronterizos México-Estados Unidos", March 2024.
+- Trucks per month: BTS Border Crossing/Entry Data; bridge shares: TxDOT HB 4422 study.
+- Hours and lanes: CBP Border Wait Times and the National Park Service.
+- Crossing notes: [Wikipedia](https://en.wikipedia.org/wiki/List_of_Mexico%E2%80%93United_States_border_crossings) (CC BY-SA 4.0).
+- Crossing locations and border line: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL).
+- Aerial photos: USGS The National Map. Coast, states and rivers: Natural Earth. Both public domain.
+- Flights: [adsb.lol](https://www.adsb.lol) ([ODbL](https://opendatacommons.org/licenses/odbl/1-0/)). Airports: OurAirports.

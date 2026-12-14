@@ -1,0 +1,1461 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 1,
+    "nombre": "Tijuana-San Ysidro (Chaparral)",
+    "estados": "Baja California / California",
+    "estatus": "existente",
+    "camiones": "no",
+    "autos": "sí",
+    "peatones": "sí",
+    "tren": "no",
+    "horario": "24 horas",
+    "puerto_cbp": "2504",
+    "nota": "Incluye las entradas peatonales PedEast (24 horas) y PedWest (6:00-14:00)",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -117.02864,
+     32.54253
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 2,
+    "nombre": "Ferroviario Tijuana-San Ysidro",
+    "estados": "Baja California / California",
+    "estatus": "existente",
+    "camiones": "no",
+    "autos": "no",
+    "peatones": "no",
+    "tren": "sí",
+    "puerto_cbp": "2504",
+    "nota": "Servicio actual por confirmar",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -117.02663,
+     32.5427
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 3,
+    "nombre": "Conexión Peatonal Aeroportuaria Tijuana-San Diego",
+    "estados": "Baja California / California",
+    "estatus": "existente",
+    "camiones": "no",
+    "autos": "no",
+    "peatones": "sí",
+    "tren": "no",
+    "horario": "24 horas",
+    "puerto_cbp": "2582",
+    "nota": "Solo pasajeros con boleto del aeropuerto de Tijuana",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -116.97496,
+     32.54711
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 4,
+    "nombre": "Mesa de Otay-Otay",
+    "estados": "Baja California / California",
+    "estatus": "existente",
+    "camiones": "sí",
+    "autos": "sí",
+    "peatones": "sí",
+    "tren": "no",
+    "horario": "24 horas; camiones 6:00-22:00",
+    "puerto_cbp": "2506",
+    "camiones_mes": 82104,
+    "rango": 2,
+    "camara_1": "https://wzmedia.dot.ca.gov/D11/C168_WB_11_at_Enrico_Fermi_2.stream/playlist.m3u8 (por confirmar)",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -116.93921,
+     32.55014
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 5,
+    "nombre": "Tecate-Tecate",
+    "estados": "Baja California / California",
+    "estatus": "existente",
+    "camiones": "sí",
+    "autos": "sí",
+    "peatones": "sí",
+    "tren": "no",
+    "horario": "6:00-22:00",
+    "puerto_cbp": "2505",
+    "camiones_mes": 4981,
+    "rango": 15,
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -116.62678,
+     32.5764
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 6,
+    "nombre": "Mexicali-Calexico West",
+    "estados": "Baja California / California",
+    "estatus": "existente",
+    "camiones": "no",
+    "autos": "sí",
+    "peatones": "sí",
+    "tren": "no",
+    "horario": "24 horas",
+    "puerto_cbp": "2503",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -115.49848,
+     32.66475
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 7,
+    "nombre": "Ferroviario Mexicali-Calexico",
+    "estados": "Baja California / California",
+    "estatus": "existente",
+    "camiones": "no",
+    "autos": "no",
+    "peatones": "no",
+    "tren": "sí",
+    "puerto_cbp": "2503",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -115.49644,
+     32.6649
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 8,
+    "nombre": "Mexicali-Calexico Este / Valle Imperial",
+    "estados": "Baja California / California",
+    "estatus": "existente",
+    "camiones": "sí",
+    "autos": "sí",
+    "peatones": "sí",
+    "tren": "no",
+    "horario": "6:00-22:00",
+    "puerto_cbp": "2507",
+    "camiones_mes": 35044,
+    "rango": 6,
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -115.38805,
+     32.67273
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 9,
+    "nombre": "Algodones-Andrade",
+    "estados": "Baja California / California",
+    "estatus": "existente",
+    "camiones": "no",
+    "autos": "sí",
+    "peatones": "sí",
+    "tren": "no",
+    "horario": "6:00-22:00",
+    "puerto_cbp": "2502",
+    "nota": "Sin camiones registrados desde julio de 2016 (BTS)",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -114.72859,
+     32.71814
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 10,
+    "nombre": "San Luis Río Colorado-San Luis",
+    "estados": "Sonora / Arizona",
+    "estatus": "existente",
+    "camiones": "no",
+    "autos": "sí",
+    "peatones": "sí",
+    "tren": "no",
+    "horario": "24 horas",
+    "puerto_cbp": "2608",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -114.78403,
+     32.48557
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 11,
+    "nombre": "San Luis Río Colorado-San Luis II",
+    "estados": "Sonora / Arizona",
+    "estatus": "existente",
+    "camiones": "sí",
+    "autos": "no",
+    "peatones": "no",
+    "tren": "no",
+    "horario": "9:00-17:00",
+    "puerto_cbp": "2608",
+    "camiones_mes": 3894,
+    "nota": "Solo camiones",
+    "rango": 17,
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -114.70013,
+     32.46036
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 12,
+    "nombre": "Sonoyta-Lukeville",
+    "estados": "Sonora / Arizona",
+    "estatus": "existente",
+    "camiones": "sí",
+    "autos": "sí",
+    "peatones": "sí",
+    "tren": "no",
+    "horario": "6:00-20:00",
+    "puerto_cbp": "2602",
+    "camiones_mes": 56,
+    "rango": 24,
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -112.81743,
+     31.88002
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 13,
+    "nombre": "Sásabe-Sasabe",
+    "estados": "Sonora / Arizona",
+    "estatus": "existente",
+    "camiones": "por confirmar",
+    "autos": "sí",
+    "peatones": "sí",
+    "tren": "no",
+    "puerto_cbp": "2606",
+    "nota": "Horario y acceso de camiones por confirmar",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -111.54454,
+     31.48291
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 14,
+    "nombre": "Nogales-Mariposa",
+    "estados": "Sonora / Arizona",
+    "estatus": "existente",
+    "camiones": "sí",
+    "autos": "sí",
+    "peatones": "sí",
+    "tren": "no",
+    "horario": "6:00-22:00",
+    "puerto_cbp": "2604",
+    "camiones_mes": 33496,
+    "rango": 7,
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -110.9665,
+     31.33266
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 15,
+    "nombre": "Nogales I-DeConcini",
+    "estados": "Sonora / Arizona",
+    "estatus": "existente",
+    "camiones": "no",
+    "autos": "sí",
+    "peatones": "sí",
+    "tren": "no",
+    "horario": "24 horas",
+    "puerto_cbp": "2604",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -110.94277,
+     31.33275
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 16,
+    "nombre": "Ferroviario Nogales-Nogales",
+    "estados": "Sonora / Arizona",
+    "estatus": "existente",
+    "camiones": "no",
+    "autos": "no",
+    "peatones": "no",
+    "tren": "sí",
+    "puerto_cbp": "2604",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -110.94224,
+     31.33274
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 17,
+    "nombre": "Nogales II-DeConcini (Peatonal)",
+    "estados": "Sonora / Arizona",
+    "estatus": "existente",
+    "camiones": "no",
+    "autos": "no",
+    "peatones": "sí",
+    "tren": "no",
+    "horario": "10:00-18:00",
+    "puerto_cbp": "2604",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -110.9414,
+     31.33274
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 18,
+    "nombre": "Naco-Naco",
+    "estados": "Sonora / Arizona",
+    "estatus": "existente",
+    "camiones": "sí",
+    "autos": "sí",
+    "peatones": "sí",
+    "tren": "no",
+    "horario": "24 horas",
+    "puerto_cbp": "2603",
+    "camiones_mes": 206,
+    "nota": "CBP publica dos horarios: 24 horas y 6:00-22:00",
+    "rango": 23,
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -109.94844,
+     31.3341
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 19,
+    "nombre": "Agua Prieta-Douglas",
+    "estados": "Sonora / Arizona",
+    "estatus": "existente",
+    "camiones": "sí",
+    "autos": "sí",
+    "peatones": "sí",
+    "tren": "no",
+    "horario": "24 horas",
+    "puerto_cbp": "2601",
+    "camiones_mes": 2209,
+    "rango": 20,
+    "camara_1": "https://www.youtube.com/watch?v=EzMji4v-XUY (por confirmar)",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -109.5603,
+     31.334
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 20,
+    "nombre": "El Berrendo-Antelope Wells",
+    "estados": "Chihuahua / Nuevo México",
+    "estatus": "existente",
+    "camiones": "no",
+    "autos": "sí",
+    "peatones": "por confirmar",
+    "tren": "no",
+    "horario": "10:00-16:00 (por confirmar)",
+    "nota": "Horario de una fuente antigua; ubicación aproximada",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -108.5306,
+     31.33333
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 21,
+    "nombre": "Rodrigo M. Quevedo-Columbus",
+    "estados": "Chihuahua / Nuevo México",
+    "estatus": "existente",
+    "camiones": "sí",
+    "autos": "sí",
+    "peatones": "sí",
+    "tren": "no",
+    "horario": "24 horas",
+    "puerto_cbp": "2406",
+    "camiones_mes": 1415,
+    "rango": 21,
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.62758,
+     31.78366
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 22,
+    "nombre": "San Jerónimo-Santa Teresa",
+    "estados": "Chihuahua / Nuevo México",
+    "estatus": "existente",
+    "camiones": "sí",
+    "autos": "sí",
+    "peatones": "sí",
+    "tren": "no",
+    "horario": "6:00-22:00",
+    "puerto_cbp": "2408",
+    "camiones_mes": 15977,
+    "rango": 10,
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.67956,
+     31.78385
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 23,
+    "nombre": "Ferroviario del Norte-Santa Fe I",
+    "estados": "Chihuahua / Texas",
+    "estatus": "existente",
+    "camiones": "no",
+    "autos": "no",
+    "peatones": "no",
+    "tren": "sí",
+    "puerto_cbp": "2402",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.48837,
+     31.74797
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 24,
+    "nombre": "Paso del Norte",
+    "estados": "Chihuahua / Texas",
+    "estatus": "existente",
+    "camiones": "no",
+    "autos": "sí",
+    "peatones": "sí",
+    "tren": "no",
+    "horario": "24 horas",
+    "puerto_cbp": "2402",
+    "nota": "Autos solo hacia el norte",
+    "camara_1": "https://www.youtube.com/watch?v=0Pg3S6s76IE",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.48682,
+     31.7477
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 25,
+    "nombre": "Ferroviario del Norte-Santa Fe II",
+    "estados": "Chihuahua / Texas",
+    "estatus": "existente",
+    "camiones": "no",
+    "autos": "no",
+    "peatones": "no",
+    "tren": "sí",
+    "puerto_cbp": "2402",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.48544,
+     31.7477
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 26,
+    "nombre": "Del Buen Vecino",
+    "estados": "Chihuahua / Texas",
+    "estatus": "existente",
+    "camiones": "no",
+    "autos": "sí",
+    "peatones": "por confirmar",
+    "tren": "no",
+    "horario": "6:00-24:00",
+    "puerto_cbp": "2402",
+    "nota": "Hacia el norte solo SENTRI",
+    "camara_1": "https://www.youtube.com/watch?v=CYhISA_wFQ8 (por confirmar)",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.48272,
+     31.74822
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 27,
+    "nombre": "Córdova-De las Américas",
+    "estados": "Chihuahua / Texas",
+    "estatus": "existente",
+    "camiones": "sí",
+    "autos": "sí",
+    "peatones": "sí",
+    "tren": "no",
+    "horario": "24 horas; camiones 6:00-14:00",
+    "puerto_cbp": "2402",
+    "camiones_mes": 14440,
+    "rango": 11,
+    "camara_1": "https://www.youtube.com/watch?v=mp3RS0y77tY",
+    "camara_2": "https://www.youtube.com/watch?v=mp3RS0y77tY (hacia México) (por confirmar)",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.45153,
+     31.76444
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 28,
+    "nombre": "Zaragoza-Ysleta",
+    "estados": "Chihuahua / Texas",
+    "estatus": "existente",
+    "camiones": "sí",
+    "autos": "sí",
+    "peatones": "sí",
+    "tren": "no",
+    "horario": "24 horas",
+    "puerto_cbp": "2401",
+    "camiones_mes": 54684,
+    "nota": "Puentes separados para autos y camiones",
+    "rango": 5,
+    "camara_1": "https://www.youtube.com/watch?v=707L8Qkhh9E",
+    "camara_2": "https://www.youtube.com/watch?v=HCMKTKZKqq4 (hacia México) (por confirmar)",
+    "camara_3": "https://www.youtube.com/watch?v=707L8Qkhh9E (hacia México) (por confirmar)",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.33802,
+     31.67133
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 29,
+    "nombre": "Reemplazo Guadalupe-Tornillo",
+    "estados": "Chihuahua / Texas",
+    "estatus": "existente",
+    "camiones": "sí",
+    "autos": "sí",
+    "peatones": "sí",
+    "tren": "no",
+    "horario": "6:00-22:00",
+    "puerto_cbp": "2404",
+    "camiones_mes": 2912,
+    "rango": 18,
+    "camara_1": "https://www.youtube.com/watch?v=8u-hBawdG8c",
+    "camara_2": "https://www.youtube.com/watch?v=8u-hBawdG8c (hacia México) (por confirmar)",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.14789,
+     31.43285
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 30,
+    "nombre": "Porvenir-Fort Hancock",
+    "estados": "Chihuahua / Texas",
+    "estatus": "existente",
+    "camiones": "no",
+    "autos": "sí",
+    "peatones": "sí",
+    "tren": "no",
+    "horario": "6:00-18:00",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.85456,
+     31.27316
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 31,
+    "nombre": "Ojinaga-Presidio",
+    "estados": "Chihuahua / Texas",
+    "estatus": "existente",
+    "camiones": "sí",
+    "autos": "sí",
+    "peatones": "sí",
+    "tren": "no",
+    "horario": "24 horas",
+    "puerto_cbp": "2403",
+    "camiones_mes": 945,
+    "rango": 22,
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -104.39511,
+     29.56194
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 32,
+    "nombre": "Boquillas del Carmen-Rio Grande Village",
+    "estados": "Coahuila / Texas",
+    "estatus": "existente",
+    "camiones": "no",
+    "autos": "no",
+    "peatones": "sí",
+    "tren": "no",
+    "horario": "nov-abr jue-dom, may-oct vie-lun, 9:00-16:00",
+    "puerto_cbp": "2410",
+    "nota": "A pie o en lancha de remos",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -102.94536,
+     29.1899
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 33,
+    "nombre": "Cruce Internacional de La Amistad",
+    "estados": "Coahuila / Texas",
+    "estatus": "existente",
+    "camiones": "no",
+    "autos": "sí",
+    "peatones": "por confirmar",
+    "tren": "no",
+    "horario": "10:00-18:00",
+    "puerto_cbp": "2302",
+    "nota": "Horario según CBP, diciembre de 2023",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -101.05804,
+     29.44994
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 34,
+    "nombre": "Cd. Acuña-Del Rio",
+    "estados": "Coahuila / Texas",
+    "estatus": "existente",
+    "camiones": "sí",
+    "autos": "sí",
+    "peatones": "por confirmar",
+    "tren": "no",
+    "horario": "24 horas",
+    "puerto_cbp": "2302",
+    "camiones_mes": 7901,
+    "rango": 12,
+    "camara_1": "https://www.youtube.com/watch?v=GlIfNWLrMJc",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -100.92799,
+     29.32673
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 35,
+    "nombre": "Piedras Negras-Eagle Pass",
+    "estados": "Coahuila / Texas",
+    "estatus": "existente",
+    "camiones": "no",
+    "autos": "sí",
+    "peatones": "por confirmar",
+    "tren": "no",
+    "horario": "7:00-23:00",
+    "puerto_cbp": "2303",
+    "camara_1": "https://www.youtube.com/watch?v=nRQHrh_mtOM",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -100.5119,
+     28.70553
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 36,
+    "nombre": "Piedras Negras-Eagle Pass II",
+    "estados": "Coahuila / Texas",
+    "estatus": "existente",
+    "camiones": "sí",
+    "autos": "sí",
+    "peatones": "por confirmar",
+    "tren": "no",
+    "horario": "24 horas",
+    "puerto_cbp": "2303",
+    "camiones_mes": 24159,
+    "rango": 8,
+    "camara_1": "https://www.youtube.com/watch?v=XpxzoYo0MPY",
+    "camara_2": "https://www.eaglepasstx.gov/335/International-Bridge-2-Cameras (por confirmar)",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -100.51048,
+     28.69782
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 37,
+    "nombre": "Ferroviario Piedras Negras/Eagle Pass",
+    "estados": "Coahuila / Texas",
+    "estatus": "existente",
+    "camiones": "no",
+    "autos": "no",
+    "peatones": "no",
+    "tren": "sí",
+    "puerto_cbp": "2303",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -100.51037,
+     28.69628
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 38,
+    "nombre": "Gral. Bernardo Reyes-Colombia Solidaridad",
+    "estados": "Nuevo León / Texas",
+    "estatus": "existente",
+    "camiones": "sí",
+    "autos": "sí",
+    "peatones": "por confirmar",
+    "tren": "no",
+    "horario": "8:00-24:00",
+    "puerto_cbp": "2304",
+    "camiones_mes": 65000,
+    "camiones_estimado": "sí",
+    "rango": 3,
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -99.74573,
+     27.69982
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 39,
+    "nombre": "Nuevo Laredo III-Comercio Mundial",
+    "estados": "Tamaulipas / Texas",
+    "estatus": "existente",
+    "camiones": "sí",
+    "autos": "no",
+    "peatones": "no",
+    "tren": "no",
+    "horario": "7:00-24:00",
+    "puerto_cbp": "2304",
+    "camiones_mes": 185000,
+    "camiones_estimado": "sí",
+    "nota": "Solo camiones",
+    "rango": 1,
+    "camara_1": "https://drivetexas.org/?ll=-99.52517,27.60031&z=16&r=c (por confirmar)",
+    "camara_2": "https://drivetexas.org/?ll=-99.52517,27.60031&z=16&r=c (hacia México) (por confirmar)",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -99.537,
+     27.59717
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 40,
+    "nombre": "Ferroviario Nuevo Laredo-Laredo",
+    "estados": "Tamaulipas / Texas",
+    "estatus": "existente",
+    "camiones": "no",
+    "autos": "no",
+    "peatones": "no",
+    "tren": "sí",
+    "puerto_cbp": "2304",
+    "nota": "Dos puentes paralelos",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -99.5162,
+     27.49843
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 41,
+    "nombre": "Nuevo Laredo I-Puerta de las Américas",
+    "estados": "Tamaulipas / Texas",
+    "estatus": "existente",
+    "camiones": "no",
+    "autos": "sí",
+    "peatones": "sí",
+    "tren": "no",
+    "horario": "24 horas",
+    "puerto_cbp": "2304",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -99.50736,
+     27.49948
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 42,
+    "nombre": "Nuevo Laredo II (Juárez)-Lincoln",
+    "estados": "Tamaulipas / Texas",
+    "estatus": "existente",
+    "camiones": "no",
+    "autos": "sí",
+    "peatones": "no",
+    "tren": "no",
+    "horario": "24 horas",
+    "puerto_cbp": "2304",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -99.50277,
+     27.50019
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 43,
+    "nombre": "Cruce Internacional Presa Falcón",
+    "estados": "Tamaulipas / Texas",
+    "estatus": "existente",
+    "camiones": "no",
+    "autos": "sí",
+    "peatones": "por confirmar",
+    "tren": "no",
+    "puerto_cbp": "2310",
+    "nota": "Horario por confirmar",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -99.16746,
+     26.55952
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 44,
+    "nombre": "Miguel Alemán-Roma",
+    "estados": "Tamaulipas / Texas",
+    "estatus": "existente",
+    "camiones": "sí",
+    "autos": "sí",
+    "peatones": "por confirmar",
+    "tren": "no",
+    "horario": "24 horas",
+    "puerto_cbp": "2310",
+    "camiones_mes": 4509,
+    "rango": 16,
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -99.01914,
+     26.40386
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 45,
+    "nombre": "Camargo-Rio Grande City",
+    "estados": "Tamaulipas / Texas",
+    "estatus": "existente",
+    "camiones": "sí",
+    "autos": "sí",
+    "peatones": "por confirmar",
+    "tren": "no",
+    "horario": "7:00-23:00",
+    "puerto_cbp": "2307",
+    "camiones_mes": 2332,
+    "rango": 19,
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -98.80249,
+     26.36578
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 46,
+    "nombre": "Chalán Díaz Ordaz-Los Ebanos",
+    "estados": "Tamaulipas / Texas",
+    "estatus": "existente",
+    "camiones": "no",
+    "autos": "sí",
+    "peatones": "sí",
+    "tren": "no",
+    "horario": "8:00-16:00 (por confirmar)",
+    "nota": "Chalán jalado a mano; cierra cuando crece el río",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -98.56508,
+     26.23964
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 47,
+    "nombre": "Reynosa-Mission (Anzaldúas)",
+    "estados": "Tamaulipas / Texas",
+    "estatus": "existente",
+    "camiones": "no",
+    "autos": "sí",
+    "peatones": "no",
+    "tren": "no",
+    "horario": "6:00-22:00",
+    "puerto_cbp": "2305",
+    "nota": "Según Wikipedia, camiones vacíos solo hacia el sur",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -98.32281,
+     26.11998
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 48,
+    "nombre": "Reynosa-Hidalgo I y II",
+    "estados": "Tamaulipas / Texas",
+    "estatus": "existente",
+    "camiones": "no",
+    "autos": "sí",
+    "peatones": "sí",
+    "tren": "no",
+    "horario": "24 horas",
+    "puerto_cbp": "2305",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -98.27193,
+     26.09534
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 49,
+    "nombre": "Reynosa-Pharr",
+    "estados": "Tamaulipas / Texas",
+    "estatus": "existente",
+    "camiones": "sí",
+    "autos": "sí",
+    "peatones": "por confirmar",
+    "tren": "no",
+    "horario": "6:00-24:00",
+    "puerto_cbp": "2305",
+    "camiones_mes": 58381,
+    "rango": 4,
+    "camara_1": "https://www.youtube.com/watch?v=A1ehiVX4Rcw (hacia México) (por confirmar)",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -98.20517,
+     26.06681
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 50,
+    "nombre": "Río Bravo-Donna",
+    "estados": "Tamaulipas / Texas",
+    "estatus": "existente",
+    "camiones": "no",
+    "autos": "sí",
+    "peatones": "sí",
+    "tren": "no",
+    "horario": "6:00-22:00",
+    "puerto_cbp": "2309",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -98.07573,
+     26.06569
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 51,
+    "nombre": "Nuevo Progreso-Progreso",
+    "estados": "Tamaulipas / Texas",
+    "estatus": "existente",
+    "camiones": "sí",
+    "autos": "sí",
+    "peatones": "sí",
+    "tren": "no",
+    "horario": "24 horas",
+    "puerto_cbp": "2309",
+    "camiones_mes": 6323,
+    "rango": 14,
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -97.95009,
+     26.06213
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 52,
+    "nombre": "Lucio Blanco-Los Indios Libre Comercio",
+    "estados": "Tamaulipas / Texas",
+    "estatus": "existente",
+    "camiones": "sí",
+    "autos": "sí",
+    "peatones": "por confirmar",
+    "tren": "no",
+    "horario": "6:00-22:00",
+    "puerto_cbp": "2301",
+    "camiones_mes": 7000,
+    "camiones_estimado": "sí",
+    "rango": 13,
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -97.73882,
+     26.02912
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 53,
+    "nombre": "Ferrov. Matamoros-Brownsville (Alt. Poniente)",
+    "estados": "Tamaulipas / Texas",
+    "estatus": "existente",
+    "camiones": "no",
+    "autos": "no",
+    "peatones": "no",
+    "tren": "sí",
+    "puerto_cbp": "2301",
+    "nota": "Abierto en agosto de 2015",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -97.58385,
+     25.96241
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 54,
+    "nombre": "Puente B&M",
+    "estados": "Tamaulipas / Texas",
+    "estatus": "existente",
+    "camiones": "no",
+    "autos": "sí",
+    "peatones": "sí",
+    "tren": "no",
+    "horario": "24 horas",
+    "puerto_cbp": "2301",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -97.50461,
+     25.89199
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 55,
+    "nombre": "Matamoros-Brownsville (Puerta Internacional)",
+    "estados": "Tamaulipas / Texas",
+    "estatus": "existente",
+    "camiones": "no",
+    "autos": "sí",
+    "peatones": "sí",
+    "tren": "no",
+    "horario": "24 horas",
+    "puerto_cbp": "2301",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -97.49744,
+     25.8985
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 56,
+    "nombre": "Matamoros III-Internacional Veteranos",
+    "estados": "Tamaulipas / Texas",
+    "estatus": "existente",
+    "camiones": "sí",
+    "autos": "sí",
+    "peatones": "sí",
+    "tren": "no",
+    "horario": "6:00-24:00",
+    "puerto_cbp": "2301",
+    "camiones_mes": 17000,
+    "camiones_estimado": "sí",
+    "rango": 9,
+    "camara_1": "https://drivetexas.org/?ll=-97.48921,25.91017&z=16&r=c (cámara de carretera) (por confirmar)",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -97.47634,
+     25.88355
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 57,
+    "nombre": "Mesa de Otay-Otay Mesa East II",
+    "estados": "Baja California / California",
+    "estatus": "propuesto",
+    "nota": "Wikipedia menciona apertura en 2028; ubicación aproximada",
+    "marker-color": "#0a66d8"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -116.89661,
+     32.55375
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 58,
+    "nombre": "Ferrov. Tijuana-Tecate-Desert Line",
+    "estados": "Baja California / California",
+    "estatus": "cerrado",
+    "nota": "Ubicación aproximada",
+    "marker-color": "#b800b8"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -116.5,
+     32.5821
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 59,
+    "nombre": "Ferrov. Ojinaga-Presidio",
+    "estados": "Chihuahua / Texas",
+    "estatus": "cerrado",
+    "puerto_cbp": "2403",
+    "nota": "Fuera de servicio desde el incendio de 2008; reapertura por confirmar",
+    "marker-color": "#b800b8"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -104.3776,
+     29.54258
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 60,
+    "nombre": "La Linda-Heath Canyon Crossing",
+    "estados": "Coahuila / Texas",
+    "estatus": "cerrado",
+    "nota": "Cerrado al paso; con barricada desde 1997",
+    "marker-color": "#b800b8"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -102.8236,
+     29.44903
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": 61,
+    "nombre": "Colgante Miguel Alemán/Roma",
+    "estados": "Tamaulipas / Texas",
+    "estatus": "cerrado",
+    "nota": "Puente colgante antiguo junto al puente actual",
+    "marker-color": "#b800b8"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -99.0188,
+     26.4037
+    ]
+   }
+  }
+ ]
+}

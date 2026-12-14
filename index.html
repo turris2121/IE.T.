@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puertos fronterizos México-Estados Unidos</title>
+<style>
+:root{--ok:#0a8a2a;--new:#0a66d8;--shut:#b800b8;--ink:#111;--soft:#555}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:13px/1.35 "Helvetica Neue",Arial,sans-serif}
+.sheet{margin:14px;border:2px solid #111;display:grid;grid-template-columns:minmax(0,1fr) 800px}
+.map{border-right:2px solid #111;min-width:0;position:relative}
+svg{display:block;width:100%;height:auto}
+.land{fill:none;stroke:#222;stroke-width:.9;stroke-linejoin:round}
+.state{fill:none;stroke:#777;stroke-width:.8;stroke-dasharray:9 3 2 3}
+.river{fill:none;stroke:#35b9d6;stroke-width:.9;stroke-linejoin:round}
+.border{fill:none;stroke:#1a2fd0;stroke-width:1.8;stroke-linejoin:round}
+.city{font-size:9px;font-weight:600}.st{font-size:13px;letter-spacing:5px;fill:#333}.sea{font-size:11px;letter-spacing:1px;fill:#2b6c80}
+.halo{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.pt{cursor:pointer;outline:none}
+.pt line{stroke:#222;stroke-width:.8}
+.pt circle{fill:#fff;stroke-width:2}
+.pt text{font-size:11px;font-weight:700;text-anchor:middle}
+.existente circle{stroke:var(--ok)}.existente text{fill:var(--ok)}
+.propuesto circle{stroke:var(--new)}.propuesto text{fill:var(--new)}
+.cerrado circle{stroke:var(--shut)}.cerrado text{fill:var(--shut)}
+.existente.cam circle{fill:var(--ok)}.propuesto.cam circle{fill:var(--new)}.cerrado.cam circle{fill:var(--shut)}
+.pt.cam text{fill:#fff}
+.pt.maybe circle{fill:#d5f2db;stroke-dasharray:3 2}
+.road rect{fill:#333}.road use{fill:#fff}td .road use{fill:#0a4fb8}td .road{display:inline-block;width:14px;height:10px;vertical-align:-1px}
+.air{margin:12px 0 0}.air svg{border:1px solid #333}.air figcaption{font-size:12px;margin-top:4px}.air text{font:700 19px "Helvetica Neue",Arial,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.badge rect{fill:#fff}.badge use,td .truck{fill:#111}
+.pt:hover circle,.pt:focus-visible circle,.pt.hot circle{stroke-width:4}
+.side{padding:12px;min-width:0}
+h1{font-size:20px;line-height:1.2;font-weight:500;text-align:center;margin:0 0 4px}
+.by{text-align:center;margin:0 0 10px;color:var(--soft);font-size:12px}
+.tools{display:flex;gap:14px;align-items:center;justify-content:space-between;margin:0 0 10px;padding:7px 9px;background:#eef6ef}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:0 0 10px}
+.top{display:flex;justify-content:space-between;gap:8px;font-size:12px}.top b{font-size:13px;white-space:nowrap}
+.bar{display:flex;height:14px;margin:3px 0;border:1px solid #333;background:#e3e3e3;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.bar i{background:var(--ok)}.bar i+i{background:#a9dfb5}.wait{font-size:11px;color:var(--soft)}
+.tools label{display:flex;gap:5px;align-items:center;cursor:pointer}.checks{display:flex;gap:4px 14px;flex-wrap:wrap}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+table{border-collapse:collapse;width:100%;font-size:11px;line-height:1.2;margin-bottom:8px}
+th{background:#f0f0f0;text-align:left;font-size:11px}
+th,td{border:1px solid #333;padding:2.5px 5px}
+td:first-child{text-align:right;width:27px;font-variant-numeric:tabular-nums}
+td:last-child{width:54px;text-align:center;color:#777}
+th:nth-child(3),td:nth-child(3){width:27px;text-align:center;padding-left:2px;padding-right:2px}
+th:nth-child(4),td:nth-child(4){white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;width:1%}
+.rk{font-weight:700;margin-right:5px}.src{text-align:left;margin:0;font-size:11px;line-height:1.35}
+.truck{display:inline-block;width:18px;height:11px;vertical-align:-1px}
+tr.hot td{background:#fff3b0}
+td button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+td button:hover{text-decoration:underline}
+a{color:#0a4fb8}td a{font-weight:700}
+:focus-visible{outline:2px solid var(--new);outline-offset:1px}
+dialog{border:2px solid #111;padding:16px;width:min(760px,94vw);color:inherit}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h2{margin:0 36px 2px 0;font-size:18px}
+dialog p{margin:4px 0}.x{position:absolute;right:10px;top:10px;font:22px/1 Arial;width:32px;height:32px;border:0;background:none;cursor:pointer}
+.view{margin-top:12px}.view iframe,.view video{display:block;width:100%;border:0;background:#eee;margin-top:6px}.view iframe{aspect-ratio:16/9}.view video{aspect-ratio:3/2}
+.view a{overflow-wrap:anywhere}
+.none{background:#f4f4f4;padding:10px;margin-top:12px}
+.print .tools,.tabs:has(+.print){display:none}
+.tabs{display:flex;gap:6px;margin:14px 14px -14px}.tabs a{padding:9px 18px;border:2px solid #111;border-bottom:0;background:#e9e9e9;color:#111;font-size:15px;text-decoration:none}.tabs a:hover{background:#d8d8d8}.tabs a[aria-current]{background:#111;color:#fff;font-weight:700}
+.sur th:nth-child(4),.sur td:nth-child(4),.sur .onlyN{display:none}
+@media print{.tabs{display:none}}
+.print .tools{display:none}
+.menu{display:flex;gap:6px;margin:14px 14px -4px}.menu a{padding:6px 14px;border:2px solid #111;color:#111;text-decoration:none;font-weight:600}.menu a[aria-current]{background:#111;color:#fff}
+@media print{.menu{display:none}}
+@media(max-width:1500px){.sheet:not(.print){grid-template-columns:1fr}.sheet:not(.print) .map{border-right:0;border-bottom:2px solid #111}}
+@media(max-width:800px){.tabs{margin:6px 0 0}.tabs a{flex:1;padding:9px 6px;font-size:14px;text-align:center}.sheet{margin:0;border:0}.map{overflow-x:auto}.map svg{width:1100px}.cols,.bars{grid-template-columns:1fr}.tools{flex-wrap:wrap}table{font-size:13px}td{padding:6px}}
+</style>
+</head>
+<body>
+<nav class="menu" aria-label="Secciones"><a href="index.html" aria-current="page">Cruces</a><a href="aviones.html">Aviones de carga</a></nav>
+<nav class="tabs" aria-label="Sentido de los camiones"><a href="#norte">Hacia Estados Unidos</a><a href="#sur">Hacia México</a></nav>
+<div class="sheet" id="sheet">
+  <div class="map"><svg id="map" viewBox="0 0 1240 886" role="group" aria-label="Mapa de la frontera con los 61 cruces"></svg></div>
+  <div class="side">
+    <h1 id="h1">Puertos fronterizos México-Estados Unidos</h1>
+    <p class="by">Numeración y nombres: CILA/IBWC, marzo de 2024</p>
+    <div class="bars" id="count"></div>
+    <div class="tools"><div class="checks"><label><input type="checkbox" autocomplete="off" id="trucks"> Solo camiones</label><label class="onlyN"><input type="checkbox" autocomplete="off" id="rank"> Más camiones primero</label><label><input type="checkbox" autocomplete="off" id="only"> Solo los que no tienen cámara</label></div></div>
+    <div class="cols"><div id="c1"></div><div id="c2"></div></div>
+    <p class="by src" id="src"></p>
+  </div>
+</div>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id),svg=$("map"),NS="http://www.w3.org/2000/svg";
+const s=(t,a={},x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e};
+const h=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+// Two tabs: "#sur" shows only the cameras of trucks going to Mexico, any other address only those going to the US
+const SUR=location.hash=="#sur",way=SUR?"hacia México":"hacia Estados Unidos";
+onhashchange=()=>location.reload();
+document.querySelector(`.tabs [href="#${SUR?"sur":"norte"}"]`).setAttribute("aria-current","page");
+for(const c of CRUCES)c.camaras=c.camaras.filter(k=>k.sur==SUR);
+if(SUR){document.body.classList.add("sur");$("h1").textContent="Camiones hacia México: cámaras por cruce";document.title="Camiones hacia México"}
+const X=lon=>(lon+118.95)*54,Y=lat=>(35.25-lat)*63;
+svg.append(s("clipPath",{id:"c"}));$("c").append(s("rect",{width:1240,height:792}));
+const path=(k,c)=>svg.append(s("path",{class:c,"clip-path":"url(#c)",d:BASE[k].map(l=>"M"+l.map(p=>X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join("L")).join("")}));
+path("rios","river");path("estados","state");path("costa","land");path("frontera","border");
+for(const [t,lo,la] of [["CALIFORNIA",-117.6,34.6],["ARIZONA",-112.6,34.5],["NUEVO MÉXICO",-107.1,34.3],["TEXAS",-100.4,31.6],["SONORA",-111.2,29.6],["CHIHUAHUA",-107.4,28.2],["COAHUILA",-103.1,27.4],["NUEVO LEÓN",-101.3,24.8],["OKLAHOMA",-98.6,34.75]])svg.append(s("text",{class:"st halo",x:X(lo),y:Y(la)},t));
+svg.append(s("text",{class:"sea",x:X(-118.7),y:Y(30.2)},"OCÉANO PACÍFICO"),s("text",{class:"sea halo",x:1236,y:Y(27.52),"text-anchor":"end"},"GOLFO DE"),s("text",{class:"sea halo",x:1236,y:Y(27.29),"text-anchor":"end"},"MÉXICO"));
+// city, lon, lat, side of the dot: r right, l left
+for(const [t,lo,la,d] of [["Los Ángeles",-118.24,34.05,"r"],["San Diego",-117.16,32.95,"l"],["Phoenix",-112.07,33.45,"r"],["Hermosillo",-110.97,29.07,"r"],["Albuquerque",-106.65,35.08,"r"],["Cd. Juárez",-106.5,31.6,"l"],["Chihuahua",-106.07,28.63,"r"],["San Antonio",-98.49,29.42,"r"],["Austin",-97.74,30.27,"r"],["Dallas",-96.8,32.78,"l"],["Lubbock",-101.86,33.58,"r"],["Monterrey",-100.31,25.67,"l"]]){
+  if(X(lo)>1230)continue;
+  svg.append(s("circle",{cx:X(lo),cy:Y(la),r:2.2}),s("text",{class:"city halo",x:X(lo)+(d=="r"?5:-5),y:Y(la)+3,"text-anchor":d=="r"?"start":"end"},t));
+}
+// Road cameras (tipo "carretera") do not look at the border, so they do not count
+const atBorder=c=>c.camaras.filter(k=>!k.carretera),road=c=>c.camaras.some(k=>k.carretera);
+const state=c=>atBorder(c).some(k=>k.confirmada)?"cam":atBorder(c).length?"maybe":"";
+const truck=c=>c.camiones=="sí";
+// Circle radius and number size: trucks (or not known yet) 11, no trucks 8.25, closed 6
+const noTruck=c=>c.estatus=="existente"&&c.camiones=="no";
+const size=c=>c.estatus=="cerrado"?[6,7]:noTruck(c)?[8.25,9]:[11,11];
+// Truck symbol, 18 x 11, facing right
+const sym=s("symbol",{id:"truck",viewBox:"0 0 18 11"});
+sym.append(s("path",{d:"M0 0H10.5V8H0ZM11.5 2.5H15L18 5.5V8H11.5Z"}),s("circle",{cx:4,cy:8.7,r:2.3,fill:"#111",stroke:"#fff","stroke-width":.8}),s("circle",{cx:14,cy:8.7,r:2.3,fill:"#111",stroke:"#fff","stroke-width":.8}));
+// Camera symbol, 14 x 10
+const camSym=s("symbol",{id:"camera",viewBox:"0 0 14 10"});camSym.append(s("path",{d:"M0 1H9V9H0ZM10 4L14 1.5V8.5L10 6Z"}));
+svg.append(sym,camSym);
+const roadBadge=(x,y)=>{const b=s("g",{class:"road"});b.append(s("rect",{x:x-9,y:y-6,width:18,height:12,rx:2}),s("use",{href:"#camera",x:x-6,y:y-4.3,width:12,height:8.6}));return b};
+const badge=(x,y)=>{const b=s("g",{class:"badge"});b.append(s("rect",{x:x-9,y:y-6,width:18,height:12,rx:2}),s("use",{href:"#truck",x:x-8,y:y-4.9,width:16,height:9.8}));return b};
+const dots={},rows={};
+const hot=(n,on)=>{dots[n].classList.toggle("hot",on);rows[n].classList.toggle("hot",on)};
+const pts=CRUCES.map(c=>({c,x:X(+c.lon),y:Y(+c.lat)}));
+for(const {c,x,y} of pts)svg.append(s("circle",{cx:x,cy:y,r:2,fill:"#d00"}));
+// Put each truck on the side of its circle with the most free space
+const spots=pts.map(({c,x,y})=>({n:c.numero,x,y,bx:x+ +c.dx,by:y+ +c.dy})),placed=[];
+const far=(px,py,a)=>{const vx=a.bx-a.x,vy=a.by-a.y,t=Math.max(0,Math.min(1,((px-a.x)*vx+(py-a.y)*vy)/(vx*vx+vy*vy)));return Math.hypot(px-a.x-t*vx,py-a.y-t*vy)};
+function place(n){
+  const me=spots.find(a=>a.n==n);let best;
+  for(let d=0;d<360;d+=15){
+    const px=me.bx+21*Math.cos(d*Math.PI/180),py=me.by+17*Math.sin(d*Math.PI/180);
+    const free=Math.min(24,far(px,py,me)+6,...spots.filter(a=>a!==me).flatMap(a=>[Math.hypot(px-a.bx,py-a.by)-11,far(px,py,a)]),...placed.map(p=>Math.hypot(px-p[0],py-p[1])-8));
+    if(!best||free>best[2]+.01)best=[px,py,free];
+  }
+  placed.push(best);return best;
+}
+for(const {c,x,y} of pts){
+  const bx=x+ +c.dx,by=y+ +c.dy,L=Math.hypot(c.dx,c.dy),[R,F]=size(c);
+  const a=s("g",{class:`pt ${c.estatus} ${state(c)}`,tabindex:0,role:"button","aria-label":`${c.numero}. ${c.nombre}${truck(c)?", permite camiones":""}`,"data-n":c.numero});
+  a.append(s("title",{},`${c.numero}. ${c.nombre}`),s("line",{x1:x,y1:y,x2:bx-c.dx/L*R,y2:by-c.dy/L*R}),s("circle",{cx:bx,cy:by,r:R}),s("text",{x:bx,y:by+F*.36,style:`font-size:${F}px`},c.numero),s("circle",{cx:bx,cy:by,r:11,style:"fill:transparent;stroke:none"}));
+  if(truck(c)){const[px,py]=place(c.numero);a.append(badge(px,py))}
+  if(road(c)){const[px,py]=place(c.numero);a.append(roadBadge(px,py))}
+  a.onclick=()=>show(c);a.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();show(c)}};
+  a.onmouseenter=()=>hot(c.numero,true);a.onmouseleave=()=>hot(c.numero,false);
+  svg.append(a);dots[c.numero]=a;
+}
+// Legend
+const count=f=>CRUCES.filter(f).length,g=s("g",{transform:"translate(0,792)"});
+g.append(s("line",{x2:1240,stroke:"#111"}));
+[["existente","","Existentes",count(c=>c.estatus=="existente")],["propuesto","","Propuestos",count(c=>c.estatus=="propuesto")],["cerrado","","Cerrados",count(c=>c.estatus=="cerrado")],["existente","cam","Con cámara",count(c=>state(c)=="cam")],["existente","maybe","Cámara sugerida",count(c=>state(c)=="maybe")]].forEach(([k,m,t,n],i)=>{
+  const x=[35,185,340,480,642][i],r=s("g",{class:`pt ${k} ${m}`,style:"cursor:default"});const [R,F]=k=="cerrado"?[6,7]:[11,11];r.append(s("circle",{cx:x,cy:35,r:R}),s("text",{x,y:35+F*.36,style:`font-size:${F}px`},"#"));
+  g.append(r,s("text",{x:x+20,y:40,"font-size":15},`${t}: ${n}`));
+});
+g.append(badge(853,35),s("text",{x:869,y:40,"font-size":15},`Permite camiones: ${count(truck)}`));
+const small=s("g",{class:"pt existente",style:"cursor:default"});small.append(s("circle",{cx:1050,cy:35,r:8.25}),s("text",{x:1050,y:38.2,style:"font-size:9px"},"#"));
+g.append(small,s("text",{x:1066,y:40,"font-size":15},`Sin camiones: ${count(noTruck)}`));
+g.append(roadBadge(35,66),s("text",{x:55,y:71,"font-size":15},`Cámara de carretera, no mira hacia la frontera: ${count(road)}`));
+svg.append(g);
+// Table
+const groups=[...["Baja California / California","Sonora / Arizona","Chihuahua / Nuevo México","Chihuahua / Texas","Coahuila / Texas","Nuevo León / Texas","Tamaulipas / Texas"].map(e=>[e,c=>c.estatus=="existente"&&c.estados==e]),["Propuestos",c=>c.estatus=="propuesto"],["Cerrados",c=>c.estatus=="cerrado"]];
+const tables=[];
+const month=c=>(c.camiones_estimado?"~":"")+c.camiones_mes.toLocaleString("en-US");
+const icon=t=>{const i=s("svg",{class:"truck",viewBox:"0 0 18 11",role:"img","aria-label":t});i.append(s("title",{},t),s("use",{href:"#truck",width:18,height:11}));return i};
+groups.forEach(([t,f],i)=>{
+  const tb=h("table"),hd=h("tr");for(const x of ["No.",t,"","Al mes","Cámara"])hd.append(h("th",x));hd.cells[2].append(icon("Camiones"));hd.cells[3].title="Camiones que entran a Estados Unidos, promedio mensual";tb.append(hd);
+  for(const c of CRUCES.filter(f)){
+    const tr=h("tr"),b=h("button",c.nombre),n=h("td"),tk=h("td"),mo=h("td"),cam=h("td");if(c.rango)mo.append(h("span","#"+c.rango,"rk"),month(c));if(truck(c))tk.append(icon("Permite camiones"));else if(c.camiones=="por confirmar"){tk.textContent="?";tk.title="Camiones: por confirmar"}b.type="button";b.onclick=()=>show(c);n.append(b);
+    if(!c.camaras.length)cam.textContent="–";
+    c.camaras.forEach((k,j)=>{if(j)cam.append(" ");const a=h("a",(c.camaras.length>1?j+1:"Ver")+(k.confirmada?"":" ?"));if(k.carretera){const i=s("svg",{class:"road",viewBox:"0 0 14 10"});i.append(s("use",{href:"#camera",width:14,height:10}));a.textContent=k.confirmada?"":" ?";a.prepend(i);a.setAttribute("aria-label","Cámara de carretera"+(k.confirmada?"":", por confirmar"))}a.href=k.enlace;a.target="_blank";a.rel="noopener";a.title=(k.carretera?"Cámara de carretera. ":"")+(k.confirmada?"":"Sugerencia por confirmar: ")+k.enlace;cam.append(a)});
+    tr.append(h("td",c.numero),n,tk,mo,cam);tr.onmouseenter=()=>hot(c.numero,true);tr.onmouseleave=()=>hot(c.numero,false);
+    tb.append(tr);rows[c.numero]=tr;
+  }
+  $(i<4?"c1":"c2").append(tb);tables.push(tb);
+});
+$("src").textContent=SUR?"No se muestra el número de camiones al mes: los datos del mapa (BTS) solo cuentan los camiones que entran a Estados Unidos. Los cruces marcados con camión son los que permiten camiones hacia Estados Unidos; falta confirmar cada uno hacia México.":NOTA_CAMIONES;
+// "Más camiones primero": the same rows, moved to two ranking tables and back
+const home=tables.map(t=>[t,[...t.rows]]),order=CRUCES.filter(c=>c.rango).sort((a,b)=>a.rango-b.rango),half=Math.ceil(order.length/2);
+const ranking=[order.slice(0,half),order.slice(half)].map((part,i)=>{
+  const tb=h("table"),hd=home[0][1][0].cloneNode(true);hd.cells[1].textContent=i?"Siguientes":"Más camiones hacia Estados Unidos";
+  tb.append(hd);tb.hidden=true;$(i?"c2":"c1").prepend(tb);return[tb,part];
+});
+// Progress bars: truck crossings and truck volume with a camera
+const sum=f=>CRUCES.filter(c=>truck(c)&&f(c)).reduce((t,c)=>t+c.camiones_mes,0),all=()=>true,is=k=>c=>state(c)==k;
+const bar=(name,ok,maybe,total,value,wait)=>{
+  const d=h("div"),top=h("div",null,"top"),b=h("div",null,"bar"),pct=n=>100*n/total;
+  top.append(h("span",name),h("b",value(ok,Math.round(pct(ok)))));
+  b.setAttribute("role","img");b.setAttribute("aria-label",`${name}: ${top.lastChild.textContent}. ${wait(maybe,Math.round(pct(maybe)))}`);
+  for(const n of[ok,maybe]){const i=h("i");i.style.width=pct(n)+"%";b.append(i)}
+  d.append(top,b,h("div",wait(maybe,Math.round(pct(maybe))),"wait"));return d};
+$("count").append(
+  bar("Cruces de camiones con cámara confirmada",count(c=>truck(c)&&state(c)=="cam"),count(c=>truck(c)&&state(c)=="maybe"),count(truck),(n,p)=>`${n} de ${count(truck)} (${p}%)`,n=>`+ ${n} por confirmar`),
+  ...SUR?[]:[bar("Volumen de camiones con cámara confirmada",sum(is("cam")),sum(is("maybe")),sum(all),(n,p)=>`~${p}% del total`,(n,p)=>`+ ~${p}% por confirmar`)]);
+$("only").onchange=$("trucks").onchange=$("rank").onchange=()=>{
+  const rk=$("rank").checked;
+  if(rk)for(const[t,part]of ranking)t.append(...part.map(c=>rows[c.numero]));else for(const[t,r]of home)t.append(...r);
+  for(const c of CRUCES){const hide=$("only").checked&&state(c)=="cam"||$("trucks").checked&&!truck(c);rows[c.numero].hidden=hide;dots[c.numero].style.display=hide?"none":""}
+  const empty=t=>![...t.rows].slice(1).some(r=>!r.hidden);
+  for(const t of tables)t.hidden=rk||empty(t);
+  for(const[t]of ranking)t.hidden=!rk||empty(t);
+};
+// Aerial photo with the crossing, its cameras and the direction they look
+const wind=d=>["norte","noreste","este","sureste","sur","suroeste","oeste","noroeste"][Math.round(d/45)%8];
+const km=(c,k)=>{const r=Math.PI/180,d=Math.hypot((k.lat-c.lat)*111.32,(k.lon-c.lon)*111.32*Math.cos(c.lat*r));return d<1?Math.round(d*20)*50+" m":d.toFixed(1)+" km"};
+function aerial(c){
+  const[w,so,e,no]=c.aereo,f=h("figure",null,"air"),v=s("svg",{viewBox:"0 0 960 600",role:"img"}),A=lo=>(lo-w)/(e-w)*960,B=la=>(no-la)/(no-so)*600;
+  v.append(s("image",{href:`images/aereo/${c.numero}.jpg`,width:960,height:600}));
+  const label=(x,y,t,col)=>{const l=x>700;v.append(s("text",{x:x+(l?-20:20),y:y+(y<40?24:y>570?-8:6),"text-anchor":l?"end":"start",fill:col},t))};
+  const x=A(c.lon),y=B(c.lat),seen=c.camaras.map((k,i)=>({k,i})).filter(a=>a.k.lat),many=c.camaras.length>1;
+  for(const{k,i}of seen){
+    const a=A(k.lon),b=B(k.lat),t=d=>[a+95*Math.sin(d*Math.PI/180),b-95*Math.cos(d*Math.PI/180)].map(n=>n.toFixed(1)).join(" ");
+    if(k.dir)v.append(s("path",{d:`M${a} ${b}L${t(+k.dir-24)}A95 95 0 0 1 ${t(+k.dir+24)}Z`,fill:"#ffd500","fill-opacity":.55,stroke:"#111","stroke-width":1.5}));
+    if(k.precision!="exacta")v.append(s("circle",{cx:a,cy:b,r:30,fill:"none",stroke:"#fff","stroke-width":5}),s("circle",{cx:a,cy:b,r:30,fill:"none",stroke:"#0a4fb8","stroke-width":2.5,"stroke-dasharray":"7 5"}));
+    v.append(s("circle",{cx:a,cy:b,r:14,fill:k.carretera?"#333":"#0a4fb8",stroke:"#fff","stroke-width":2.5}),s("use",{href:"#camera",x:a-8,y:b-5.7,width:16,height:11.4,fill:"#fff"}));
+  }
+  v.append(s("circle",{cx:x,cy:y,r:9,fill:"#d00",stroke:"#fff","stroke-width":3}));
+  label(x,y,"Cruce "+c.numero,"#b00000");for(const{k,i}of seen)label(A(k.lon)+(k.precision=="exacta"?0:A(k.lon)>700?-15:15),B(k.lat),"Cámara"+(many?" "+(i+1):""),"#0a3f96");
+  const m=(e-w)*111320*Math.cos(c.lat*Math.PI/180),len=[100,200,500,1000,2000].filter(n=>n/m<.3).pop();
+  v.append(s("path",{d:`M24 578H${24+len/m*960}`,stroke:"#fff","stroke-width":9}),s("path",{d:`M24 578H${24+len/m*960}`,stroke:"#111","stroke-width":4}),s("text",{x:24,y:564,fill:"#111"},len<1000?len+" m":len/1000+" km"),s("text",{x:930,y:30,"text-anchor":"middle",fill:"#111"},"N ↑"));
+  const say=c.camaras.map((k,i)=>`Cámara${many?" "+(i+1):""}: `+(k.lat?`${k.precision=="exacta"?"a":"más o menos a"} ${km(c,k)} del cruce`:"falta saber el punto exacto")+(k.dir?`, mira hacia el ${wind(k.dir)}`:", falta saber hacia dónde mira")+(k.lat&&k.precision!="exacta"?" (círculo punteado = punto aproximado)":""));
+  v.setAttribute("aria-label","Foto aérea. "+say.join(". "));
+  f.append(v,h("figcaption",say.join(". ")+". Foto aérea: USGS, puede no ser reciente."));return f}
+// Camera window
+const dlg=$("dlg");
+function show(c){
+  dlg.replaceChildren();
+  const x=h("button","×","x");x.type="button";x.setAttribute("aria-label","Cerrar");x.onclick=()=>dlg.close();
+  const t=h("h2",`${c.numero}. ${c.nombre}`);t.id="dt";dlg.append(x,t,h("p",`${c.estados}. Estatus: ${c.estatus}`));
+  const can=["camiones","autos","peatones","tren"],yes=can.filter(k=>c[k]=="sí"),q=can.filter(k=>c[k]=="por confirmar");
+  if(yes.length)dlg.append(h("p",`Cruzan: ${yes.join(", ")}${q.length?". Por confirmar: "+q.join(", "):""}`));
+  if(c.rango&&!SUR){const p=h("p");p.append(h("b","Camiones al mes hacia Estados Unidos: "),`${month(c)}${c.camiones_estimado?" (estimado)":""}. Lugar ${c.rango} de ${order.length}`);dlg.append(p)}
+  if(c.horario)dlg.append(h("p","Horario: "+c.horario));
+  if(c.nota)dlg.append(h("p",c.nota));
+  if(!c.camaras.length)dlg.append(h("p",`Este cruce no tiene cámara ${way} todavía. Para agregarla, manda el enlace con el número ${c.numero}.`,"none"));
+  for(const k of c.camaras){
+    const d=h("div",null,"view"),a=h("a",k.enlace);a.href=k.enlace;a.target="_blank";a.rel="noopener";
+    d.append(h("b",(c.camaras.length>1?c.camaras.indexOf(k)+1+". ":"")+(k.carretera?"Cámara de carretera"+(k.confirmada?": ":", por confirmar: "):k.confirmada?"Cámara: ":"Sugerencia por confirmar: ")),a);if(k.nota)d.append(h("p",k.nota));
+    if(k.ubicacion){
+      const u=h("p"),la=k.lat||c.lat,lo=k.lon||c.lon,m=h("a",k.lat?"Ver la cámara en el mapa":"Ver el puente en el mapa");
+      m.href=`https://www.openstreetmap.org/?mlat=${la}&mlon=${lo}#map=17/${la}/${lo}`;m.target="_blank";m.rel="noopener";
+      u.append(h("b","Ubicación de la cámara: "),`${k.ubicacion}${k.precision?` (${k.precision})`:""}. `,m);d.append(u)}
+    const yt=k.enlace.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|embed\/)|youtu\.be\/)([\w-]{11})/);
+    if(yt&&location.protocol.startsWith("http")){const f=h("iframe");f.src=`https://www.youtube-nocookie.com/embed/${yt[1]}`;f.allow="fullscreen";f.title="Cámara en vivo de "+c.nombre;f.referrerPolicy="strict-origin-when-cross-origin";d.append(f)}
+    else if(/\.m3u8(\?|$)/i.test(k.enlace)){
+      const v=h("video"),no=()=>v.replaceWith(h("p","El video no se puede ver aquí. Abre el enlace en Safari.","none"));
+      d.append(v);
+      if(v.canPlayType("application/vnd.apple.mpegurl")){v.controls=v.muted=v.autoplay=v.playsInline=true;v.setAttribute("aria-label","Cámara en vivo de "+c.nombre);v.onerror=no;v.src=k.enlace}else no();}
+    dlg.append(d);
+  }
+  if(c.aereo&&c.camaras.length)dlg.append(aerial(c));
+  dlg.showModal();
+}
+dlg.onclose=()=>{const v=dlg.querySelector("video");if(v){v.onerror=null;v.removeAttribute("src");v.load()}dlg.replaceChildren()};
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+</script>
+</body>
+</html>
