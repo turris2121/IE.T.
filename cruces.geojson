@@ -1456,6 +1456,209 @@
      26.4037
     ]
    }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": "S1",
+    "nombre": "Ciudad Hidalgo-Tecún Umán II (Suchiate II)",
+    "pais": "Guatemala",
+    "estados": "Chiapas / San Marcos",
+    "camiones": "sí",
+    "aduana": "sí",
+    "horario": "Exportación: lunes a viernes 8:00-20:00, sábados 8:00-15:00",
+    "nota": "Puente Ing. Luis Cabrera. Es el puente de carga.",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -92.14749,
+     14.70148
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": "S2",
+    "nombre": "Ciudad Hidalgo-Tecún Umán I (Suchiate I)",
+    "pais": "Guatemala",
+    "estados": "Chiapas / San Marcos",
+    "camiones": "por confirmar",
+    "aduana": "no",
+    "nota": "Puente Dr. Rodolfo Robles. No aparece en la lista oficial de aduanas de 2026.",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -92.146,
+     14.6766
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": "S3",
+    "nombre": "Talismán-El Carmen",
+    "pais": "Guatemala",
+    "estados": "Chiapas / San Marcos",
+    "camiones": "por confirmar",
+    "aduana": "sí",
+    "horario": "Exportación: lunes a viernes 9:00-19:00, sábados y domingos 9:00-14:00",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -92.14696,
+     14.96513
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": "S4",
+    "nombre": "Ciudad Cuauhtémoc-La Mesilla",
+    "pais": "Guatemala",
+    "estados": "Chiapas / Huehuetenango",
+    "camiones": "por confirmar",
+    "aduana": "sí",
+    "horario": "Exportación: lunes a sábado 8:00-20:00, domingos 8:00-15:00",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -91.98544,
+     15.64372
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": "S5",
+    "nombre": "Carmen Xhán-Gracias a Dios",
+    "pais": "Guatemala",
+    "estados": "Chiapas / Huehuetenango",
+    "camiones": "por confirmar",
+    "aduana": "no",
+    "nota": "No aparece en la lista oficial de aduanas de 2026.",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -91.74923,
+     16.044
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": "S6",
+    "nombre": "Nueva Orizaba-Ingenieros",
+    "pais": "Guatemala",
+    "estados": "Chiapas / Quiché",
+    "camiones": "por confirmar",
+    "aduana": "sí",
+    "horario": "Exportación: lunes a viernes 9:00-17:00",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -90.643,
+     16.074
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": "S7",
+    "nombre": "Frontera Corozal-Bethel",
+    "pais": "Guatemala",
+    "estados": "Chiapas / Petén",
+    "camiones": "por confirmar",
+    "aduana": "no",
+    "nota": "Cruce por el río Usumacinta. No aparece en la lista oficial de aduanas de 2026.",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -90.887,
+     16.82156
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": "S8",
+    "nombre": "El Ceibo",
+    "pais": "Guatemala",
+    "estados": "Tabasco / Petén",
+    "camiones": "por confirmar",
+    "aduana": "sí",
+    "horario": "Exportación: lunes a viernes 9:00-17:30",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -90.98555,
+     17.25875
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": "S9",
+    "nombre": "Subteniente López-Santa Elena",
+    "pais": "Belice",
+    "estados": "Quintana Roo / Corozal",
+    "camiones": "por confirmar",
+    "aduana": "sí",
+    "horario": "Exportación: lunes a viernes 9:00-18:00",
+    "nota": "Puente antiguo. Según la prensa, está cerrado a la carga pesada desde 2013 y lo están reconstruyendo.",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -88.39643,
+     18.49176
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "numero": "S10",
+    "nombre": "Subteniente López II (Chactemal)",
+    "pais": "Belice",
+    "estados": "Quintana Roo / Corozal",
+    "camiones": "sí",
+    "aduana": "sí",
+    "horario": "Exportación: lunes a viernes 9:00-18:00",
+    "nota": "Puente nuevo. La carga pasa por aquí según la prensa.",
+    "marker-color": "#0a8a2a"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -88.389,
+     18.5034
+    ]
+   }
   }
  ]
 }

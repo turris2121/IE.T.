@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Puertos fronterizos México-Estados Unidos</title>
+<title>Puertos fronterizos de México</title>
 <style>
 :root{--ok:#0a8a2a;--new:#0a66d8;--shut:#b800b8;--ink:#111;--soft:#555}
 *{box-sizing:border-box}
@@ -12,10 +12,12 @@ body{margin:0;background:#fff;color:var(--ink);font:13px/1.35 "Helvetica Neue",A
 .map{border-right:2px solid #111;min-width:0;position:relative}
 svg{display:block;width:100%;height:auto}
 .land{fill:none;stroke:#222;stroke-width:.9;stroke-linejoin:round}
+.shore{fill:none;stroke:#b5b5b5;stroke-width:.9}
 .state{fill:none;stroke:#777;stroke-width:.8;stroke-dasharray:9 3 2 3}
 .river{fill:none;stroke:#35b9d6;stroke-width:.9;stroke-linejoin:round}
 .border{fill:none;stroke:#1a2fd0;stroke-width:1.8;stroke-linejoin:round}
 .city{font-size:9px;font-weight:600}.st{font-size:13px;letter-spacing:5px;fill:#333}.sea{font-size:11px;letter-spacing:1px;fill:#2b6c80}
+.cut{fill:none;stroke-linejoin:round;stroke-linecap:round}
 .halo{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
 .pt{cursor:pointer;outline:none}
 .pt line{stroke:#222;stroke-width:.8}
@@ -80,10 +82,10 @@ dialog p{margin:4px 0}.x{position:absolute;right:10px;top:10px;font:22px/1 Arial
 <nav class="menu" aria-label="Secciones"><a href="index.html" aria-current="page">Cruces</a><a href="aviones.html">Aviones de carga</a><a href="barcos.html">Barcos de carga</a></nav>
 <nav class="tabs" aria-label="Camiones por sentido, y trenes"><a href="#norte">Hacia Estados Unidos</a><a href="#sur">Hacia México</a><a href="#trenes">Trenes</a></nav>
 <div class="sheet" id="sheet">
-  <div class="map"><svg id="map" viewBox="0 0 1240 886" role="group" aria-label="Mapa de la frontera con los 61 cruces"></svg></div>
+  <div class="map"><svg id="map" viewBox="0 52 1240 782" role="group" aria-label="Mapa de las dos fronteras de México: 61 cruces con Estados Unidos y 10 con Guatemala y Belice"></svg></div>
   <div class="side">
-    <h1 id="h1">Puertos fronterizos México-Estados Unidos</h1>
-    <p class="by">Numeración y nombres: CILA/IBWC, marzo de 2024</p>
+    <h1 id="h1">Puertos fronterizos de México: Estados Unidos, Guatemala y Belice</h1>
+    <p class="by">Numeración y nombres: CILA/IBWC, marzo de 2024. S1 a S10: numeración de este mapa</p>
     <div class="bars" id="count"></div>
     <div class="tools"><div class="checks"><label><input type="checkbox" autocomplete="off" id="trucks"> Solo camiones</label><label class="onlyN"><input type="checkbox" autocomplete="off" id="rank"> Más camiones primero</label><label><input type="checkbox" autocomplete="off" id="only"> Solo los que no tienen cámara</label></div></div>
     <div class="cols"><div id="c1"></div><div id="c2"></div></div>
@@ -106,13 +108,25 @@ if(SUR){document.body.classList.add("sur");$("h1").textContent="Camiones hacia M
 const RAIL={2:"2506",7:"2507",16:"2604",23:"2402",25:"2402",37:"2303",40:"2304",53:"2301"};
 if(TREN){document.body.classList.add("tren");$("h1").textContent=document.title="Trenes que entran a Estados Unidos"}
 const X=lon=>(lon+118.95)*54,Y=lat=>(35.25-lat)*63;
-svg.append(s("clipPath",{id:"c"}));$("c").append(s("rect",{width:1240,height:792}));
-const path=(k,c)=>svg.append(s("path",{class:c,"clip-path":"url(#c)",d:BASE[k].map(l=>"M"+l.map(p=>X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join("L")).join("")}));
-path("rios","river");path("estados","state");path("costa","land");path("frontera","border");
-for(const [t,lo,la] of [["CALIFORNIA",-117.6,34.6],["ARIZONA",-112.6,34.5],["NUEVO MÉXICO",-107.1,34.3],["TEXAS",-100.4,31.6],["SONORA",-111.2,29.6],["CHIHUAHUA",-107.4,28.2],["COAHUILA",-103.1,27.4],["NUEVO LEÓN",-101.3,24.8],["OKLAHOMA",-98.6,34.75]])svg.append(s("text",{class:"st halo",x:X(lo),y:Y(la)},t));
-svg.append(s("text",{class:"sea",x:X(-118.7),y:Y(30.2)},"OCÉANO PACÍFICO"),s("text",{class:"sea halo",x:1236,y:Y(27.52),"text-anchor":"end"},"GOLFO DE"),s("text",{class:"sea halo",x:1236,y:Y(27.29),"text-anchor":"end"},"MÉXICO"));
+// Only a strip along each border is drawn: the border line itself, drawn very wide, is the mask
+const XS=lon=>(lon+92.246)*70+215,YS=lat=>(18.5-lat)*72+400;
+svg.append(s("clipPath",{id:"c"}));$("c").append(s("rect",{width:1240,height:740}));
+function strip(id,B,x,y,wide,layers){
+  const d=k=>B[k].map(l=>"M"+l.map(p=>x(p[0]).toFixed(1)+" "+y(p[1]).toFixed(1)).join("L")).join(""),m=s("mask",{id,maskUnits:"userSpaceOnUse",x:0,y:0,width:1240,height:740});
+  m.append(s("path",{class:"cut",d:d("frontera"),stroke:"#fff","stroke-width":wide}));
+  const z=s("g",{mask:`url(#${id})`});for(const[k,c]of layers)z.append(s("path",{class:c,d:d(k)}));
+  const all=s("g",{"clip-path":"url(#c)"});
+  all.append(m,s("path",{class:"cut",d:d("frontera"),stroke:"#c4c4c4","stroke-width":wide+2}),s("path",{class:"cut",d:d("frontera"),stroke:"#fff","stroke-width":wide}),z);svg.append(all);return all}
+strip("mn",BASE,X,Y,170,[["rios","river"],["estados","state"],["costa","land"],["frontera","border"]]);
+svg.append(s("rect",{x:12,y:352,width:640,height:378,fill:"#fff",stroke:"#111","stroke-width":1.5}));
+const southMap=strip("ms",BASE_SUR,XS,YS,84,[["rios","river"],["vecinos","border"],["costa","shore"],["frontera","border"]]);
+// State names sit outside the strip, so they never cover a circle
+for(const[t,x,y]of[["CALIFORNIA",110,70],["BAJA CALIFORNIA",50,296],["ARIZONA",390,108],["SONORA",450,322],["NUEVO MÉXICO",590,118],["CHIHUAHUA",664,490],["TEXAS",930,232],["COAHUILA",820,538],["TAMAULIPAS",925,692]])svg.append(s("text",{class:"st halo",x,y,style:"text-anchor:start"},t));
+const south=s("g",SUR||TREN?{opacity:.3}:{});if(SUR||TREN)southMap.setAttribute("opacity",.3);
+for(const[t,x,y,c]of[["Guatemala y Belice",24,376,"font-size:17px;font-weight:700"],["Otra escala",24,393,"font-size:11px;fill:#555"],["GUATEMALA",470,650,"font-size:13px;letter-spacing:4px"],["BELICE",535,520,"font-size:13px;letter-spacing:4px"],["MÉXICO",50,470,"font-size:13px;letter-spacing:4px"]])south.append(s("text",{x,y,style:c},t));
+svg.append(south);
 // city, lon, lat, side of the dot: r right, l left
-for(const [t,lo,la,d] of [["Los Ángeles",-118.24,34.05,"r"],["San Diego",-117.16,32.95,"l"],["Phoenix",-112.07,33.45,"r"],["Hermosillo",-110.97,29.07,"r"],["Albuquerque",-106.65,35.08,"r"],["Cd. Juárez",-106.5,31.6,"l"],["Chihuahua",-106.07,28.63,"r"],["San Antonio",-98.49,29.42,"r"],["Austin",-97.74,30.27,"r"],["Dallas",-96.8,32.78,"l"],["Lubbock",-101.86,33.58,"r"],["Monterrey",-100.31,25.67,"l"]]){
+for(const [t,lo,la,d] of [["San Diego",-117.16,32.95,"l"],["Cd. Juárez",-106.5,31.6,"l"]]){
   if(X(lo)>1230)continue;
   svg.append(s("circle",{cx:X(lo),cy:Y(la),r:2.2}),s("text",{class:"city halo",x:X(lo)+(d=="r"?5:-5),y:Y(la)+3,"text-anchor":d=="r"?"start":"end"},t));
 }
@@ -136,7 +150,7 @@ const roadBadge=(x,y)=>{const b=s("g",{class:"road"});b.append(s("rect",{x:x-9,y
 const badge=(x,y,k="truck")=>{const b=s("g",{class:"badge"});b.append(s("rect",{x:x-9,y:y-6,width:18,height:12,rx:2}),s("use",{href:"#"+k,x:x-8,y:y-4.9,width:16,height:9.8}));return b};
 const dots={},rows={};
 const hot=(n,on)=>{dots[n].classList.toggle("hot",on);rows[n]?.classList.toggle("hot",on)};
-const pts=CRUCES.map(c=>({c,x:X(+c.lon),y:Y(+c.lat)}));
+const pts=[...CRUCES.map(c=>({c,x:X(+c.lon),y:Y(+c.lat)})),...CRUCES_SUR.map(c=>({c,x:XS(+c.lon),y:YS(+c.lat)}))],faded=c=>c.pais?SUR||TREN:TREN&&!RAIL[c.numero];
 for(const {c,x,y} of pts)svg.append(s("circle",{cx:x,cy:y,r:2,fill:"#d00"}));
 // Put each truck on the side of its circle with the most free space
 const spots=pts.map(({c,x,y})=>({n:c.numero,x,y,bx:x+ +c.dx,by:y+ +c.dy})),placed=[];
@@ -150,11 +164,14 @@ function place(n){
   }
   placed.push(best);return best;
 }
+// Short names next to the southern circles; true = on the left
+const NM={S1:["Suchiate II",true],S2:["Suchiate I",true],S3:["Talismán",true],S4:["Cd. Cuauhtémoc",true],S5:["Carmen Xhán",true],S6:["Nueva Orizaba",false],S7:["Frontera Corozal",true],S8:["El Ceibo",true],S9:["Subteniente López",true],S10:["Chactemal",true]};
 for(const {c,x,y} of pts){
-  const bx=x+ +c.dx,by=y+ +c.dy,L=Math.hypot(c.dx,c.dy),[R,F]=size(c);
+  const bx=x+ +c.dx,by=y+ +c.dy,L=Math.hypot(c.dx,c.dy),[R,G]=size(c),F=c.pais?9:G;
   const a=s("g",{class:`pt ${c.estatus} ${state(c)}`,tabindex:0,role:"button","aria-label":`${c.numero}. ${c.nombre}${TREN?"":truck(c)?", permite camiones":""}`,"data-n":c.numero});
   a.append(s("title",{},`${c.numero}. ${c.nombre}`),s("line",{x1:x,y1:y,x2:bx-c.dx/L*R,y2:by-c.dy/L*R}),s("circle",{cx:bx,cy:by,r:R}),s("text",{x:bx,y:by+F*.36,style:`font-size:${F}px`},c.numero),s("circle",{cx:bx,cy:by,r:11,style:"fill:transparent;stroke:none"}));
-  if(TREN&&!RAIL[c.numero]){a.classList.add("off");a.removeAttribute("tabindex");a.setAttribute("aria-hidden","true")}
+  if(faded(c)){a.classList.add("off");a.removeAttribute("tabindex");a.setAttribute("aria-hidden","true")}
+  if(c.pais&&!faded(c)){const[t,l]=NM[c.numero],w=size(c)[0]+(truck(c)?26:5);a.append(s("text",{class:"nm halo",x:bx+(l?-w:w),y:by+4,style:`text-anchor:${l?"end":"start"};fill:#111;font-size:11.5px;font-weight:600`},t))}
   if(TREN){if(RAIL[c.numero]){const[px,py]=place(c.numero);a.append(badge(px,py,"train"))}}
   else if(truck(c)){const[px,py]=place(c.numero);a.append(badge(px,py))}
   if(road(c)){const[px,py]=place(c.numero);a.append(roadBadge(px,py))}
@@ -163,7 +180,7 @@ for(const {c,x,y} of pts){
   svg.append(a);dots[c.numero]=a;
 }
 // Legend
-const count=f=>CRUCES.filter(f).length,g=s("g",{transform:"translate(0,792)"});
+const count=f=>CRUCES.filter(f).length,g=s("g",{transform:"translate(0,740)"});
 g.append(s("line",{x2:1240,stroke:"#111"}));
 if(TREN){
   const on=s("g",{class:"pt existente",style:"cursor:default"}),off=s("g",{class:"pt existente off"});
@@ -178,16 +195,17 @@ g.append(badge(853,35),s("text",{x:869,y:40,"font-size":15},`Permite camiones: $
 const small=s("g",{class:"pt existente",style:"cursor:default"});small.append(s("circle",{cx:1050,cy:35,r:8.25}),s("text",{x:1050,y:38.2,style:"font-size:9px"},"#"));
 g.append(small,s("text",{x:1066,y:40,"font-size":15},`Sin camiones: ${count(noTruck)}`));
 g.append(roadBadge(35,66),s("text",{x:55,y:71,"font-size":15},`Cámara de carretera, no mira hacia la frontera: ${count(road)}`));
+{const m=s("g",{class:"pt existente",style:"cursor:default"});m.append(s("circle",{cx:480,cy:66,r:11}),s("text",{x:480,y:69.5,style:"font-size:9px"},"S#"));if(!SUR)g.append(m,s("text",{x:500,y:71,"font-size":15},`Guatemala y Belice: ${CRUCES_SUR.length}`))}
 }
 svg.append(g);
 // Table
-const groups=[...["Baja California / California","Sonora / Arizona","Chihuahua / Nuevo México","Chihuahua / Texas","Coahuila / Texas","Nuevo León / Texas","Tamaulipas / Texas"].map(e=>[e,c=>c.estatus=="existente"&&c.estados==e]),["Propuestos",c=>c.estatus=="propuesto"],["Cerrados",c=>c.estatus=="cerrado"]];
+const groups=[...["Baja California / California","Sonora / Arizona","Chihuahua / Nuevo México","Chihuahua / Texas","Coahuila / Texas","Nuevo León / Texas","Tamaulipas / Texas"].map(e=>[e,c=>c.estatus=="existente"&&c.estados==e]),["Propuestos",c=>c.estatus=="propuesto"],["Cerrados",c=>c.estatus=="cerrado"],...SUR?[]:[["Guatemala y Belice",null]]];
 const tables=[];
 const month=c=>(c.camiones_estimado?"~":"")+c.camiones_mes.toLocaleString("en-US");
 const icon=t=>{const i=s("svg",{class:"truck",viewBox:"0 0 18 11",role:"img","aria-label":t});i.append(s("title",{},t),s("use",{href:"#truck",width:18,height:11}));return i};
 if(!TREN)groups.forEach(([t,f],i)=>{
   const tb=h("table"),hd=h("tr");for(const x of ["No.",t,"","Al mes","Cámara"])hd.append(h("th",x));hd.cells[2].append(icon("Camiones"));hd.cells[3].title="Camiones que entran a Estados Unidos, promedio mensual";tb.append(hd);
-  for(const c of CRUCES.filter(f)){
+  for(const c of f?CRUCES.filter(f):CRUCES_SUR){
     const tr=h("tr"),b=h("button",c.nombre),n=h("td"),tk=h("td"),mo=h("td"),cam=h("td");if(c.rango)mo.append(h("span","#"+c.rango,"rk"),month(c));if(truck(c))tk.append(icon("Permite camiones"));else if(c.camiones=="por confirmar"){tk.textContent="?";tk.title="Camiones: por confirmar"}b.type="button";b.onclick=()=>show(c);n.append(b);
     if(!c.camaras.length)cam.textContent="–";
     c.camaras.forEach((k,j)=>{if(j)cam.append(" ");const a=h("a",(c.camaras.length>1?j+1:"Ver")+(k.confirmada?"":" ?"));if(k.carretera){const i=s("svg",{class:"road",viewBox:"0 0 14 10"});i.append(s("use",{href:"#camera",width:14,height:10}));a.textContent=k.confirmada?"":" ?";a.prepend(i);a.setAttribute("aria-label","Cámara de carretera"+(k.confirmada?"":", por confirmar"))}a.href=k.enlace;a.target="_blank";a.rel="noopener";a.title=(k.carretera?"Cámara de carretera. ":"")+(k.confirmada?"":"Sugerencia por confirmar: ")+k.enlace;cam.append(a)});
@@ -195,6 +213,9 @@ if(!TREN)groups.forEach(([t,f],i)=>{
     tb.append(tr);rows[c.numero]=tr;
   }
   $(i<4?"c1":"c2").append(tb);tables.push(tb);
+  if(!f){
+    const p=h("p",null,"src"),ln=(t,u)=>{const a=h("a",t);a.href=u;a.target="_blank";a.rel="noopener";return a};
+    p.append(h("b","Exportaciones de México en 2025, en todos los transportes: "),"Guatemala, US$2,881 millones (",ln("Banxico","https://www.banxico.org.mx/SieInternet/consultarDirectorioInternetAction.do?accion=consultarCuadroAnalitico&idCuadro=CA7&sector=1&locale=es"),"); Belice, US$132 millones según las importaciones de Belice (",ln("OMC","https://ttd.wto.org/en/profiles/belize"),"). Nadie publica cada mes cuántos camiones cruzan aquí. El único dato es de 2018: 160,000 camiones llenos entre Ciudad Hidalgo y Tecún Umán, en los dos sentidos. «?» = falta confirmar si pasan camiones.");$("c2").append(p)}
 });
 if(!TREN)$("src").textContent=SUR?"No se muestra el número de camiones al mes: los datos del mapa (BTS) solo cuentan los camiones que entran a Estados Unidos. Los cruces marcados con camión son los que permiten camiones hacia Estados Unidos; falta confirmar cada uno hacia México.":NOTA_CAMIONES;
 // "Más camiones primero": the same rows, moved to two ranking tables and back
@@ -217,7 +238,7 @@ if(!TREN)$("count").append(
 $("only").onchange=$("trucks").onchange=$("rank").onchange=()=>{
   const rk=$("rank").checked;
   if(rk)for(const[t,part]of ranking)t.append(...part.map(c=>rows[c.numero]));else for(const[t,r]of home)t.append(...r);
-  for(const c of CRUCES){const hide=$("only").checked&&state(c)=="cam"||$("trucks").checked&&!truck(c);rows[c.numero].hidden=hide;dots[c.numero].style.display=hide?"none":""}
+  for(const c of[...CRUCES,...SUR||TREN?[]:CRUCES_SUR]){const hide=$("only").checked&&state(c)=="cam"||$("trucks").checked&&!truck(c);rows[c.numero].hidden=hide;dots[c.numero].style.display=hide?"none":""}
   const empty=t=>![...t.rows].slice(1).some(r=>!r.hidden);
   for(const t of tables)t.hidden=rk||empty(t);
   for(const[t]of ranking)t.hidden=!rk||empty(t);
@@ -284,7 +305,8 @@ function show(c){
   if(c.rango&&!SUR&&!TREN){const p=h("p");p.append(h("b","Camiones al mes hacia Estados Unidos: "),`${month(c)}${c.camiones_estimado?" (estimado)":""}. Lugar ${c.rango} de ${order.length}`);dlg.append(p)}
   if(c.horario)dlg.append(h("p","Horario: "+c.horario));
   if(c.nota)dlg.append(h("p",c.nota));
-  if(!c.camaras.length)dlg.append(h("p",`Este cruce no tiene cámara ${TREN?"de trenes":way} todavía. Para agregarla, manda el enlace con el número ${c.numero}.`,"none"));
+  if(c.pais){const p=h("p"),m=h("a","Ver el cruce en el mapa");m.href=`https://www.openstreetmap.org/?mlat=${c.lat}&mlon=${c.lon}#map=15/${c.lat}/${c.lon}`;m.target="_blank";m.rel="noopener";p.append(c.aduana=="sí"?"Su aduana despacha exportaciones (lista oficial de 2026). ":"","Ubicación aproximada. ",m);dlg.append(p)}
+  if(!c.camaras.length)dlg.append(h("p",`Este cruce no tiene cámara ${TREN?"de trenes":c.pais?"hacia "+c.pais:way} todavía. Para agregarla, manda el enlace con el número ${c.numero}.`,"none"));
   for(const k of c.camaras){
     const d=h("div",null,"view"),a=h("a",k.enlace);a.href=k.enlace;a.target="_blank";a.rel="noopener";
     d.append(h("b",(c.camaras.length>1?c.camaras.indexOf(k)+1+". ":"")+(k.carretera?"Cámara de carretera"+(k.confirmada?": ":", por confirmar: "):k.confirmada?"Cámara: ":"Sugerencia por confirmar: ")),a);if(k.nota)d.append(h("p",k.nota));
