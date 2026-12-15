@@ -240,9 +240,9 @@ TUXPAN,MAI TAI,Liberia,en puerto,2026-12-04T06:30,,,Nueva Orleans,US,Nueva Orlea
 ALTAMIRA,APOLLO,Bahamas,sin confirmar,2026-12-04T08:00,,,,,,,descarga,Mineral en super sacos,13580.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
 ALTAMIRA,MAERSK FELIXSTOWE,Panama,sin confirmar,2026-12-04T12:30,,,,,,,descarga,Contenedores,743.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
 ALTAMIRA,MAERSK FELIXSTOWE,Panama,sin confirmar,2026-12-04T12:30,,,,,,,carga,Contenedores,135.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
-TAMPICO,ASP SUNSHINE,,en puerto,2026-12-05T15:26,2026-12-05T15:26,,,US,,US,descarga,Gasolina premium,17395.0,t,importación,,,2026-12-11T07:51,2026-12-14T14:19
-TAMPICO,ASP SUNSHINE,,en puerto,2026-12-05T15:26,2026-12-05T15:26,,,US,,US,descarga,Turbosina,7763.0,t,importación,5023000.0,,2026-12-11T07:51,2026-12-14T14:19
-TAMPICO,HOS BROWNING,,en puerto,2026-12-05T16:40,2026-12-05T16:40,,,MX,,MX,descarga,Carga proyecto,189.7,t,por confirmar,,,2026-12-11T07:51,2026-12-14T14:19
+TAMPICO,ASP SUNSHINE,,en puerto,2026-12-05T15:26,2026-12-05T15:26,,,US,,US,descarga,Gasolina premium,17395.0,t,importación,,,2026-12-11T07:51,2026-12-15T14:36
+TAMPICO,ASP SUNSHINE,,en puerto,2026-12-05T15:26,2026-12-05T15:26,,,US,,US,descarga,Turbosina,7763.0,t,importación,5023000.0,,2026-12-11T07:51,2026-12-15T14:36
+TAMPICO,HOS BROWNING,,en puerto,2026-12-05T16:40,2026-12-05T16:40,,,MX,,MX,descarga,Carga proyecto,189.7,t,por confirmar,,,2026-12-11T07:51,2026-12-15T14:36
 ALTAMIRA,MARIBELLA,Malta,en puerto,2026-12-06T12:13,2026-12-06T12:13,,Nueva Orleans,US,Houston,US,,,,,,,,2026-12-09T13:30,2026-12-09T13:30
 TUXPAN,MANOLATES,Bahamas,en puerto,2026-12-06T17:00,,,Dos Bocas,MX,,,,M.t.b.e. y gasolina premium,25752.0,t,por confirmar,,,2026-12-09T12:00,2026-12-11T12:00
 ALTAMIRA,STOLT QUETZAL,,salió,2026-12-08T07:15,,2026-12-08T07:15,,,Houston,US,,,,,,,,2026-12-09T13:30,2026-12-09T13:30
@@ -264,7 +264,7 @@ ALTAMIRA,MISS LEE,Mexico,salió,2026-12-09T04:52,2026-12-09T04:52,2026-12-08T18:
 TUXPAN,LAKE VICTORIA,Liberia,en puerto,2026-12-09T07:00,,,Baltimore,US,Freeport,US,,Automóvil volkswagen,1795.0,t,por confirmar,,,2026-12-09T12:00,2026-12-11T12:00
 ALTAMIRA,KOTKA,,salió,2026-12-09T07:43,,2026-12-09T07:43,,,Houston,US,,,,,,,,2026-12-09T13:30,2026-12-09T13:30
 ALTAMIRA,PUNTA JEREZ,,salió,2026-12-09T08:42,,2026-12-09T08:42,,,Costa afuera,MX,,,,,,,,2026-12-09T13:30,2026-12-09T13:30
-TAMPICO,ATLANTIC JOURNEY,,en puerto,2026-12-09T11:48,2026-12-09T11:48,,,US,,US,descarga,M.t.b.e.,24872.0,t,importación,20146000.0,,2026-12-11T07:51,2026-12-14T14:19
+TAMPICO,ATLANTIC JOURNEY,,en puerto,2026-12-09T11:48,2026-12-09T11:48,,,US,,US,descarga,M.t.b.e.,24872.0,t,importación,20146000.0,,2026-12-11T07:51,2026-12-15T14:36
 ALTAMIRA,HERBEIRA,Portugal,fondeado,2026-12-09T13:30,,,,,,,descarga,Arcilla calcinada,7200.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
 ALTAMIRA,LAKSHMI,Liberia,fondeado,2026-12-09T13:30,,,,,,,,,,,,,,2026-12-09T13:30,2026-12-09T13:30
 ALTAMIRA,MARIA,Antigua Y Barbuda,fondeado,2026-12-09T13:30,,,,,,,carga,Torres eolicas,1420.0,,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
@@ -287,7 +287,7 @@ TAMPICO,TIAN SHU XING,Hong Kong,salió,2026-12-11T07:12,,2026-12-11T07:12,,,,,,,
 ALTAMIRA,STOLT SPAN,Liberia,programado,2026-12-11T08:00,,,,,,,descarga,Metanol,4100.0,t,por confirmar,1771000.0,,2026-12-09T13:30,2026-12-09T13:30
 ALTAMIRA,STOLT SPAN,Liberia,programado,2026-12-11T08:00,,,,,,,descarga,Monomero de estireno,7000.0,t,por confirmar,7518000.0,,2026-12-09T13:30,2026-12-09T13:30
 TUXPAN,MIGUEL HIDALGO II,México,fondeado,2026-12-11T08:00,,,Coatzacoalcos,MX,Coatzacoalcos,MX,,Co.pe. (cabotaje),39003.0,t,nacional,,,2026-12-11T12:00,2026-12-11T12:00
-TAMPICO,SEACOR VIKING,,en puerto,2026-12-11T08:48,2026-12-11T08:48,,,MX,,MX,carga,Diesel,2500.0,t,por confirmar,,,2026-12-11T07:51,2026-12-14T14:19
+TAMPICO,SEACOR VIKING,,en puerto,2026-12-11T08:48,2026-12-11T08:48,,,MX,,MX,carga,Diesel,2500.0,t,por confirmar,,,2026-12-11T07:51,2026-12-15T14:36
 ALTAMIRA,ENAV PEREGRINA,Mexico,programado,2026-12-11T12:00,,,,,,,carga,Tuberias de acero,789.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
 ALTAMIRA,CLEMENS SCHULTE,Singapur,programado,2026-12-11T12:30,,,,,,,descarga,Contenedores,763.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
 ALTAMIRA,CLEMENS SCHULTE,Singapur,programado,2026-12-11T12:30,,,,,,,carga,Contenedores,625.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
@@ -297,20 +297,20 @@ ALTAMIRA,HAPPY DRAGON,Holanda,programado,2026-12-11T18:00,,,,,,,descarga,Product
 TUXPAN,GEM TURQUOISE,Islas Marshall,programado,2026-12-11T20:00,,,Houston,US,,,,Gasolina regular,34233.0,t,por confirmar,,,2026-12-11T12:00,2026-12-11T12:00
 ALTAMIRA,HUNTEGAS,Liberia,programado,2026-12-11T22:00,,,,,,,descarga,Cloruro de vinilo (vcm),5100.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
 TUXPAN,PICO BASILE,Singapur,programado,2026-12-12T01:00,,,Houston,US,,,,Gasolina premium y m.t.b.e.,34241.0,t,por confirmar,,,2026-12-11T12:00,2026-12-11T12:00
-TAMPICO,GERAKAS,,fondeado,2026-12-12T09:00,,,,,,,descarga,Turbosina,23919.0,t,por confirmar,15476000.0,,2026-12-14T14:19,2026-12-14T14:19
+TAMPICO,GERAKAS,,fondeado,2026-12-12T09:00,,,,,,,descarga,Turbosina,23919.0,t,por confirmar,15476000.0,,2026-12-14T14:19,2026-12-15T14:36
 ALTAMIRA,STOLT CONDOR,Liberia,programado,2026-12-12T10:00,,,,,,,descarga,Monomero de estireno,5000.0,t,por confirmar,5370000.0,,2026-12-09T13:30,2026-12-09T13:30
 ALTAMIRA,BALKAN DERIN FEYZA,Barbados,programado,2026-12-12T12:00,,,,,,,descarga,Productos de acero y derivados,46694.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
 ALTAMIRA,CONTSHIP REX II,Chipre,programado,2026-12-12T12:00,,,,,,,descarga,Contenedores,250.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
 ALTAMIRA,CONTSHIP REX II,Chipre,programado,2026-12-12T12:00,,,,,,,carga,Contenedores,250.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
 ALTAMIRA,GLOVIS SILVER,Panama,programado,2026-12-12T12:00,,,,,,,carga,Automoviles,1500.0,vehículos,por confirmar,34350000.0,,2026-12-09T13:30,2026-12-09T13:30
-TAMPICO,AMBER,,en puerto,2026-12-12T17:50,2026-12-12T17:50,,,MX,,MX,descarga,Carga proyecto,49.0,t,por confirmar,,,2026-12-14T14:19,2026-12-14T14:19
-TAMPICO,HOS SILVER ARROW,,en puerto,2026-12-12T18:25,2026-12-12T18:25,,,MX,,MX,descarga,Carga proyecto,245.0,t,por confirmar,,,2026-12-14T14:19,2026-12-14T14:19
-TAMPICO,UP AGATE,,en puerto,2026-12-13T08:30,2026-12-13T08:30,,,MX,,MX,carga,Diesel,2500.0,t,por confirmar,,,2026-12-11T07:51,2026-12-14T14:19
-TAMPICO,RADIANT SEA,,en puerto,2026-12-13T08:46,2026-12-13T08:46,,,US,,US,carga,Combustoleo pesado,25000.0,t,exportación,10925000.0,,2026-12-14T14:19,2026-12-14T14:19
-TAMPICO,LIGNUM MATRIX,,fondeado,2026-12-13T10:06,,,,,,,descarga,Rollos de acero,25000.0,t,por confirmar,,,2026-12-11T07:51,2026-12-14T14:19
+TAMPICO,AMBER,,en puerto,2026-12-12T17:50,2026-12-12T17:50,,,MX,,MX,descarga,Carga proyecto,49.0,t,por confirmar,,,2026-12-14T14:19,2026-12-15T14:36
+TAMPICO,HOS SILVER ARROW,,en puerto,2026-12-12T18:25,2026-12-12T18:25,,,MX,,MX,descarga,Carga proyecto,245.0,t,por confirmar,,,2026-12-14T14:19,2026-12-15T14:36
+TAMPICO,UP AGATE,,en puerto,2026-12-13T08:30,2026-12-13T08:30,,,MX,,MX,carga,Diesel,2500.0,t,por confirmar,,,2026-12-11T07:51,2026-12-15T14:36
+TAMPICO,RADIANT SEA,,en puerto,2026-12-13T08:46,2026-12-13T08:46,,,US,,US,carga,Combustoleo pesado,25000.0,t,exportación,10925000.0,,2026-12-14T14:19,2026-12-15T14:36
+TAMPICO,LIGNUM MATRIX,,fondeado,2026-12-13T10:06,,,,,,,descarga,Rollos de acero,25000.0,t,por confirmar,,,2026-12-11T07:51,2026-12-15T14:36
 TUXPAN,STI ST CHARLES,Islas Marshall,programado,2026-12-13T12:00,,,Beaumont,US,,,,Gasolina premium,11765.0,t,por confirmar,,,2026-12-09T12:00,2026-12-11T12:00
 TAMPICO,WHITE HORSE,Islas Marshall,salió,2026-12-13T16:41,,2026-12-13T16:41,,,,,descarga,Asfalto,4868.0,t,por confirmar,2230000.0,,2026-12-11T07:51,2026-12-14T14:19
-TAMPICO,ASIS V,,en puerto,2026-12-13T17:29,2026-12-13T17:29,,,BS,,BS,carga,Cemento gris,4050.0,t,exportación,312000.0,,2026-12-14T14:19,2026-12-14T14:19
+TAMPICO,ASIS V,,en puerto,2026-12-13T17:29,2026-12-13T17:29,,,BS,,BS,carga,Cemento gris,4050.0,t,exportación,312000.0,,2026-12-14T14:19,2026-12-15T14:36
 ALTAMIRA,MAERSK CHAMBAL,Hong Kong,programado,2026-12-13T21:30,,,,,,,descarga,Contenedores,552.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
 ALTAMIRA,MAERSK CHAMBAL,Hong Kong,programado,2026-12-13T21:30,,,,,,,carga,Contenedores,116.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
 ALTAMIRA,NORSE LOLLAND,Panama,programado,2026-12-13T23:30,,,,,,,descarga,Rollos de acero,14932.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
@@ -322,6 +322,10 @@ ALTAMIRA,WAN XIANG,Islas Marshall,programado,2026-12-15T09:00,,,,,,,descarga,Pro
 TUXPAN,STOLT CONDOR,Liberia,programado,2026-12-15T13:00,,,Altamira,MX,Point Comfort,US,,Ethanol,3833.0,t,por confirmar,,,2026-12-11T12:00,2026-12-11T12:00
 ALTAMIRA,CMA CGM LAMARTINE,Malta,programado,2026-12-16T22:00,,,,,,,descarga,Contenedores,400.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
 ALTAMIRA,CMA CGM LAMARTINE,Malta,programado,2026-12-16T22:00,,,,,,,carga,Contenedores,500.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+TAMPICO,BBC KHERSON,,programado,2026-12-17T06:00,,,,,,,descarga,Concentrado de plomo,5000.0,t,por confirmar,,,2026-12-15T14:36,2026-12-15T14:36
+TAMPICO,MALAZGIRT,,programado,2026-12-17T06:00,,,,,,,descarga,M.t.b.e.,18472.0,t,por confirmar,14962000.0,,2026-12-15T14:36,2026-12-15T14:36
 ALTAMIRA,MAERSK CHICAGO,Hong Kong,programado,2026-12-18T12:30,,,,,,,descarga,Contenedores,930.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
 ALTAMIRA,MAERSK CHICAGO,Hong Kong,programado,2026-12-18T12:30,,,,,,,carga,Contenedores,965.0,contenedores,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
 ALTAMIRA,DANZIGERGRACHT,Holanda,programado,2026-12-19T07:00,,,,,,,descarga,Productos de acero y derivados,6596.0,t,por confirmar,,,2026-12-09T13:30,2026-12-09T13:30
+TAMPICO,BUNUN FORTUNE,,programado,2026-12-20T08:00,,,,,,,descarga,Fertilizante a granel,12600.0,t,por confirmar,,,2026-12-15T14:36,2026-12-15T14:36
+TAMPICO,CENTURY QUEEN,,programado,2026-12-21T20:00,,,,,,,descarga,Rollos de acero,9800.0,t,por confirmar,,,2026-12-15T14:36,2026-12-15T14:36

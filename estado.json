@@ -4035,7 +4035,7 @@
 }
 ],
 "primera_vez": "2026-12-11T07:51",
-"ultima_vez": "2026-12-14T14:19"
+"ultima_vez": "2026-12-15T14:36"
 },
 {
 "puerto": "TAMPICO",
@@ -4058,7 +4058,7 @@
 }
 ],
 "primera_vez": "2026-12-11T07:51",
-"ultima_vez": "2026-12-14T14:19"
+"ultima_vez": "2026-12-15T14:36"
 },
 {
 "puerto": "ALTAMIRA",
@@ -4470,7 +4470,7 @@
 }
 ],
 "primera_vez": "2026-12-11T07:51",
-"ultima_vez": "2026-12-14T14:19"
+"ultima_vez": "2026-12-15T14:36"
 },
 {
 "puerto": "ALTAMIRA",
@@ -4903,7 +4903,7 @@
 }
 ],
 "primera_vez": "2026-12-11T07:51",
-"ultima_vez": "2026-12-14T14:19"
+"ultima_vez": "2026-12-15T14:36"
 },
 {
 "puerto": "ALTAMIRA",
@@ -5116,7 +5116,7 @@
 }
 ],
 "primera_vez": "2026-12-14T14:19",
-"ultima_vez": "2026-12-14T14:19"
+"ultima_vez": "2026-12-15T14:36"
 },
 {
 "puerto": "ALTAMIRA",
@@ -5237,7 +5237,7 @@
 }
 ],
 "primera_vez": "2026-12-14T14:19",
-"ultima_vez": "2026-12-14T14:19"
+"ultima_vez": "2026-12-15T14:36"
 },
 {
 "puerto": "TAMPICO",
@@ -5260,7 +5260,7 @@
 }
 ],
 "primera_vez": "2026-12-14T14:19",
-"ultima_vez": "2026-12-14T14:19"
+"ultima_vez": "2026-12-15T14:36"
 },
 {
 "puerto": "TAMPICO",
@@ -5283,7 +5283,7 @@
 }
 ],
 "primera_vez": "2026-12-11T07:51",
-"ultima_vez": "2026-12-14T14:19"
+"ultima_vez": "2026-12-15T14:36"
 },
 {
 "puerto": "TAMPICO",
@@ -5306,7 +5306,7 @@
 }
 ],
 "primera_vez": "2026-12-14T14:19",
-"ultima_vez": "2026-12-14T14:19"
+"ultima_vez": "2026-12-15T14:36"
 },
 {
 "puerto": "TAMPICO",
@@ -5329,7 +5329,7 @@
 }
 ],
 "primera_vez": "2026-12-11T07:51",
-"ultima_vez": "2026-12-14T14:19"
+"ultima_vez": "2026-12-15T14:36"
 },
 {
 "puerto": "TUXPAN",
@@ -5398,7 +5398,7 @@
 }
 ],
 "primera_vez": "2026-12-14T14:19",
-"ultima_vez": "2026-12-14T14:19"
+"ultima_vez": "2026-12-15T14:36"
 },
 {
 "puerto": "ALTAMIRA",
@@ -5620,6 +5620,52 @@
 "ultima_vez": "2026-12-09T13:30"
 },
 {
+"puerto": "TAMPICO",
+"buque": "BBC KHERSON",
+"bandera": "",
+"estado": "programado",
+"fecha": "2026-12-17T06:00",
+"atraque": "",
+"salida": "",
+"procedencia": "",
+"procedencia_pais": "",
+"destino": "",
+"destino_pais": "",
+"cargas": [
+{
+"operacion": "descarga",
+"producto": "Concentrado de plomo",
+"cantidad": 5000.0,
+"unidad": "t"
+}
+],
+"primera_vez": "2026-12-15T14:36",
+"ultima_vez": "2026-12-15T14:36"
+},
+{
+"puerto": "TAMPICO",
+"buque": "MALAZGIRT",
+"bandera": "",
+"estado": "programado",
+"fecha": "2026-12-17T06:00",
+"atraque": "",
+"salida": "",
+"procedencia": "",
+"procedencia_pais": "",
+"destino": "",
+"destino_pais": "",
+"cargas": [
+{
+"operacion": "descarga",
+"producto": "M.t.b.e.",
+"cantidad": 18472.0,
+"unidad": "t"
+}
+],
+"primera_vez": "2026-12-15T14:36",
+"ultima_vez": "2026-12-15T14:36"
+},
+{
 "puerto": "ALTAMIRA",
 "buque": "MAERSK CHICAGO",
 "bandera": "Hong Kong",
@@ -5670,6 +5716,52 @@
 ],
 "primera_vez": "2026-12-09T13:30",
 "ultima_vez": "2026-12-09T13:30"
+},
+{
+"puerto": "TAMPICO",
+"buque": "BUNUN FORTUNE",
+"bandera": "",
+"estado": "programado",
+"fecha": "2026-12-20T08:00",
+"atraque": "",
+"salida": "",
+"procedencia": "",
+"procedencia_pais": "",
+"destino": "",
+"destino_pais": "",
+"cargas": [
+{
+"operacion": "descarga",
+"producto": "Fertilizante a granel",
+"cantidad": 12600.0,
+"unidad": "t"
+}
+],
+"primera_vez": "2026-12-15T14:36",
+"ultima_vez": "2026-12-15T14:36"
+},
+{
+"puerto": "TAMPICO",
+"buque": "CENTURY QUEEN",
+"bandera": "",
+"estado": "programado",
+"fecha": "2026-12-21T20:00",
+"atraque": "",
+"salida": "",
+"procedencia": "",
+"procedencia_pais": "",
+"destino": "",
+"destino_pais": "",
+"cargas": [
+{
+"operacion": "descarga",
+"producto": "Rollos de acero",
+"cantidad": 9800.0,
+"unidad": "t"
+}
+],
+"primera_vez": "2026-12-15T14:36",
+"ultima_vez": "2026-12-15T14:36"
 }
 ],
 "fuentes": {
@@ -5677,18 +5769,18 @@
 "publicado": "2026-12-09T13:30",
 "revisado": "2026-12-14T00:38",
 "sha256": "3255e0b08e8bf300a5a646f7ee922275a4682fd1fe26459d6127037596034c7b",
-"problema": "HTTPError: HTTP Error 404: Not Found"
+"problema": "ValueError: the port sent a web page: One moment, please... Please wait while your request is being verified..."
 },
 "tuxpan": {
 "publicado": "2026-12-11T12:00",
-"revisado": "2026-12-14T17:46",
+"revisado": "2026-12-15T17:52",
 "sha256": "698db93d107224a0890d988c32d40710d6309c8b4139a6c999b9ab7fdfaafd1a",
 "problema": ""
 },
 "tampico": {
-"publicado": "2026-12-14T14:19",
-"revisado": "2026-12-14T17:46",
-"sha256": "dd77f4cf9fbf907fdba971c88ac5781d85278d07ff91edd8bec637426b639cc6",
+"publicado": "2026-12-15T14:36",
+"revisado": "2026-12-15T17:52",
+"sha256": "47cdcb2b67dbc128a1ade9e2f4d7a904fabf071b8fcc11c67ca518e65e4b4c35",
 "problema": ""
 }
 }
