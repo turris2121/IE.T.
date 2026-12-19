@@ -4035,7 +4035,7 @@
 }
 ],
 "primera_vez": "2026-12-11T07:51",
-"ultima_vez": "2026-12-18T15:41"
+"ultima_vez": "2026-12-19T10:00"
 },
 {
 "puerto": "TAMPICO",
@@ -4470,7 +4470,7 @@
 }
 ],
 "primera_vez": "2026-12-11T07:51",
-"ultima_vez": "2026-12-18T15:41"
+"ultima_vez": "2026-12-19T10:00"
 },
 {
 "puerto": "ALTAMIRA",
@@ -5306,7 +5306,7 @@
 }
 ],
 "primera_vez": "2026-12-14T14:19",
-"ultima_vez": "2026-12-18T15:41"
+"ultima_vez": "2026-12-19T10:00"
 },
 {
 "puerto": "TUXPAN",
@@ -5375,7 +5375,7 @@
 }
 ],
 "primera_vez": "2026-12-14T14:19",
-"ultima_vez": "2026-12-18T15:41"
+"ultima_vez": "2026-12-19T10:00"
 },
 {
 "puerto": "ALTAMIRA",
@@ -5719,7 +5719,7 @@
 }
 ],
 "primera_vez": "2026-12-11T07:51",
-"ultima_vez": "2026-12-18T15:41"
+"ultima_vez": "2026-12-19T10:00"
 },
 {
 "puerto": "TAMPICO",
@@ -5742,7 +5742,7 @@
 }
 ],
 "primera_vez": "2026-12-14T14:19",
-"ultima_vez": "2026-12-18T15:41"
+"ultima_vez": "2026-12-19T10:00"
 },
 {
 "puerto": "ALTAMIRA",
@@ -5879,7 +5879,7 @@
 }
 ],
 "primera_vez": "2026-12-15T14:36",
-"ultima_vez": "2026-12-18T15:41"
+"ultima_vez": "2026-12-19T10:00"
 },
 {
 "puerto": "TAMPICO",
@@ -5895,7 +5895,7 @@
 "destino_pais": "",
 "cargas": [],
 "primera_vez": "2026-12-18T15:41",
-"ultima_vez": "2026-12-18T15:41"
+"ultima_vez": "2026-12-19T10:00"
 },
 {
 "puerto": "ALTAMIRA",
@@ -5925,29 +5925,6 @@
 ],
 "primera_vez": "2026-12-09T13:30",
 "ultima_vez": "2026-12-09T13:30"
-},
-{
-"puerto": "TAMPICO",
-"buque": "MALAZGIRT",
-"bandera": "",
-"estado": "programado",
-"fecha": "2026-12-18T20:00",
-"atraque": "",
-"salida": "",
-"procedencia": "",
-"procedencia_pais": "",
-"destino": "",
-"destino_pais": "",
-"cargas": [
-{
-"operacion": "descarga",
-"producto": "M.t.b.e.",
-"cantidad": 18472.0,
-"unidad": "t"
-}
-],
-"primera_vez": "2026-12-15T14:36",
-"ultima_vez": "2026-12-18T15:41"
 },
 {
 "puerto": "ALTAMIRA",
@@ -5996,6 +5973,52 @@
 "ultima_vez": "2026-12-18T12:00"
 },
 {
+"puerto": "TAMPICO",
+"buque": "HOS RENAISSANCE",
+"bandera": "",
+"estado": "en puerto",
+"fecha": "2026-12-19T09:05",
+"atraque": "2026-12-19T09:05",
+"salida": "",
+"procedencia": "",
+"procedencia_pais": "MX",
+"destino": "",
+"destino_pais": "MX",
+"cargas": [
+{
+"operacion": "descarga",
+"producto": "Carga proyecto",
+"cantidad": 83.0,
+"unidad": "t"
+}
+],
+"primera_vez": "2026-12-19T10:00",
+"ultima_vez": "2026-12-19T10:00"
+},
+{
+"puerto": "TAMPICO",
+"buque": "MALAZGIRT",
+"bandera": "",
+"estado": "programado",
+"fecha": "2026-12-19T10:00",
+"atraque": "",
+"salida": "",
+"procedencia": "",
+"procedencia_pais": "",
+"destino": "",
+"destino_pais": "",
+"cargas": [
+{
+"operacion": "descarga",
+"producto": "M.t.b.e.",
+"cantidad": 18472.0,
+"unidad": "t"
+}
+],
+"primera_vez": "2026-12-15T14:36",
+"ultima_vez": "2026-12-19T10:00"
+},
+{
 "puerto": "TUXPAN",
 "buque": "GREEN EXCELLENCE",
 "bandera": "Singapur",
@@ -6039,7 +6062,7 @@
 }
 ],
 "primera_vez": "2026-12-16T15:28",
-"ultima_vez": "2026-12-18T15:41"
+"ultima_vez": "2026-12-19T10:00"
 },
 {
 "puerto": "TAMPICO",
@@ -6062,7 +6085,7 @@
 }
 ],
 "primera_vez": "2026-12-18T15:41",
-"ultima_vez": "2026-12-18T15:41"
+"ultima_vez": "2026-12-19T10:00"
 },
 {
 "puerto": "TAMPICO",
@@ -6085,7 +6108,7 @@
 }
 ],
 "primera_vez": "2026-12-18T15:41",
-"ultima_vez": "2026-12-18T15:41"
+"ultima_vez": "2026-12-19T10:00"
 },
 {
 "puerto": "TUXPAN",
@@ -6131,7 +6154,7 @@
 }
 ],
 "primera_vez": "2026-12-18T15:41",
-"ultima_vez": "2026-12-18T15:41"
+"ultima_vez": "2026-12-19T10:00"
 },
 {
 "puerto": "TUXPAN",
@@ -6177,7 +6200,7 @@
 }
 ],
 "primera_vez": "2026-12-15T14:36",
-"ultima_vez": "2026-12-18T15:41"
+"ultima_vez": "2026-12-19T10:00"
 },
 {
 "puerto": "TAMPICO",
@@ -6200,7 +6223,7 @@
 }
 ],
 "primera_vez": "2026-12-18T15:41",
-"ultima_vez": "2026-12-18T15:41"
+"ultima_vez": "2026-12-19T10:00"
 },
 {
 "puerto": "TAMPICO",
@@ -6223,7 +6246,7 @@
 }
 ],
 "primera_vez": "2026-12-15T14:36",
-"ultima_vez": "2026-12-18T15:41"
+"ultima_vez": "2026-12-19T10:00"
 }
 ],
 "fuentes": {
@@ -6235,14 +6258,14 @@
 },
 "tuxpan": {
 "publicado": "2026-12-18T12:00",
-"revisado": "2026-12-18T17:05",
+"revisado": "2026-12-19T17:00",
 "sha256": "aa8be55cf1ae2dd7831051fe00cbe306407c2c40aef97ebbda8b3caee8dae1d1",
 "problema": ""
 },
 "tampico": {
-"publicado": "2026-12-18T15:41",
-"revisado": "2026-12-18T17:05",
-"sha256": "52a667e57c0765040026f6f854fc6e0ed317cfc73ba50be0f84c0bfac406a689",
+"publicado": "2026-12-19T10:00",
+"revisado": "2026-12-19T17:00",
+"sha256": "5396556346db6ad8b94dfbd078a16aad61504a87d74a155fe71ce0398ea489bc",
 "problema": ""
 }
 }
