@@ -4035,7 +4035,7 @@
 }
 ],
 "primera_vez": "2026-12-11T07:51",
-"ultima_vez": "2026-12-19T10:00"
+"ultima_vez": "2026-12-21T09:48"
 },
 {
 "puerto": "TAMPICO",
@@ -5196,11 +5196,11 @@
 {
 "puerto": "TAMPICO",
 "buque": "HOS SILVER ARROW",
-"bandera": "",
-"estado": "en puerto",
+"bandera": "Mexico",
+"estado": "salió",
 "fecha": "2026-12-12T18:25",
 "atraque": "2026-12-12T18:25",
-"salida": "",
+"salida": "2026-12-21T06:42",
 "procedencia": "",
 "procedencia_pais": "MX",
 "destino": "",
@@ -5214,7 +5214,7 @@
 }
 ],
 "primera_vez": "2026-12-14T14:19",
-"ultima_vez": "2026-12-16T15:28"
+"ultima_vez": "2026-12-21T09:48"
 },
 {
 "puerto": "TUXPAN",
@@ -5357,11 +5357,11 @@
 {
 "puerto": "TAMPICO",
 "buque": "ASIS V",
-"bandera": "",
-"estado": "en puerto",
+"bandera": "Antigua Y Barbuda",
+"estado": "salió",
 "fecha": "2026-12-13T17:29",
 "atraque": "2026-12-13T17:29",
-"salida": "",
+"salida": "2026-12-21T06:40",
 "procedencia": "",
 "procedencia_pais": "BS",
 "destino": "",
@@ -5375,7 +5375,7 @@
 }
 ],
 "primera_vez": "2026-12-14T14:19",
-"ultima_vez": "2026-12-19T10:00"
+"ultima_vez": "2026-12-21T09:48"
 },
 {
 "puerto": "ALTAMIRA",
@@ -5719,7 +5719,7 @@
 }
 ],
 "primera_vez": "2026-12-11T07:51",
-"ultima_vez": "2026-12-19T10:00"
+"ultima_vez": "2026-12-21T09:48"
 },
 {
 "puerto": "TAMPICO",
@@ -5742,7 +5742,7 @@
 }
 ],
 "primera_vez": "2026-12-14T14:19",
-"ultima_vez": "2026-12-19T10:00"
+"ultima_vez": "2026-12-21T09:48"
 },
 {
 "puerto": "ALTAMIRA",
@@ -5879,7 +5879,7 @@
 }
 ],
 "primera_vez": "2026-12-15T14:36",
-"ultima_vez": "2026-12-19T10:00"
+"ultima_vez": "2026-12-21T09:48"
 },
 {
 "puerto": "TAMPICO",
@@ -5973,52 +5973,6 @@
 "ultima_vez": "2026-12-18T12:00"
 },
 {
-"puerto": "TAMPICO",
-"buque": "HOS RENAISSANCE",
-"bandera": "",
-"estado": "en puerto",
-"fecha": "2026-12-19T09:05",
-"atraque": "2026-12-19T09:05",
-"salida": "",
-"procedencia": "",
-"procedencia_pais": "MX",
-"destino": "",
-"destino_pais": "MX",
-"cargas": [
-{
-"operacion": "descarga",
-"producto": "Carga proyecto",
-"cantidad": 83.0,
-"unidad": "t"
-}
-],
-"primera_vez": "2026-12-19T10:00",
-"ultima_vez": "2026-12-19T10:00"
-},
-{
-"puerto": "TAMPICO",
-"buque": "MALAZGIRT",
-"bandera": "",
-"estado": "programado",
-"fecha": "2026-12-19T10:00",
-"atraque": "",
-"salida": "",
-"procedencia": "",
-"procedencia_pais": "",
-"destino": "",
-"destino_pais": "",
-"cargas": [
-{
-"operacion": "descarga",
-"producto": "M.t.b.e.",
-"cantidad": 18472.0,
-"unidad": "t"
-}
-],
-"primera_vez": "2026-12-15T14:36",
-"ultima_vez": "2026-12-19T10:00"
-},
-{
 "puerto": "TUXPAN",
 "buque": "GREEN EXCELLENCE",
 "bandera": "Singapur",
@@ -6040,75 +5994,6 @@
 ],
 "primera_vez": "2026-12-16T12:00",
 "ultima_vez": "2026-12-18T12:00"
-},
-{
-"puerto": "TAMPICO",
-"buque": "ELEGANT VOYAGER",
-"bandera": "",
-"estado": "programado",
-"fecha": "2026-12-19T22:00",
-"atraque": "",
-"salida": "",
-"procedencia": "",
-"procedencia_pais": "",
-"destino": "",
-"destino_pais": "",
-"cargas": [
-{
-"operacion": "carga",
-"producto": "Diesel",
-"cantidad": 22974.0,
-"unidad": "t"
-}
-],
-"primera_vez": "2026-12-16T15:28",
-"ultima_vez": "2026-12-19T10:00"
-},
-{
-"puerto": "TAMPICO",
-"buque": "SELECAO",
-"bandera": "",
-"estado": "programado",
-"fecha": "2026-12-19T22:00",
-"atraque": "",
-"salida": "",
-"procedencia": "",
-"procedencia_pais": "",
-"destino": "",
-"destino_pais": "",
-"cargas": [
-{
-"operacion": "carga",
-"producto": "Combustoleo pesado",
-"cantidad": 31343.0,
-"unidad": "t"
-}
-],
-"primera_vez": "2026-12-18T15:41",
-"ultima_vez": "2026-12-19T10:00"
-},
-{
-"puerto": "TAMPICO",
-"buque": "XICALANGO",
-"bandera": "",
-"estado": "programado",
-"fecha": "2026-12-19T23:00",
-"atraque": "",
-"salida": "",
-"procedencia": "",
-"procedencia_pais": "",
-"destino": "",
-"destino_pais": "",
-"cargas": [
-{
-"operacion": "carga",
-"producto": "Diesel",
-"cantidad": 1600.0,
-"unidad": "t"
-}
-],
-"primera_vez": "2026-12-18T15:41",
-"ultima_vez": "2026-12-19T10:00"
 },
 {
 "puerto": "TUXPAN",
@@ -6135,16 +6020,124 @@
 },
 {
 "puerto": "TAMPICO",
-"buque": "AMPARO PAOLA",
+"buque": "XICALANGO",
 "bandera": "",
-"estado": "programado",
-"fecha": "2026-12-21T07:00",
-"atraque": "",
+"estado": "en puerto",
+"fecha": "2026-12-20T08:10",
+"atraque": "2026-12-20T08:10",
 "salida": "",
+"procedencia": "",
+"procedencia_pais": "MX",
+"destino": "",
+"destino_pais": "MX",
+"cargas": [
+{
+"operacion": "carga",
+"producto": "Diesel",
+"cantidad": 1600.0,
+"unidad": "t"
+}
+],
+"primera_vez": "2026-12-18T15:41",
+"ultima_vez": "2026-12-21T09:48"
+},
+{
+"puerto": "TAMPICO",
+"buque": "SELECAO",
+"bandera": "",
+"estado": "en puerto",
+"fecha": "2026-12-20T10:12",
+"atraque": "2026-12-20T10:12",
+"salida": "",
+"procedencia": "",
+"procedencia_pais": "US",
+"destino": "",
+"destino_pais": "MX",
+"cargas": [
+{
+"operacion": "carga",
+"producto": "Combustoleo pesado",
+"cantidad": 31343.0,
+"unidad": "t"
+}
+],
+"primera_vez": "2026-12-18T15:41",
+"ultima_vez": "2026-12-21T09:48"
+},
+{
+"puerto": "TAMPICO",
+"buque": "HOS RENAISSANCE",
+"bandera": "",
+"estado": "en puerto",
+"fecha": "2026-12-20T10:54",
+"atraque": "2026-12-20T10:54",
+"salida": "",
+"procedencia": "",
+"procedencia_pais": "MX",
+"destino": "",
+"destino_pais": "MX",
+"cargas": [
+{
+"operacion": "descarga",
+"producto": "Carga proyecto",
+"cantidad": 83.0,
+"unidad": "t"
+}
+],
+"primera_vez": "2026-12-19T10:00",
+"ultima_vez": "2026-12-21T09:48"
+},
+{
+"puerto": "TAMPICO",
+"buque": "ATLANTIC JOURNEY",
+"bandera": "Islas Marshall",
+"estado": "salió",
+"fecha": "2026-12-20T15:30",
+"atraque": "",
+"salida": "2026-12-20T15:30",
 "procedencia": "",
 "procedencia_pais": "",
 "destino": "",
 "destino_pais": "",
+"cargas": [],
+"primera_vez": "2026-12-21T09:48",
+"ultima_vez": "2026-12-21T09:48"
+},
+{
+"puerto": "TAMPICO",
+"buque": "MALAZGIRT",
+"bandera": "",
+"estado": "en puerto",
+"fecha": "2026-12-20T17:50",
+"atraque": "2026-12-20T17:50",
+"salida": "",
+"procedencia": "",
+"procedencia_pais": "US",
+"destino": "",
+"destino_pais": "MX",
+"cargas": [
+{
+"operacion": "descarga",
+"producto": "M.t.b.e.",
+"cantidad": 18472.0,
+"unidad": "t"
+}
+],
+"primera_vez": "2026-12-15T14:36",
+"ultima_vez": "2026-12-21T09:48"
+},
+{
+"puerto": "TAMPICO",
+"buque": "AMPARO PAOLA",
+"bandera": "",
+"estado": "en puerto",
+"fecha": "2026-12-21T09:10",
+"atraque": "2026-12-21T09:10",
+"salida": "",
+"procedencia": "",
+"procedencia_pais": "MX",
+"destino": "",
+"destino_pais": "MX",
 "cargas": [
 {
 "operacion": "carga",
@@ -6154,7 +6147,7 @@
 }
 ],
 "primera_vez": "2026-12-18T15:41",
-"ultima_vez": "2026-12-19T10:00"
+"ultima_vez": "2026-12-21T09:48"
 },
 {
 "puerto": "TUXPAN",
@@ -6181,6 +6174,29 @@
 },
 {
 "puerto": "TAMPICO",
+"buque": "NORDIC C",
+"bandera": "",
+"estado": "programado",
+"fecha": "2026-12-21T18:00",
+"atraque": "",
+"salida": "",
+"procedencia": "",
+"procedencia_pais": "",
+"destino": "",
+"destino_pais": "",
+"cargas": [
+{
+"operacion": "carga",
+"producto": "Combustoleo pesado",
+"cantidad": 25000.0,
+"unidad": "t"
+}
+],
+"primera_vez": "2026-12-21T09:48",
+"ultima_vez": "2026-12-21T09:48"
+},
+{
+"puerto": "TAMPICO",
 "buque": "BUNUN FORTUNE",
 "bandera": "",
 "estado": "programado",
@@ -6200,7 +6216,53 @@
 }
 ],
 "primera_vez": "2026-12-15T14:36",
-"ultima_vez": "2026-12-19T10:00"
+"ultima_vez": "2026-12-21T09:48"
+},
+{
+"puerto": "TAMPICO",
+"buque": "ELEGANT VOYAGER",
+"bandera": "",
+"estado": "programado",
+"fecha": "2026-12-22T12:00",
+"atraque": "",
+"salida": "",
+"procedencia": "",
+"procedencia_pais": "",
+"destino": "",
+"destino_pais": "",
+"cargas": [
+{
+"operacion": "carga",
+"producto": "Diesel",
+"cantidad": 22974.0,
+"unidad": "t"
+}
+],
+"primera_vez": "2026-12-16T15:28",
+"ultima_vez": "2026-12-21T09:48"
+},
+{
+"puerto": "TAMPICO",
+"buque": "SEACOR VIKING",
+"bandera": "",
+"estado": "programado",
+"fecha": "2026-12-22T16:00",
+"atraque": "",
+"salida": "",
+"procedencia": "",
+"procedencia_pais": "",
+"destino": "",
+"destino_pais": "",
+"cargas": [
+{
+"operacion": "carga",
+"producto": "Diesel",
+"cantidad": 2500.0,
+"unidad": "t"
+}
+],
+"primera_vez": "2026-12-21T09:48",
+"ultima_vez": "2026-12-21T09:48"
 },
 {
 "puerto": "TAMPICO",
@@ -6223,7 +6285,7 @@
 }
 ],
 "primera_vez": "2026-12-18T15:41",
-"ultima_vez": "2026-12-19T10:00"
+"ultima_vez": "2026-12-21T09:48"
 },
 {
 "puerto": "TAMPICO",
@@ -6246,7 +6308,7 @@
 }
 ],
 "primera_vez": "2026-12-15T14:36",
-"ultima_vez": "2026-12-19T10:00"
+"ultima_vez": "2026-12-21T09:48"
 }
 ],
 "fuentes": {
@@ -6254,18 +6316,18 @@
 "publicado": "2026-12-09T13:30",
 "revisado": "2026-12-14T00:38",
 "sha256": "3255e0b08e8bf300a5a646f7ee922275a4682fd1fe26459d6127037596034c7b",
-"problema": "HTTPError: HTTP Error 404: Not Found"
+"problema": "ValueError: the port sent a web page: One moment, please... Please wait while your request is being verified..."
 },
 "tuxpan": {
 "publicado": "2026-12-18T12:00",
-"revisado": "2026-12-20T17:16",
+"revisado": "2026-12-21T17:12",
 "sha256": "aa8be55cf1ae2dd7831051fe00cbe306407c2c40aef97ebbda8b3caee8dae1d1",
 "problema": ""
 },
 "tampico": {
-"publicado": "2026-12-19T10:00",
-"revisado": "2026-12-20T17:16",
-"sha256": "5396556346db6ad8b94dfbd078a16aad61504a87d74a155fe71ce0398ea489bc",
+"publicado": "2026-12-21T09:48",
+"revisado": "2026-12-21T17:12",
+"sha256": "8869c29010961612aea45ae0c3f728b79b9828796f580635ec2b6c9c5abd0f23",
 "problema": ""
 }
 }
