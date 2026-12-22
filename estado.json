@@ -4035,7 +4035,7 @@
 }
 ],
 "primera_vez": "2026-12-11T07:51",
-"ultima_vez": "2026-12-21T09:48"
+"ultima_vez": "2026-12-22T08:48"
 },
 {
 "puerto": "TAMPICO",
@@ -5214,7 +5214,7 @@
 }
 ],
 "primera_vez": "2026-12-14T14:19",
-"ultima_vez": "2026-12-21T09:48"
+"ultima_vez": "2026-12-22T08:48"
 },
 {
 "puerto": "TUXPAN",
@@ -5375,7 +5375,7 @@
 }
 ],
 "primera_vez": "2026-12-14T14:19",
-"ultima_vez": "2026-12-21T09:48"
+"ultima_vez": "2026-12-22T08:48"
 },
 {
 "puerto": "ALTAMIRA",
@@ -5701,11 +5701,11 @@
 {
 "puerto": "TAMPICO",
 "buque": "LIGNUM MATRIX",
-"bandera": "",
-"estado": "en puerto",
+"bandera": "Panama",
+"estado": "salió",
 "fecha": "2026-12-16T11:30",
 "atraque": "2026-12-16T11:30",
-"salida": "",
+"salida": "2026-12-21T15:24",
 "procedencia": "",
 "procedencia_pais": "US",
 "destino": "",
@@ -5719,7 +5719,7 @@
 }
 ],
 "primera_vez": "2026-12-11T07:51",
-"ultima_vez": "2026-12-21T09:48"
+"ultima_vez": "2026-12-22T08:48"
 },
 {
 "puerto": "TAMPICO",
@@ -5742,7 +5742,7 @@
 }
 ],
 "primera_vez": "2026-12-14T14:19",
-"ultima_vez": "2026-12-21T09:48"
+"ultima_vez": "2026-12-22T08:48"
 },
 {
 "puerto": "ALTAMIRA",
@@ -5857,29 +5857,6 @@
 ],
 "primera_vez": "2026-12-16T12:00",
 "ultima_vez": "2026-12-18T12:00"
-},
-{
-"puerto": "TAMPICO",
-"buque": "BBC KHERSON",
-"bandera": "",
-"estado": "fondeado",
-"fecha": "2026-12-18T09:06",
-"atraque": "",
-"salida": "",
-"procedencia": "",
-"procedencia_pais": "",
-"destino": "",
-"destino_pais": "",
-"cargas": [
-{
-"operacion": "descarga",
-"producto": "Concentrado de plomo",
-"cantidad": 5000.0,
-"unidad": "t"
-}
-],
-"primera_vez": "2026-12-15T14:36",
-"ultima_vez": "2026-12-21T09:48"
 },
 {
 "puerto": "TAMPICO",
@@ -6021,11 +5998,11 @@
 {
 "puerto": "TAMPICO",
 "buque": "XICALANGO",
-"bandera": "",
-"estado": "en puerto",
+"bandera": "Mexico",
+"estado": "salió",
 "fecha": "2026-12-20T08:10",
 "atraque": "2026-12-20T08:10",
-"salida": "",
+"salida": "2026-12-22T06:30",
 "procedencia": "",
 "procedencia_pais": "MX",
 "destino": "",
@@ -6039,7 +6016,7 @@
 }
 ],
 "primera_vez": "2026-12-18T15:41",
-"ultima_vez": "2026-12-21T09:48"
+"ultima_vez": "2026-12-22T08:48"
 },
 {
 "puerto": "TAMPICO",
@@ -6062,30 +6039,7 @@
 }
 ],
 "primera_vez": "2026-12-18T15:41",
-"ultima_vez": "2026-12-21T09:48"
-},
-{
-"puerto": "TAMPICO",
-"buque": "HOS RENAISSANCE",
-"bandera": "",
-"estado": "en puerto",
-"fecha": "2026-12-20T10:54",
-"atraque": "2026-12-20T10:54",
-"salida": "",
-"procedencia": "",
-"procedencia_pais": "MX",
-"destino": "",
-"destino_pais": "MX",
-"cargas": [
-{
-"operacion": "descarga",
-"producto": "Carga proyecto",
-"cantidad": 83.0,
-"unidad": "t"
-}
-],
-"primera_vez": "2026-12-19T10:00",
-"ultima_vez": "2026-12-21T09:48"
+"ultima_vez": "2026-12-22T08:48"
 },
 {
 "puerto": "TAMPICO",
@@ -6124,7 +6078,7 @@
 }
 ],
 "primera_vez": "2026-12-15T14:36",
-"ultima_vez": "2026-12-21T09:48"
+"ultima_vez": "2026-12-22T08:48"
 },
 {
 "puerto": "TAMPICO",
@@ -6147,7 +6101,7 @@
 }
 ],
 "primera_vez": "2026-12-18T15:41",
-"ultima_vez": "2026-12-21T09:48"
+"ultima_vez": "2026-12-22T08:48"
 },
 {
 "puerto": "TUXPAN",
@@ -6176,8 +6130,8 @@
 "puerto": "TAMPICO",
 "buque": "NORDIC C",
 "bandera": "",
-"estado": "programado",
-"fecha": "2026-12-21T18:00",
+"estado": "fondeado",
+"fecha": "2026-12-21T16:48",
 "atraque": "",
 "salida": "",
 "procedencia": "",
@@ -6193,20 +6147,66 @@
 }
 ],
 "primera_vez": "2026-12-21T09:48",
-"ultima_vez": "2026-12-21T09:48"
+"ultima_vez": "2026-12-22T08:48"
+},
+{
+"puerto": "TAMPICO",
+"buque": "BBC KHERSON",
+"bandera": "",
+"estado": "en puerto",
+"fecha": "2026-12-21T17:45",
+"atraque": "2026-12-21T17:45",
+"salida": "",
+"procedencia": "",
+"procedencia_pais": "US",
+"destino": "",
+"destino_pais": "MX",
+"cargas": [
+{
+"operacion": "descarga",
+"producto": "Concentrado de plomo",
+"cantidad": 5036.0,
+"unidad": "t"
+}
+],
+"primera_vez": "2026-12-15T14:36",
+"ultima_vez": "2026-12-22T08:48"
+},
+{
+"puerto": "TAMPICO",
+"buque": "HOS RENAISSANCE",
+"bandera": "",
+"estado": "en puerto",
+"fecha": "2026-12-21T18:10",
+"atraque": "2026-12-21T18:10",
+"salida": "",
+"procedencia": "",
+"procedencia_pais": "MX",
+"destino": "",
+"destino_pais": "MX",
+"cargas": [
+{
+"operacion": "descarga",
+"producto": "Carga proyecto",
+"cantidad": 83.0,
+"unidad": "t"
+}
+],
+"primera_vez": "2026-12-19T10:00",
+"ultima_vez": "2026-12-22T08:48"
 },
 {
 "puerto": "TAMPICO",
 "buque": "BUNUN FORTUNE",
 "bandera": "",
-"estado": "programado",
-"fecha": "2026-12-22T08:00",
-"atraque": "",
+"estado": "en puerto",
+"fecha": "2026-12-22T08:47",
+"atraque": "2026-12-22T08:47",
 "salida": "",
 "procedencia": "",
-"procedencia_pais": "",
+"procedencia_pais": "US",
 "destino": "",
-"destino_pais": "",
+"destino_pais": "US",
 "cargas": [
 {
 "operacion": "descarga",
@@ -6216,7 +6216,7 @@
 }
 ],
 "primera_vez": "2026-12-15T14:36",
-"ultima_vez": "2026-12-21T09:48"
+"ultima_vez": "2026-12-22T08:48"
 },
 {
 "puerto": "TAMPICO",
@@ -6239,7 +6239,30 @@
 }
 ],
 "primera_vez": "2026-12-16T15:28",
-"ultima_vez": "2026-12-21T09:48"
+"ultima_vez": "2026-12-22T08:48"
+},
+{
+"puerto": "TAMPICO",
+"buque": "CENTURY BRIGHT",
+"bandera": "",
+"estado": "programado",
+"fecha": "2026-12-22T14:30",
+"atraque": "",
+"salida": "",
+"procedencia": "",
+"procedencia_pais": "",
+"destino": "",
+"destino_pais": "",
+"cargas": [
+{
+"operacion": "carga",
+"producto": "Azucar a granel",
+"cantidad": 15000.0,
+"unidad": "t"
+}
+],
+"primera_vez": "2026-12-18T15:41",
+"ultima_vez": "2026-12-22T08:48"
 },
 {
 "puerto": "TAMPICO",
@@ -6262,14 +6285,14 @@
 }
 ],
 "primera_vez": "2026-12-21T09:48",
-"ultima_vez": "2026-12-21T09:48"
+"ultima_vez": "2026-12-22T08:48"
 },
 {
 "puerto": "TAMPICO",
-"buque": "CENTURY BRIGHT",
+"buque": "HAFNIA RAVEN",
 "bandera": "",
 "estado": "programado",
-"fecha": "2026-12-23T08:00",
+"fecha": "2026-12-22T18:00",
 "atraque": "",
 "salida": "",
 "procedencia": "",
@@ -6279,13 +6302,36 @@
 "cargas": [
 {
 "operacion": "carga",
-"producto": "Azucar a granel",
-"cantidad": 15000.0,
+"producto": "Diluyente",
+"cantidad": 32310.0,
 "unidad": "t"
 }
 ],
-"primera_vez": "2026-12-18T15:41",
-"ultima_vez": "2026-12-21T09:48"
+"primera_vez": "2026-12-22T08:48",
+"ultima_vez": "2026-12-22T08:48"
+},
+{
+"puerto": "TAMPICO",
+"buque": "MANIZALES",
+"bandera": "",
+"estado": "programado",
+"fecha": "2026-12-23T07:00",
+"atraque": "",
+"salida": "",
+"procedencia": "",
+"procedencia_pais": "",
+"destino": "",
+"destino_pais": "",
+"cargas": [
+{
+"operacion": "descarga",
+"producto": "Rollos de acero",
+"cantidad": 7443.0,
+"unidad": "t"
+}
+],
+"primera_vez": "2026-12-22T08:48",
+"ultima_vez": "2026-12-22T08:48"
 },
 {
 "puerto": "TAMPICO",
@@ -6308,7 +6354,30 @@
 }
 ],
 "primera_vez": "2026-12-15T14:36",
-"ultima_vez": "2026-12-21T09:48"
+"ultima_vez": "2026-12-22T08:48"
+},
+{
+"puerto": "TAMPICO",
+"buque": "CHEM MERCURY",
+"bandera": "",
+"estado": "programado",
+"fecha": "2026-12-30T08:00",
+"atraque": "",
+"salida": "",
+"procedencia": "",
+"procedencia_pais": "",
+"destino": "",
+"destino_pais": "",
+"cargas": [
+{
+"operacion": "carga",
+"producto": "Melaza",
+"cantidad": 10500.0,
+"unidad": "t"
+}
+],
+"primera_vez": "2026-12-22T08:48",
+"ultima_vez": "2026-12-22T08:48"
 }
 ],
 "fuentes": {
@@ -6320,14 +6389,14 @@
 },
 "tuxpan": {
 "publicado": "2026-12-18T12:00",
-"revisado": "2026-12-21T17:12",
+"revisado": "2026-12-22T17:09",
 "sha256": "aa8be55cf1ae2dd7831051fe00cbe306407c2c40aef97ebbda8b3caee8dae1d1",
 "problema": ""
 },
 "tampico": {
-"publicado": "2026-12-21T09:48",
-"revisado": "2026-12-21T17:12",
-"sha256": "8869c29010961612aea45ae0c3f728b79b9828796f580635ec2b6c9c5abd0f23",
+"publicado": "2026-12-22T08:48",
+"revisado": "2026-12-22T17:09",
+"sha256": "625a56b363e2e766ad7fa7ea40dba1b62a796d5435750f7641443c24b10ecbdf",
 "problema": ""
 }
 }
