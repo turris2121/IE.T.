@@ -4035,7 +4035,7 @@
 }
 ],
 "primera_vez": "2026-12-11T07:51",
-"ultima_vez": "2026-12-24T09:02"
+"ultima_vez": "2026-12-26T10:06"
 },
 {
 "puerto": "TAMPICO",
@@ -5661,22 +5661,6 @@
 },
 {
 "puerto": "TAMPICO",
-"buque": "QUEEN B II",
-"bandera": "Chipre",
-"estado": "salió",
-"fecha": "2026-12-16T08:00",
-"atraque": "",
-"salida": "2026-12-16T08:00",
-"procedencia": "",
-"procedencia_pais": "",
-"destino": "",
-"destino_pais": "",
-"cargas": [],
-"primera_vez": "2026-12-16T15:28",
-"ultima_vez": "2026-12-17T15:24"
-},
-{
-"puerto": "TAMPICO",
 "buque": "LIGNUM MATRIX",
 "bandera": "Panama",
 "estado": "salió",
@@ -5719,7 +5703,7 @@
 }
 ],
 "primera_vez": "2026-12-14T14:19",
-"ultima_vez": "2026-12-24T09:02"
+"ultima_vez": "2026-12-26T10:06"
 },
 {
 "puerto": "ALTAMIRA",
@@ -5975,11 +5959,11 @@
 {
 "puerto": "TAMPICO",
 "buque": "SELECAO",
-"bandera": "",
-"estado": "en puerto",
+"bandera": "Liberia",
+"estado": "salió",
 "fecha": "2026-12-20T10:12",
 "atraque": "2026-12-20T10:12",
-"salida": "",
+"salida": "2026-12-25T13:23",
 "procedencia": "",
 "procedencia_pais": "US",
 "destino": "",
@@ -5993,7 +5977,7 @@
 }
 ],
 "primera_vez": "2026-12-18T15:41",
-"ultima_vez": "2026-12-24T09:02"
+"ultima_vez": "2026-12-26T10:06"
 },
 {
 "puerto": "TUXPAN",
@@ -6078,7 +6062,7 @@
 }
 ],
 "primera_vez": "2026-12-15T14:36",
-"ultima_vez": "2026-12-24T09:02"
+"ultima_vez": "2026-12-26T10:06"
 },
 {
 "puerto": "TAMPICO",
@@ -6101,7 +6085,7 @@
 }
 ],
 "primera_vez": "2026-12-18T15:41",
-"ultima_vez": "2026-12-24T09:02"
+"ultima_vez": "2026-12-26T10:06"
 },
 {
 "puerto": "TUXPAN",
@@ -6147,16 +6131,16 @@
 }
 ],
 "primera_vez": "2026-12-21T09:48",
-"ultima_vez": "2026-12-24T09:02"
+"ultima_vez": "2026-12-26T10:06"
 },
 {
 "puerto": "TAMPICO",
 "buque": "BBC KHERSON",
-"bandera": "",
-"estado": "en puerto",
+"bandera": "Antigua Y Barbuda",
+"estado": "salió",
 "fecha": "2026-12-21T17:45",
 "atraque": "2026-12-21T17:45",
-"salida": "",
+"salida": "2026-12-25T08:04",
 "procedencia": "",
 "procedencia_pais": "US",
 "destino": "",
@@ -6170,7 +6154,7 @@
 }
 ],
 "primera_vez": "2026-12-15T14:36",
-"ultima_vez": "2026-12-24T09:02"
+"ultima_vez": "2026-12-26T10:06"
 },
 {
 "puerto": "TAMPICO",
@@ -6193,7 +6177,7 @@
 }
 ],
 "primera_vez": "2026-12-19T10:00",
-"ultima_vez": "2026-12-24T09:02"
+"ultima_vez": "2026-12-26T10:06"
 },
 {
 "puerto": "TUXPAN",
@@ -6239,7 +6223,7 @@
 }
 ],
 "primera_vez": "2026-12-15T14:36",
-"ultima_vez": "2026-12-24T09:02"
+"ultima_vez": "2026-12-26T10:06"
 },
 {
 "puerto": "TAMPICO",
@@ -6285,30 +6269,7 @@
 }
 ],
 "primera_vez": "2026-12-21T09:48",
-"ultima_vez": "2026-12-24T09:02"
-},
-{
-"puerto": "TAMPICO",
-"buque": "CENTURY BRIGHT",
-"bandera": "",
-"estado": "en puerto",
-"fecha": "2026-12-22T16:30",
-"atraque": "2026-12-22T16:30",
-"salida": "",
-"procedencia": "",
-"procedencia_pais": "JM",
-"destino": "",
-"destino_pais": "US",
-"cargas": [
-{
-"operacion": "carga",
-"producto": "Azucar a granel",
-"cantidad": 15000.0,
-"unidad": "t"
-}
-],
-"primera_vez": "2026-12-18T15:41",
-"ultima_vez": "2026-12-24T09:02"
+"ultima_vez": "2026-12-26T10:06"
 },
 {
 "puerto": "TUXPAN",
@@ -6400,7 +6361,7 @@
 }
 ],
 "primera_vez": "2026-12-22T08:48",
-"ultima_vez": "2026-12-24T09:02"
+"ultima_vez": "2026-12-26T10:06"
 },
 {
 "puerto": "TUXPAN",
@@ -6427,29 +6388,6 @@
 },
 {
 "puerto": "TAMPICO",
-"buque": "MANIZALES",
-"bandera": "",
-"estado": "fondeado",
-"fecha": "2026-12-23T07:40",
-"atraque": "",
-"salida": "",
-"procedencia": "",
-"procedencia_pais": "",
-"destino": "",
-"destino_pais": "",
-"cargas": [
-{
-"operacion": "descarga",
-"producto": "Rollos de acero",
-"cantidad": 7443.0,
-"unidad": "t"
-}
-],
-"primera_vez": "2026-12-22T08:48",
-"ultima_vez": "2026-12-24T09:02"
-},
-{
-"puerto": "TAMPICO",
 "buque": "AMBER",
 "bandera": "",
 "estado": "en puerto",
@@ -6469,7 +6407,7 @@
 }
 ],
 "primera_vez": "2026-12-23T09:40",
-"ultima_vez": "2026-12-24T09:02"
+"ultima_vez": "2026-12-26T10:06"
 },
 {
 "puerto": "TAMPICO",
@@ -6492,7 +6430,7 @@
 }
 ],
 "primera_vez": "2026-12-16T15:28",
-"ultima_vez": "2026-12-24T09:02"
+"ultima_vez": "2026-12-26T10:06"
 },
 {
 "puerto": "TUXPAN",
@@ -6542,26 +6480,42 @@
 },
 {
 "puerto": "TAMPICO",
-"buque": "CENTURY QUEEN",
-"bandera": "",
-"estado": "programado",
-"fecha": "2026-12-24T11:00",
+"buque": "QUEEN B II",
+"bandera": "Chipre",
+"estado": "salió",
+"fecha": "2026-12-25T08:12",
 "atraque": "",
-"salida": "",
+"salida": "2026-12-25T08:12",
 "procedencia": "",
 "procedencia_pais": "",
 "destino": "",
 "destino_pais": "",
+"cargas": [],
+"primera_vez": "2026-12-16T15:28",
+"ultima_vez": "2026-12-26T10:06"
+},
+{
+"puerto": "TAMPICO",
+"buque": "CENTURY BRIGHT",
+"bandera": "",
+"estado": "en puerto",
+"fecha": "2026-12-25T09:18",
+"atraque": "2026-12-25T09:18",
+"salida": "",
+"procedencia": "",
+"procedencia_pais": "JM",
+"destino": "",
+"destino_pais": "US",
 "cargas": [
 {
-"operacion": "descarga",
-"producto": "Rollos de acero",
-"cantidad": 9800.0,
+"operacion": "carga",
+"producto": "Azucar a granel",
+"cantidad": 15000.0,
 "unidad": "t"
 }
 ],
-"primera_vez": "2026-12-15T14:36",
-"ultima_vez": "2026-12-24T09:02"
+"primera_vez": "2026-12-18T15:41",
+"ultima_vez": "2026-12-26T10:06"
 },
 {
 "puerto": "TUXPAN",
@@ -6585,6 +6539,29 @@
 ],
 "primera_vez": "2026-12-23T12:00",
 "ultima_vez": "2026-12-23T12:00"
+},
+{
+"puerto": "TAMPICO",
+"buque": "MANIZALES",
+"bandera": "",
+"estado": "en puerto",
+"fecha": "2026-12-25T10:58",
+"atraque": "2026-12-25T10:58",
+"salida": "",
+"procedencia": "",
+"procedencia_pais": "US",
+"destino": "",
+"destino_pais": "US",
+"cargas": [
+{
+"operacion": "descarga",
+"producto": "Rollos de acero",
+"cantidad": 7443.0,
+"unidad": "t"
+}
+],
+"primera_vez": "2026-12-22T08:48",
+"ultima_vez": "2026-12-26T10:06"
 },
 {
 "puerto": "TUXPAN",
@@ -6611,26 +6588,26 @@
 },
 {
 "puerto": "TAMPICO",
-"buque": "SEAWAYS KYTHNOS",
+"buque": "CENTURY QUEEN",
 "bandera": "",
-"estado": "programado",
-"fecha": "2026-12-25T16:00",
-"atraque": "",
+"estado": "en puerto",
+"fecha": "2026-12-25T12:13",
+"atraque": "2026-12-25T12:13",
 "salida": "",
 "procedencia": "",
-"procedencia_pais": "",
+"procedencia_pais": "US",
 "destino": "",
-"destino_pais": "",
+"destino_pais": "MX",
 "cargas": [
 {
-"operacion": "carga",
-"producto": "Diesel economico",
-"cantidad": 200.0,
+"operacion": "descarga",
+"producto": "Rollos de acero",
+"cantidad": 9800.0,
 "unidad": "t"
 }
 ],
-"primera_vez": "2026-12-23T09:40",
-"ultima_vez": "2026-12-24T09:02"
+"primera_vez": "2026-12-15T14:36",
+"ultima_vez": "2026-12-26T10:06"
 },
 {
 "puerto": "TUXPAN",
@@ -6676,7 +6653,30 @@
 }
 ],
 "primera_vez": "2026-12-24T09:02",
-"ultima_vez": "2026-12-24T09:02"
+"ultima_vez": "2026-12-26T10:06"
+},
+{
+"puerto": "TAMPICO",
+"buque": "SEAWAYS KYTHNOS",
+"bandera": "",
+"estado": "programado",
+"fecha": "2026-12-27T16:00",
+"atraque": "",
+"salida": "",
+"procedencia": "",
+"procedencia_pais": "",
+"destino": "",
+"destino_pais": "",
+"cargas": [
+{
+"operacion": "carga",
+"producto": "Diesel economico",
+"cantidad": 674.0,
+"unidad": "t"
+}
+],
+"primera_vez": "2026-12-23T09:40",
+"ultima_vez": "2026-12-26T10:06"
 },
 {
 "puerto": "TUXPAN",
@@ -6722,7 +6722,30 @@
 }
 ],
 "primera_vez": "2026-12-22T08:48",
-"ultima_vez": "2026-12-24T09:02"
+"ultima_vez": "2026-12-26T10:06"
+},
+{
+"puerto": "TAMPICO",
+"buque": "LIGNUM MATRIX",
+"bandera": "",
+"estado": "programado",
+"fecha": "2027-01-03T12:00",
+"atraque": "",
+"salida": "",
+"procedencia": "",
+"procedencia_pais": "",
+"destino": "",
+"destino_pais": "",
+"cargas": [
+{
+"operacion": "descarga",
+"producto": "Rollos de acero",
+"cantidad": 23000.0,
+"unidad": "t"
+}
+],
+"primera_vez": "2026-12-26T10:06",
+"ultima_vez": "2026-12-26T10:06"
 },
 {
 "puerto": "TUXPAN",
@@ -6757,14 +6780,14 @@
 },
 "tuxpan": {
 "publicado": "2026-12-23T12:00",
-"revisado": "2026-12-25T20:36",
+"revisado": "2026-12-26T19:52",
 "sha256": "68dd10928595e1b67433b6e4a244440ab8e0ce3b3b41e23c86c0efd217b62d28",
 "problema": ""
 },
 "tampico": {
-"publicado": "2026-12-24T09:02",
-"revisado": "2026-12-25T20:36",
-"sha256": "f778704a6a8163aa3d2a4752faafbfaed8dbf6c0f59de44587b7b43b0c7d6c8a",
+"publicado": "2026-12-26T10:06",
+"revisado": "2026-12-26T19:52",
+"sha256": "1d4d7983b4986e0451d6271debb07a1edeafce1c10b17d721ff857782c6b0042",
 "problema": ""
 }
 }
