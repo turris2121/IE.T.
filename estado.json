@@ -5703,7 +5703,7 @@
 }
 ],
 "primera_vez": "2026-12-14T14:19",
-"ultima_vez": "2026-12-26T10:06"
+"ultima_vez": "2026-12-28T16:01"
 },
 {
 "puerto": "ALTAMIRA",
@@ -6062,7 +6062,7 @@
 }
 ],
 "primera_vez": "2026-12-15T14:36",
-"ultima_vez": "2026-12-26T10:06"
+"ultima_vez": "2026-12-28T16:01"
 },
 {
 "puerto": "TAMPICO",
@@ -6085,7 +6085,7 @@
 }
 ],
 "primera_vez": "2026-12-18T15:41",
-"ultima_vez": "2026-12-26T10:06"
+"ultima_vez": "2026-12-28T16:01"
 },
 {
 "puerto": "TUXPAN",
@@ -6109,29 +6109,6 @@
 ],
 "primera_vez": "2026-12-23T12:00",
 "ultima_vez": "2026-12-23T12:00"
-},
-{
-"puerto": "TAMPICO",
-"buque": "NORDIC C",
-"bandera": "",
-"estado": "fondeado",
-"fecha": "2026-12-21T16:48",
-"atraque": "",
-"salida": "",
-"procedencia": "",
-"procedencia_pais": "",
-"destino": "",
-"destino_pais": "",
-"cargas": [
-{
-"operacion": "carga",
-"producto": "Combustoleo pesado",
-"cantidad": 25000.0,
-"unidad": "t"
-}
-],
-"primera_vez": "2026-12-21T09:48",
-"ultima_vez": "2026-12-26T10:06"
 },
 {
 "puerto": "TAMPICO",
@@ -6223,7 +6200,7 @@
 }
 ],
 "primera_vez": "2026-12-15T14:36",
-"ultima_vez": "2026-12-26T10:06"
+"ultima_vez": "2026-12-28T16:01"
 },
 {
 "puerto": "TAMPICO",
@@ -6361,7 +6338,7 @@
 }
 ],
 "primera_vez": "2026-12-22T08:48",
-"ultima_vez": "2026-12-26T10:06"
+"ultima_vez": "2026-12-28T16:01"
 },
 {
 "puerto": "TUXPAN",
@@ -6407,7 +6384,7 @@
 }
 ],
 "primera_vez": "2026-12-23T09:40",
-"ultima_vez": "2026-12-26T10:06"
+"ultima_vez": "2026-12-28T16:01"
 },
 {
 "puerto": "TAMPICO",
@@ -6430,7 +6407,7 @@
 }
 ],
 "primera_vez": "2026-12-16T15:28",
-"ultima_vez": "2026-12-26T10:06"
+"ultima_vez": "2026-12-28T16:01"
 },
 {
 "puerto": "TUXPAN",
@@ -6515,7 +6492,7 @@
 }
 ],
 "primera_vez": "2026-12-18T15:41",
-"ultima_vez": "2026-12-26T10:06"
+"ultima_vez": "2026-12-28T16:01"
 },
 {
 "puerto": "TUXPAN",
@@ -6543,11 +6520,11 @@
 {
 "puerto": "TAMPICO",
 "buque": "MANIZALES",
-"bandera": "",
-"estado": "en puerto",
+"bandera": "Panama",
+"estado": "salió",
 "fecha": "2026-12-25T10:58",
 "atraque": "2026-12-25T10:58",
-"salida": "",
+"salida": "2026-12-27T14:16",
 "procedencia": "",
 "procedencia_pais": "US",
 "destino": "",
@@ -6561,7 +6538,7 @@
 }
 ],
 "primera_vez": "2026-12-22T08:48",
-"ultima_vez": "2026-12-26T10:06"
+"ultima_vez": "2026-12-28T16:01"
 },
 {
 "puerto": "TUXPAN",
@@ -6589,11 +6566,11 @@
 {
 "puerto": "TAMPICO",
 "buque": "CENTURY QUEEN",
-"bandera": "",
-"estado": "en puerto",
+"bandera": "Panama",
+"estado": "salió",
 "fecha": "2026-12-25T12:13",
 "atraque": "2026-12-25T12:13",
-"salida": "",
+"salida": "2026-12-27T18:16",
 "procedencia": "",
 "procedencia_pais": "US",
 "destino": "",
@@ -6607,7 +6584,7 @@
 }
 ],
 "primera_vez": "2026-12-15T14:36",
-"ultima_vez": "2026-12-26T10:06"
+"ultima_vez": "2026-12-28T16:01"
 },
 {
 "puerto": "TUXPAN",
@@ -6634,16 +6611,39 @@
 },
 {
 "puerto": "TAMPICO",
-"buque": "BALSA 95",
+"buque": "NORDIC C",
 "bandera": "",
-"estado": "programado",
-"fecha": "2026-12-27T10:00",
-"atraque": "",
+"estado": "en puerto",
+"fecha": "2026-12-27T17:47",
+"atraque": "2026-12-27T17:47",
 "salida": "",
 "procedencia": "",
-"procedencia_pais": "",
+"procedencia_pais": "US",
 "destino": "",
-"destino_pais": "",
+"destino_pais": "US",
+"cargas": [
+{
+"operacion": "carga",
+"producto": "Combustoleo pesado",
+"cantidad": 25000.0,
+"unidad": "t"
+}
+],
+"primera_vez": "2026-12-21T09:48",
+"ultima_vez": "2026-12-28T16:01"
+},
+{
+"puerto": "TAMPICO",
+"buque": "BALSA 95",
+"bandera": "",
+"estado": "en puerto",
+"fecha": "2026-12-27T21:02",
+"atraque": "2026-12-27T21:02",
+"salida": "",
+"procedencia": "",
+"procedencia_pais": "JM",
+"destino": "",
+"destino_pais": "US",
 "cargas": [
 {
 "operacion": "carga",
@@ -6653,14 +6653,62 @@
 }
 ],
 "primera_vez": "2026-12-24T09:02",
-"ultima_vez": "2026-12-26T10:06"
+"ultima_vez": "2026-12-28T16:01"
+},
+{
+"puerto": "TAMPICO",
+"buque": "GOLIATH",
+"bandera": "Mexico",
+"estado": "salió",
+"fecha": "2026-12-28T13:10",
+"atraque": "",
+"salida": "2026-12-28T13:10",
+"procedencia": "",
+"procedencia_pais": "",
+"destino": "",
+"destino_pais": "",
+"cargas": [],
+"primera_vez": "2026-12-28T16:01",
+"ultima_vez": "2026-12-28T16:01"
+},
+{
+"puerto": "TAMPICO",
+"buque": "JMC 3339",
+"bandera": "Estados Unidos",
+"estado": "salió",
+"fecha": "2026-12-28T13:10",
+"atraque": "",
+"salida": "2026-12-28T13:10",
+"procedencia": "",
+"procedencia_pais": "",
+"destino": "",
+"destino_pais": "",
+"cargas": [],
+"primera_vez": "2026-12-28T16:01",
+"ultima_vez": "2026-12-28T16:01"
+},
+{
+"puerto": "TAMPICO",
+"buque": "ASP SUNSHINE",
+"bandera": "Panama",
+"estado": "salió",
+"fecha": "2026-12-28T15:32",
+"atraque": "",
+"salida": "2026-12-28T15:32",
+"procedencia": "",
+"procedencia_pais": "",
+"destino": "",
+"destino_pais": "",
+"cargas": [],
+"primera_vez": "2026-12-28T16:01",
+"ultima_vez": "2026-12-28T16:01"
 },
 {
 "puerto": "TAMPICO",
 "buque": "SEAWAYS KYTHNOS",
 "bandera": "",
 "estado": "programado",
-"fecha": "2026-12-27T16:00",
+"fecha": "2026-12-28T22:00",
 "atraque": "",
 "salida": "",
 "procedencia": "",
@@ -6676,7 +6724,59 @@
 }
 ],
 "primera_vez": "2026-12-23T09:40",
-"ultima_vez": "2026-12-26T10:06"
+"ultima_vez": "2026-12-28T16:01"
+},
+{
+"puerto": "TAMPICO",
+"buque": "UP AGATE",
+"bandera": "",
+"estado": "programado",
+"fecha": "2026-12-29T10:00",
+"atraque": "",
+"salida": "",
+"procedencia": "",
+"procedencia_pais": "",
+"destino": "",
+"destino_pais": "",
+"cargas": [
+{
+"operacion": "carga",
+"producto": "Diesel",
+"cantidad": 2500.0,
+"unidad": "t"
+}
+],
+"primera_vez": "2026-12-28T16:01",
+"ultima_vez": "2026-12-28T16:01"
+},
+{
+"puerto": "TAMPICO",
+"buque": "HOS SILVER ARROW",
+"bandera": "",
+"estado": "programado",
+"fecha": "2026-12-29T18:00",
+"atraque": "",
+"salida": "",
+"procedencia": "",
+"procedencia_pais": "",
+"destino": "",
+"destino_pais": "",
+"cargas": [
+{
+"operacion": "descarga",
+"producto": "Carga proyecto",
+"cantidad": 113.0,
+"unidad": "t"
+},
+{
+"operacion": "carga",
+"producto": "Carga proyecto",
+"cantidad": 96.0,
+"unidad": "t"
+}
+],
+"primera_vez": "2026-12-28T16:01",
+"ultima_vez": "2026-12-28T16:01"
 },
 {
 "puerto": "TUXPAN",
@@ -6726,6 +6826,75 @@
 },
 {
 "puerto": "TAMPICO",
+"buque": "EPIC SICILY",
+"bandera": "",
+"estado": "programado",
+"fecha": "2026-12-30T15:00",
+"atraque": "",
+"salida": "",
+"procedencia": "",
+"procedencia_pais": "",
+"destino": "",
+"destino_pais": "",
+"cargas": [
+{
+"operacion": "descarga",
+"producto": "Isobutano",
+"cantidad": 8900.0,
+"unidad": "t"
+}
+],
+"primera_vez": "2026-12-28T16:01",
+"ultima_vez": "2026-12-28T16:01"
+},
+{
+"puerto": "TAMPICO",
+"buque": "OSLO BULK 2",
+"bandera": "",
+"estado": "programado",
+"fecha": "2026-12-31T07:00",
+"atraque": "",
+"salida": "",
+"procedencia": "",
+"procedencia_pais": "",
+"destino": "",
+"destino_pais": "",
+"cargas": [
+{
+"operacion": "carga",
+"producto": "Cemento blanco",
+"cantidad": 7500.0,
+"unidad": "t"
+}
+],
+"primera_vez": "2026-12-28T16:01",
+"ultima_vez": "2026-12-28T16:01"
+},
+{
+"puerto": "TAMPICO",
+"buque": "SEAWAYS DELGADA",
+"bandera": "",
+"estado": "programado",
+"fecha": "2027-01-01T00:01",
+"atraque": "",
+"salida": "",
+"procedencia": "",
+"procedencia_pais": "",
+"destino": "",
+"destino_pais": "",
+"cargas": [
+{
+"operacion": "carga",
+"producto": "Combustoleo pesado",
+"cantidad": 18000.0,
+"unidad": "t"
+}
+],
+"primera_vez": "2026-12-28T16:01",
+"ultima_vez": "2026-12-28T16:01"
+},
+{
+"puerto": "TAMPICO",
 "buque": "LIGNUM MATRIX",
 "bandera": "",
 "estado": "programado",
@@ -6745,7 +6914,7 @@
 }
 ],
 "primera_vez": "2026-12-26T10:06",
-"ultima_vez": "2026-12-26T10:06"
+"ultima_vez": "2026-12-28T16:01"
 },
 {
 "puerto": "TUXPAN",
@@ -6780,14 +6949,14 @@
 },
 "tuxpan": {
 "publicado": "2026-12-23T12:00",
-"revisado": "2026-12-27T20:20",
+"revisado": "2026-12-28T22:24",
 "sha256": "68dd10928595e1b67433b6e4a244440ab8e0ce3b3b41e23c86c0efd217b62d28",
 "problema": ""
 },
 "tampico": {
-"publicado": "2026-12-26T10:06",
-"revisado": "2026-12-27T20:20",
-"sha256": "1d4d7983b4986e0451d6271debb07a1edeafce1c10b17d721ff857782c6b0042",
+"publicado": "2026-12-28T16:01",
+"revisado": "2026-12-28T22:24",
+"sha256": "668056a3b891792c9848922cd73c624b7b44b8f2c3a546797e77ab0b789cf64f",
 "problema": ""
 }
 }
